@@ -52,6 +52,8 @@ for (const scenario of scenarios) {
         document: {
           width: document.documentElement.scrollWidth,
           height: document.documentElement.scrollHeight,
+          footerHeight:
+            document.querySelector('.shell-footer')?.getBoundingClientRect().height ?? 0,
         },
         devicePixelRatio,
         cssZoom: document.documentElement.style.zoom,
@@ -81,7 +83,10 @@ for (const scenario of scenarios) {
     if (metrics.document.height > scenario.height && scenario.width > 1000)
       await page.screenshot({ path: test.info().outputPath('layout-review.png'), fullPage: true });
     expect(metrics.document.width).toBe(scenario.width);
-    if (scenario.width > 1000) expect(metrics.document.height).toBe(scenario.height);
+    if (scenario.width > 1000)
+      expect(
+        Math.abs(metrics.document.height - scenario.height - metrics.document.footerHeight),
+      ).toBeLessThanOrEqual(1);
     expect(metrics.devicePixelRatio).toBe(1);
     expect(metrics.cssZoom).toBe('');
     expect(metrics.visualScale).toBe(1);

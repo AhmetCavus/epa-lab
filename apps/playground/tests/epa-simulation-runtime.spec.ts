@@ -74,7 +74,11 @@ test('conceptual PAR rejection stops, reset/reload/mission departure discard pro
   await expect(page.locator('.flow-overview button')).toHaveCount(0);
   await page.locator('[data-runtime-action="start"]').first().click();
   await page.locator('.mc-brand').click();
-  await page.getByRole('link', { name: 'Simulation starten', exact: true }).last().click();
+  await page
+    .locator('.mission-card')
+    .nth(1)
+    .getByRole('link', { name: 'Simulation starten', exact: true })
+    .click();
   await expect(page.locator('[data-runtime-action="start"]').first()).toBeEnabled();
   expect(fixture.calls).toEqual([]);
 });

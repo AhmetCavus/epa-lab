@@ -1,5 +1,26 @@
 # Mission Control Workspace — UX Design
 
+**Protocol lessons and appearance, 2026-11-28:** Device, Client Credentials, Refresh
+Token, OIDC identity and SAML use the existing Explore recap, Inspect and Flow playback
+with finite local events. Each offers an authored success and rejection example; Reset
+clears the attempt, and historical selection cannot advance it. Their completion panel
+replaces the Code/ePA resource section: these lessons never offer FHIR or live actions.
+All events remain explicitly simulated; no tokens, assertions or provider calls are
+generated. Existing Code/ePA execution and resource behavior are preserved.
+Theme changes retain mission, progression, selection and locale. The default remains
+navy; light appearance has its own readable palette. The footer follows the viewport
+workspace in document flow, preserving internal panel scrolling and allowing footer
+access without overlaying controls. Both themes/locales require narrow-width, contrast
+and actual native browser zoom verification.
+
+**Explore simulation feedback (owner request, 2026-11-18):** between the simulated-flow
+overview and resource panel, a compact recap shows the latest revealed simulated event's
+title and explanation. Start, Step and explicit simulated resource actions update it;
+Reset restores its idle guidance. It follows progression, independently of selecting older
+events in Inspect/Flow. The persistent polite atomic status region does not move focus.
+Both missions and DE/EN reuse existing safe event content; live execution has no simulated
+recap and no new backend operation is added.
+
 **Unified shell extension (2026-11-17):** explicit `execution=simulation|live` selects
 execution independently of Explore/Inspect and resource/flow presentation. OAuth and conceptual
 ePA simulations now reuse the v2 shell, timeline, Inspector and playback. Start/Step/Play are
@@ -202,14 +223,14 @@ authenticate, BFF ID-token validation/session establishment, and explicit resour
 Stage selection changes explanation only. Stage completion requires recorded evidence;
 an active session remains usable if teaching history is missing.
 
-| State | Main explanation | Dominant action |
-| --- | --- | --- |
-| Restoring / navigation / pending | Outcome not yet confirmed | None while pending |
-| Anonymous | BFF starts the external Keycloak redirect | Authenticate |
-| Current authenticated standard session | Session active; HAPI decides each read independently | Fetch resource |
-| Later failed/pending attempt with older session | Current attempt and retained authentication are distinct | Retry when settled |
-| Expired / failed / cancelled | Known current state and safe recovery | Fresh authentication |
-| Locally signed out | Session ended; safe history and provider SSO may remain | Fresh authentication |
+| State                                           | Main explanation                                         | Dominant action      |
+| ----------------------------------------------- | -------------------------------------------------------- | -------------------- |
+| Restoring / navigation / pending                | Outcome not yet confirmed                                | None while pending   |
+| Anonymous                                       | BFF starts the external Keycloak redirect                | Authenticate         |
+| Current authenticated standard session          | Session active; HAPI decides each read independently     | Fetch resource       |
+| Later failed/pending attempt with older session | Current attempt and retained authentication are distinct | Retry when settled   |
+| Expired / failed / cancelled                    | Known current state and safe recovery                    | Fresh authentication |
+| Locally signed out                              | Session ended; safe history and provider SSO may remain  | Fresh authentication |
 
 A FHIR denial does not turn a valid BFF session into a failed login. No preliminary
 resource request, eligibility state or resource catalog unlocks the resource action.
@@ -254,7 +275,6 @@ panel, replacing the run or unmounting clears timers. Reduced motion disables au
 pulses and moving paths, with instant named keyboard controls and the same recorded frames.
 There are no execution endpoints in the neutral playback controller or renderer.
 
-
 ### Implemented V2 Resource Explorer
 
 Current owning standard authentication immediately enables the single Basic/playground-demo
@@ -279,7 +299,6 @@ result tabs, mode changes and playback never trigger a read. Native tab keyboard
 status announcements, narrow form/summary stacking and local JSON scrolling preserve access.
 Extending the single entry requires separate fixture, allowlist, HAPI policy and security-test
 approval. These branch changes passed isolated verification and the separately owner-approved targeted SPA/BFF release on 2026-11-17. See the [live release evidence](../../openspec/changes/mission-control-ux-v2/public-release-verification.md).
-
 
 The bare mission URL keeps Explore's protocol overview and compact inline read result.
 Resource Explorer quick access focuses that same resource area with the compact authentication

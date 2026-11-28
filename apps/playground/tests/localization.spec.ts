@@ -13,7 +13,7 @@ test('German default ignores English browser settings and keyboard choice persis
 }) => {
   await page.goto('/missions');
   expect(await page.evaluate(() => navigator.language)).toMatch(/^en/);
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Verstehe den Ablauf.');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Wähle deine Mission');
   await expect(page).toHaveTitle('Missionskatalog · Auth Protocol Playground');
   await expect(page.locator('html')).toHaveAttribute('lang', 'de');
   expect(await page.evaluate(() => localStorage.length)).toBe(0);
@@ -25,7 +25,7 @@ test('German default ignores English browser settings and keyboard choice persis
   await page.keyboard.press('Enter');
   await expect(language).toHaveValue('en');
   await expect(language).toBeFocused();
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Understand the flow.');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Choose your mission');
   await expect(page).toHaveTitle('Mission Catalog · Auth Protocol Playground');
   await page.reload();
   await expect(page.getByRole('combobox', { name: 'Language' })).toHaveValue('en');

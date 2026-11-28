@@ -10,17 +10,29 @@ test('catalog simulation actions keep keyboard and browser navigation honest in 
 }) => {
   await page.goto('/');
   await expect(page).toHaveURL(/\/missions$/);
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Understand the flow.');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Choose your mission');
   await expect(page.getByRole('link', { name: 'Start live demo', exact: true })).toHaveCount(0);
   const simulation = page.getByRole('link', { name: 'Start simulation', exact: true });
   await expect(simulation).toHaveCount(2);
-  await simulation.first().focus();
-  await expect(simulation.first()).toHaveCSS('outline-style', 'solid');
+  const family = page.getByRole('link', { name: 'Explore flows', exact: true });
+  await family.focus();
+  await expect(family).toHaveCSS('outline-style', 'solid');
   await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/missions\/oauth$/);
+  await page
+    .locator('.variant-card')
+    .first()
+    .getByRole('link', { name: 'Start simulation', exact: true })
+    .click();
   await expect(page).toHaveURL(/oauth-oidc\/workspace\?execution=simulation$/);
   await expect(page.locator('main')).toBeFocused();
   await page.goBack();
-  await simulation.last().click();
+  await page.goBack();
+  await page
+    .locator('.mission-card')
+    .nth(1)
+    .getByRole('link', { name: 'Start simulation', exact: true })
+    .click();
   await expect(page).toHaveURL(/epa-concept\/workspace\?execution=simulation$/);
   await page.goBack();
   await page.goForward();
@@ -66,6 +78,8 @@ test('mission changes clear simulation progress and conceptual ePA produces no c
   await expect(page.locator('.mc-resource-form')).toHaveCount(0);
   await page.locator('[data-runtime-action="start"]').first().click();
   await page.locator('.mc-sidebar nav a').first().click();
+  await expect(page).toHaveURL(/\/missions\/oauth$/);
+  await page.locator('.variant-card').first().getByRole('link').first().click();
   await expect(page.locator('[data-runtime-action="start"]').first()).toBeEnabled();
   await expect(page.locator('.mc-resource-result')).toHaveCount(0);
 });

@@ -1,5 +1,45 @@
 # Agent Guidelines — Auth Protocol Playground
 
+**Protocol families and appearance public release (2026-11-28):** the owner explicitly
+requested proposal artifacts and immediate implementation without questions. The existing
+public SPA now runs `sha256:34056c4e476cfdc802ac0d499f7bb61c0ac89bfbeeeabfdea5610d72bfc86b65`.
+The three-family catalog groups five OAuth/OIDC choices at `/missions/oauth`; new Device,
+Client Credentials, Refresh, OIDC identity and basic SAML lessons are simulation-only.
+Existing Code/ePA URLs and live Code behavior are preserved. Shared GitHub, explicit
+dark/light preference and footer/storage information follow the inspected Assma approach.
+Only the SPA image pin/container changed; backend/provider/data and routing remain intact.
+The full 239-test suite, 29 final navigation-follow-up checks and 40 actual public
+flow/locale/theme/viewport combinations pass. See the [release evidence](openspec/changes/oauth-variants-saml-and-site-shell/verification.md).
+Deferred questions remain in its design for the next session. No new live grant, SAML
+federation service, account/data reset, provider change or archive is authorized.
+
+**Deployment workflow clarified (2026-11-18):** the owner expects completed iterations
+to be deployed for review: “After each iteration, I deploy and see the latest stuff.”
+For completed, verified, owner-approved Playground implementation iterations, include
+targeted deployment to the existing public application and actual public verification
+in completion; do not ask for the same release permission again. Stay within the
+approved application scope; this is not authorization for unrelated services, new
+public endpoints, provider/security policy changes, account/data resets or volume deletion.
+This instruction supersedes the earlier separate-release gate for that workflow.
+
+**Explore recap public follow-up (2026-11-18):** the owner requested visible feedback
+after simulation Start/Next Step, between the overview and resource section. The
+verified public SPA is now
+`sha256:1a5ffcc2b923eecd8f03f0e9c3bef5d97ba58b0dec5b5ae113055694fbe6f15c`.
+Only its image pin and Playground container changed. Forty-five isolated checks and
+eight actual public mission/locale/viewport combinations pass; see
+[recap verification](openspec/changes/unified-shell-and-simulations/explore-recap-verification.md).
+
+**Initial unified shell and simulations public release (2026-11-18):** the verified existing
+SPA image `sha256:22092c0ba2cc60180d687ca7f932fc503908b5abb8456c3d1b0e8f32989b9442`
+now serves the shared overview/workspace header, official branding and explicit
+simulations/live entry points. Only `PUBLIC_PLAYGROUND_IMAGE` in private `.env.live`
+and `epa-lab-playground` were updated. BFF, provider, HAPI, PostgreSQL and existing
+accounts/configuration remain outside this rollout. Actual public DE/EN desktop/mobile,
+simulation isolation, live-session restoration and accessibility checks pass. See the
+[current release evidence](openspec/changes/unified-shell-and-simulations/public-release-verification.md).
+The older release records below retain their historical scope. Do not archive.
+
 **Mission Control V2 public release (2026-11-17):** the owner explicitly approved
 “Yes, deploy SPA and BFF now.” The verified immutable `mission-control-ux-v2` SPA/BFF
 images now run in the existing `epa-lab-playground` and `epa-lab-auth-client` services.

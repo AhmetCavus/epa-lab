@@ -369,7 +369,12 @@ test('private fixture preview and conceptual ePA remain completely isolated from
   await fixture.install(page);
   await page.goto('/missions');
   await page.getByRole('combobox', { name: /^(Language|Sprache)$/ }).selectOption('en');
-  await page.getByRole('link', { name: 'Start simulation', exact: true }).first().click();
+  await page.getByRole('link', { name: 'Explore flows', exact: true }).click();
+  await page
+    .locator('.variant-card')
+    .first()
+    .getByRole('link', { name: 'Start simulation', exact: true })
+    .click();
   await expect(page.locator('[data-execution="simulation"]')).toBeVisible();
   await page.locator('[data-runtime-action="start"]').first().click();
   await expect(page.locator('[data-runtime-action="logout"]')).toHaveCount(0);

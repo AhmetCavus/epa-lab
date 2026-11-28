@@ -193,7 +193,7 @@ Only explicit, bounded reports from the configured HAPI endpoint may provide a n
 
 Missing, malformed, unknown or conflicting report fields leave the reason unavailable. Do not invent a Resource Server timestamp or internal check list. Keycloak password validation, PKCE comparison and token creation remain **Explained / Not observable**. Actor-local observations use no network arrow. Fixtures retain their explicit labels and have no fabricated observer/time.
 
-Teaching responses and routine application/proxy/resource logs exclude passwords, authorization codes, state/nonce, PKCE verifiers, tokens, client secrets, cookie values, raw callbacks/identity claim sets and entire HTTP bodies. Configure callback access logging to omit query strings; use no-store and safe referrer handling. The only existing browser persistence remains explicit locale preference.
+Teaching responses and routine application/proxy/resource logs exclude passwords, authorization codes, state/nonce, PKCE verifiers, tokens, client secrets, cookie values, raw callbacks/identity claim sets and entire HTTP bodies. Configure callback access logging to omit query strings; use no-store and safe referrer handling. Browser persistence is limited to explicit locale and, under the 2026-11-28 appearance extension, explicit theme preferences. Simulated attempts remain in memory.
 
 ## Frontend and hosting boundaries
 

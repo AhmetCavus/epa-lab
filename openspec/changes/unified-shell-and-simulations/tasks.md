@@ -1,5 +1,11 @@
 # Tasks
 
+**Subsequent public release, 2026-11-18:** the owner clarified that completed iterations
+must be deployed for review. The verified SPA is now live; see
+[public release verification](public-release-verification.md). The implementation-only
+authorization below records the earlier 2026-11-17 boundary; no backend/provider/data
+operation or archive is included in this release.
+
 **APPROVED for isolated implementation, 2026-11-17.** The owner explicitly invoked
 `openspec-apply-change unified-shell-and-simulations` for these 22 tasks. This does not
 authorize public deployment, live service recreation or data operations. Follow
@@ -46,3 +52,12 @@ credentials, provider/HAPI policies, databases, volumes and historical evidence.
 - [x] 6.3 Run the unchanged real isolated Keycloak/BFF/HAPI login/callback/refresh/allowed synthetic read/observed Inspector/CSRF logout/old-auth/history journey, focused denial/ownership/late-result regressions and existing ePA/PAR/browser tests. Record commands and actual results; mocked browser data cannot substitute for real-component evidence and production must remain untouched.
 - [x] 6.4 Run SPA typecheck/build and relevant browser, architecture, localization and formatting checks; inspect responses, displayed/copied JSON, events, storage and logs for secret disclosure. Verify live DTO/security boundaries and neutral imports remain intact, then run strict OpenSpec validation without unrelated dependency or backend changes.
 - [x] 6.5 Deliver a requirement-to-test acceptance matrix, screenshot comparisons, honest failures/unverified cases and concise updated usage/SPA rollback guidance. Verify affected documentation links and the exact changed-file scope, preserve earlier task/evidence history, and leave public deployment, data operations and archival outside this change's implementation authorization.
+
+## 7. Explore simulation feedback — owner-requested follow-up, 2026-11-18
+
+The owner explicitly requests visible event feedback after Start/Next Step, placed
+between the simulated-flow overview and the synthetic-resource section. The existing
+completed-iteration deployment workflow applies to this frontend-only refinement.
+
+- [x] 7.1 Add a compact, accessible DE/EN latest-simulated-event recap in Explore, immediately after the simulation overview and before the resource section. Reuse existing event title/summary/provenance, show each newly revealed event after Start/Step/resource, and clear stale content on reset. Preserve live execution and independent historical selection.
+- [x] 7.2 Verify OAuth and conceptual ePA feedback, reset/failure/locale continuity, keyboard/live announcements, layout and zero service requests in focused browser/architecture/localization tests; build the public SPA, deploy only its verified image and check actual public DE/EN desktop/mobile feedback. Record evidence without changing backend, provider, accounts or data.

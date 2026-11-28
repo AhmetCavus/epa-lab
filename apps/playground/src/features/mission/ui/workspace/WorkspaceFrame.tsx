@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { Mission } from '../../domain/mission';
-import { missions, workspacePaths } from '../../application/mission-catalog';
+import { catalogMissions, workspacePaths } from '../../application/mission-catalog';
 import { WorkspaceIcon } from './WorkspaceIcon';
 
 export function WorkspaceFrame({
@@ -35,13 +35,21 @@ export function WorkspaceFrame({
           </Link>
           <h2>{t('control.missions')}</h2>
           <nav className="mc-mission-links" aria-label={t('control.missions')}>
-            {missions.map((entry) => {
+            {catalogMissions.map((entry) => {
               const paths = workspacePaths(entry, liveAvailable);
               return (
                 <Link
                   key={entry.id}
-                  to={executionKind === 'live' && paths.live ? paths.live : paths.simulation}
-                  aria-current={entry.id === mission.id ? 'page' : undefined}
+                  to={
+                    entry.selectionPath ??
+                    (executionKind === 'live' && paths.live ? paths.live : paths.simulation)
+                  }
+                  aria-current={
+                    entry.id === mission.id ||
+                    (entry.family === 'oauth' && mission.family === 'oauth')
+                      ? 'page'
+                      : undefined
+                  }
                 >
                   <WorkspaceIcon name={entry.preview.kind === 'concept' ? 'layers' : 'play'} />
                   <span>

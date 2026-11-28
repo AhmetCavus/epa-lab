@@ -1,3 +1,4 @@
+import type { ProtocolWalkthroughExecution } from './useProtocolWalkthrough';
 import { useState } from 'react';
 import {
   useEventFilter,
@@ -14,7 +15,11 @@ type WorkspaceAnnouncement = 'loaded' | 'replayed' | 'reset' | 'fitted';
 
 export function useMissionWorkspace(
   mission: Mission,
-  execution: ReturnType<typeof useOAuthMission> | OAuthSimulation | EpaSimulation,
+  execution:
+    | ReturnType<typeof useOAuthMission>
+    | OAuthSimulation
+    | EpaSimulation
+    | ProtocolWalkthroughExecution,
   playbackEnabled = false,
   inspectionEnabled = false,
 ) {

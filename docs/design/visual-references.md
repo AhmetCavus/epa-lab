@@ -1,5 +1,14 @@
 # Visual References — Mission Control
 
+**Protocol families and appearance, 2026-11-28:** the authorized
+`oauth-variants-saml-and-site-shell` iteration adds a third, functional SAML simulation
+card using the already approved `saml.jpg`, plus an OAuth variant subpage. The other
+approved card/hero images remain unchanged. Navy remains the default; light mode uses
+explicit panel/text colors while preserving the dark hero artwork and its dark overlay.
+The shared header gains GitHub/theme controls and the footer follows each page.
+These owner-requested additions supersede the historical two-card limitation below;
+the OpenID credential artwork is still unused because it depicts a different subject.
+
 **Unified shell implementation, 2026-11-17:** `unified-shell-and-simulations` reuses the
 actual live v2 header as the authoritative header for catalog and all workspaces. One
 `features/mission/ui/ApplicationHeader` is composed by `App`; workspace frames own only

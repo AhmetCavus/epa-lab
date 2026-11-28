@@ -3,6 +3,9 @@ import type { SimulatedEvent } from '../../protocol-flow/contracts';
 
 const actor = z.enum([
   'user',
+  'device',
+  'service-client',
+  'service-provider',
   'browser',
   'bff',
   'authorization-server',
@@ -17,7 +20,11 @@ const actor = z.enum([
 const contentKey = z.string().regex(/^mission:simulation\.[a-zA-Z0-9.-]+$/);
 const outcome = z.enum(['pending', 'succeeded', 'rejected', 'denied', 'established', 'allowed']);
 const common = {
-  id: z.string().regex(/^simulation:(oauth|epa):[1-9]\d{0,8}:[a-z-]+$/),
+  id: z
+    .string()
+    .regex(
+      /^simulation:(oauth|epa|device|client-credentials|refresh-token|oidc|saml):[1-9]\d{0,8}:[a-z-]+$/,
+    ),
   titleKey: contentKey,
   summaryKey: contentKey,
   explanationKey: contentKey,
@@ -46,7 +53,11 @@ const common = {
     )
     .max(4),
   simulation: z.strictObject({
-    traceId: z.string().regex(/^simulation:(oauth|epa):[1-9]\d{0,8}$/),
+    traceId: z
+      .string()
+      .regex(
+        /^simulation:(oauth|epa|device|client-credentials|refresh-token|oidc|saml):[1-9]\d{0,8}$/,
+      ),
     sequence: z.number().int().min(1).max(32),
     elapsedMs: z.number().int().min(0).max(60000),
     outcome,

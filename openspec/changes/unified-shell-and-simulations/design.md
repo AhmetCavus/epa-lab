@@ -252,3 +252,16 @@ during proposal creation or implementation-only work.
 No unresolved material design decision blocks this proposal. Availability of a future
 isolated real-component test runtime must be reported at execution time; the planning
 HTTP probe result is not an infrastructure remediation prerequisite.
+
+## Owner-requested Explore feedback follow-up (2026-11-18)
+
+Explore currently changes only the broad simulated phase while individual steps advance.
+Add a compact recap after the existing overview and before the resource panel, reusing the
+latest revealed event from the existing simulation event prefix. Render its existing
+localized title and summary, explicit simulated provenance and sequence; show a clear
+idle instruction after reset. Do not derive progression from historical Inspector/Flow
+selection, fabricate observed timing, add a new store or change controller/API behavior.
+Use a persistent polite atomic status region without focus changes, existing navy panel
+tokens and responsive wrapping. Apply to both mission simulations, not live execution.
+Verify Start/Step/result/failure/reset/locale/view behavior, keyboard and axe, source
+isolation and actual public deployment under the owner's completed-iteration workflow.

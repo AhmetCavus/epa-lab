@@ -1,5 +1,26 @@
 # Auth Protocol Playground — Mission Control
 
+## Protocol family selection and appearance
+
+The 2026-11-28 extension groups OAuth 2.0/OIDC at `/missions/oauth`, leaves ePA/gematik
+unchanged and adds basic SAML. Code Flow retains its existing workspace and explicit
+simulation/live entries. New local-only routes are:
+
+- `/missions/oauth-device/workspace?execution=simulation`
+- `/missions/oauth-client-credentials/workspace?execution=simulation`
+- `/missions/oauth-refresh-token/workspace?execution=simulation`
+- `/missions/openid-connect/workspace?execution=simulation`
+- `/missions/saml-basics/workspace?execution=simulation`
+
+Each finite walkthrough offers success/rejection examples, recap, Inspect and playback,
+with no network calls or usable protocol credentials. Crafted live parameters cannot
+enable new live grants. OIDC is an identity layer lesson, not a separate OAuth grant.
+The header offers GitHub, explicit dark/light appearance and the existing language
+selector; the shared footer links to factual privacy/storage information and the operator.
+Dark and German remain defaults. Only explicit locale/theme choices persist, using guarded
+storage. Theme changes retain active progress and selection. Deferred questions and
+sources are in the [change design](../../openspec/changes/oauth-variants-saml-and-site-shell/design.md).
+
 ## Simulation and live presentation
 
 The isolated `unified-shell-and-simulations` implementation uses one application header,
@@ -16,7 +37,7 @@ or expiry. Virtual simulated timing/outcomes are labeled and never become observ
 events or measured HAPI responses. The deployed release is unchanged by isolated work.
 
 An isolated React/TypeScript browser app for the Catalog and Mission Control Workspace.
-Default local development and ordinary builds enable the two local simulations. The public deployment uses
+Default local development and ordinary builds enable the local simulations. The public deployment uses
 the explicit `public-runtime` image target and executes the existing OAuth/OIDC mission.
 Tasks 8.1–8.6 add an explicitly configured private Vite execution binding to the existing
 `epa-auth-lab` BFF; it uses no separate authentication service. This package keeps its
@@ -39,7 +60,7 @@ progression and stops before the explicit resource action. Previous, Replay and 
 events inspect already revealed frames without repeating work. Reset simulation discards the
 local attempt and result. Reduced motion disables autoplay. Reload or mission/execution
 switch starts idle; locale and Explore/Inspect changes retain progress and selection.
-Only an explicit language preference persists. Diagrams scroll locally at narrow widths;
+Only explicit language and theme preferences persist. Diagrams scroll locally at narrow widths;
 readable text is not scaled down. Live Replay/Reset view remain presentation-only.
 
 ## Explicit private execution
@@ -72,9 +93,10 @@ this example. The focused test below maps the unchanged canonical browser origin
 task-owned loopback listeners, preserving normal navigation, cookie scopes and callback
 registration. Directly opening a different Vite origin keeps execution disabled.
 
-The catalog offers two OAuth actions only when the existing runtime guard permits live
-execution: primary Simulation / secondary Live Demo. ePA offers conceptual Simulation only.
-Static builds omit the unavailable Live action. `view=fixture` remains a compatibility alias
+The Code card on the OAuth subpage offers explicit Simulation and Live Demo entries
+when the existing runtime guard permits live execution. Static builds show the unavailable
+Live action disabled with an explanation. ePA offers conceptual Simulation only.
+`view=fixture` remains a compatibility alias
 for simulation, including when it conflicts with `execution=live`.
 
 The following lifecycle applies only to **Live Demo**.

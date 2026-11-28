@@ -37,7 +37,12 @@ test('held live resource data cannot populate the simulation after navigation', 
     await page
       .locator('.mission-card')
       .first()
-      .getByRole('link', { name: 'Simulation starten' })
+      .getByRole('link', { name: 'Abläufe entdecken' })
+      .click();
+    await page
+      .locator('.variant-card')
+      .first()
+      .getByRole('link', { name: 'Simulation starten', exact: true })
       .click();
     await expect(page).toHaveURL(/execution=simulation/);
     const requests = fixture.calls.length;
@@ -62,7 +67,12 @@ test('returning to live restores only real authoritative state and never logs in
   await page
     .locator('.mission-card')
     .first()
-    .getByRole('link', { name: 'Live-Demo starten' })
+    .getByRole('link', { name: 'Abläufe entdecken' })
+    .click();
+  await page
+    .locator('.variant-card')
+    .first()
+    .getByRole('link', { name: 'Live-Demo starten', exact: true })
     .click();
   await expect(page.locator('[data-runtime-action="start"]').first()).toBeEnabled();
   await expect(page.locator('[data-runtime-action="resource"]')).toBeDisabled();

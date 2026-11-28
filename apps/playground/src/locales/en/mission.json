@@ -213,9 +213,9 @@
   "catalog": {
     "eyebrow": "MISSION CATALOG",
     "lab": "/ LEARNING LAB",
-    "heading": "Understand the flow.",
-    "headingAccent": "See the boundaries.",
-    "intro": "Explore OAuth/OIDC and ePA/gematik through interactive simulations – no login required.",
+    "heading": "Choose your mission",
+    "headingAccent": "Understand protocols.",
+    "intro": "Explore OAuth/OIDC, ePA/gematik and SAML through local simulations. The existing OAuth Code mission also offers a separate live demo.",
     "artCaption": "PROTOCOLS / PERSPECTIVE / PRACTICE",
     "choose": "Choose your mission",
     "previewCount_one": "{{count, number}} MISSION",
@@ -234,7 +234,7 @@
     "cardNumber": "MISSION {{number}}",
     "learningPreview": "INTERACTIVE MISSION",
     "topics": "Topics",
-    "intro_live": "Start a simulation without logging in, or the real OAuth/OIDC live demo with your demo account.",
+    "intro_live": "Explore OAuth/OIDC, ePA/gematik and SAML through local simulations. The existing OAuth Code mission also offers a separate live demo.",
     "notice_live": "Simulations need no login and stay in the browser. The OAuth live demo uses Keycloak, server-managed sessions and synthetic FHIR data. ePA is exclusively a conceptual simulation.",
     "simulationAction": "Start simulation",
     "liveAction": "Start live demo",
@@ -677,6 +677,11 @@
     "conceptualNotice": "CONCEPTUAL SIMULATION – no real ePA authentication"
   },
   "simulation": {
+    "recap": {
+      "title": "Latest simulated step",
+      "step": "Step {{sequence}}",
+      "empty": "Start the simulation. After each step, this recap explains what happened in the example."
+    },
     "scenario": "Simulation example",
     "progress": "Simulated learning progress",
     "objective": "Understand the flow in a local simulation. No real authentication takes place.",
@@ -918,6 +923,292 @@
           "title": "VAU as a concept only",
           "summary": "SIMULATED / CONCEPTUAL: The protected system boundary remains an actor-local explanation. No VAU handshake, clinical data or conformance evidence.",
           "explanation": "The protected system boundary remains an actor-local explanation. No VAU handshake, clinical data or conformance evidence."
+        }
+      }
+    },
+    "lessons": {
+      "groupTitle": "OAuth 2.0 / OpenID Connect",
+      "groupIntro": "Choose a journey. Code Flow opens the existing playground with simulation and a separate available live demo. Other journeys remain local simulations.",
+      "choose": "Explore flows",
+      "code": "Authorization Code Flow",
+      "codeDescription": "The existing Code/OIDC playground with PKCE, simulation and a separate available live demo.",
+      "resultTitle": "Learning outcome",
+      "resultIntro": "Follow the journey one step at a time. The latest-event card explains each step; Inspect shows its simulated evidence.",
+      "idle": "Ready for the learning journey",
+      "running": "Simulated learning journey",
+      "complete": "Example journey completed",
+      "failed": "Example journey rejected",
+      "success": "Successful example",
+      "rejection": "Explain a rejection",
+      "device": {
+        "title": "Device Flow",
+        "description": "Understand authorization on a second device: device request, browser approval and controlled polling.",
+        "steps": {
+          "request": {
+            "title": "Request device authorization",
+            "summary": "SIMULATED: The constrained device asks the authorization server for device authorization.",
+            "explanation": "The constrained device asks the authorization server for device authorization."
+          },
+          "instructions": {
+            "title": "Display approval instructions",
+            "summary": "SIMULATED: The server would return device_code, user_code and verification_uri. This lesson explains their roles without generating usable codes.",
+            "explanation": "The server would return device_code, user_code and verification_uri. This lesson explains their roles without generating usable codes."
+          },
+          "browser-approval": {
+            "title": "Use a separate browser",
+            "summary": "SIMULATED: The user opens the approval page on a second device. The original device does not collect a password or perform the user login.",
+            "explanation": "The user opens the approval page on a second device. The original device does not collect a password or perform the user login."
+          },
+          "pending": {
+            "title": "Wait for approval",
+            "summary": "SIMULATED: The device client polls the token endpoint at the prescribed interval. authorization_pending means the decision is still pending.",
+            "explanation": "The device client polls the token endpoint at the prescribed interval. authorization_pending means the decision is still pending."
+          },
+          "slow-down": {
+            "title": "Slow down polling",
+            "summary": "SIMULATED: For slow_down the client must increase its polling interval. This virtual presentation sends no repeated requests.",
+            "explanation": "For slow_down the client must increase its polling interval. This virtual presentation sends no repeated requests."
+          },
+          "approve": {
+            "title": "Explain user approval",
+            "summary": "SIMULATED: Authentication and approval in the separate browser are explained conceptually. No actual identity check occurs.",
+            "explanation": "Authentication and approval in the separate browser are explained conceptually. No actual identity check occurs."
+          },
+          "issue": {
+            "title": "Return authorization to the device",
+            "summary": "SIMULATED: After approval, a permitted poll can return an access token. The simulation creates no token.",
+            "explanation": "After approval, a permitted poll can return an access token. The simulation creates no token."
+          },
+          "access": {
+            "title": "Explain protected access",
+            "summary": "SIMULATED: The device uses the resulting authorization at the resource API. The resource server independently decides access.",
+            "explanation": "The device uses the resulting authorization at the resource API. The resource server independently decides access."
+          },
+          "expired": {
+            "title": "Device authorization expired",
+            "summary": "SIMULATED: expired_token ends this example attempt. The client would need to begin a new device authorization request.",
+            "explanation": "expired_token ends this example attempt. The client would need to begin a new device authorization request."
+          }
+        }
+      },
+      "client-credentials": {
+        "title": "Client Credentials Flow",
+        "description": "Machine-to-machine authorization: a confidential client acts with its own authorization, without a user login.",
+        "steps": {
+          "request": {
+            "title": "Client authenticates",
+            "summary": "SIMULATED: A confidential service authenticates at the token endpoint and requests grant_type=client_credentials with a bounded scope.",
+            "explanation": "A confidential service authenticates at the token endpoint and requests grant_type=client_credentials with a bounded scope."
+          },
+          "validate": {
+            "title": "Check client and authorization",
+            "summary": "SIMULATED: The authorization server checks the client and its permitted authorization. There is no interactive resource-owner login.",
+            "explanation": "The authorization server checks the client and its permitted authorization. There is no interactive resource-owner login."
+          },
+          "issue": {
+            "title": "Grant service authorization",
+            "summary": "SIMULATED: The server would issue a time-limited access token for the service. A refresh token should not be included for this grant.",
+            "explanation": "The server would issue a time-limited access token for the service. A refresh token should not be included for this grant."
+          },
+          "access": {
+            "title": "Call an API as the service",
+            "summary": "SIMULATED: The service calls the resource API within its own authorization. No actual request is sent here.",
+            "explanation": "The service calls the resource API within its own authorization. No actual request is sent here."
+          },
+          "decision": {
+            "title": "Explain the access decision",
+            "summary": "SIMULATED: The resource server checks validity, audience and required permissions. Possessing a token is not blanket access.",
+            "explanation": "The resource server checks validity, audience and required permissions. Possessing a token is not blanket access."
+          },
+          "invalid-client": {
+            "title": "Client authentication rejected",
+            "summary": "SIMULATED: invalid_client represents failed client authentication. This example grants no authorization.",
+            "explanation": "invalid_client represents failed client authentication. This example grants no authorization."
+          }
+        }
+      },
+      "refresh-token": {
+        "title": "Refresh Token Flow",
+        "description": "Renew an existing grant: server-side storage, client binding, optional rotation and revocation.",
+        "steps": {
+          "prior-grant": {
+            "title": "Assume an existing grant",
+            "summary": "SIMULATED: This example begins after earlier authorization. The client holds a refresh token securely on the server; none is generated here.",
+            "explanation": "This example begins after earlier authorization. The client holds a refresh token securely on the server; none is generated here."
+          },
+          "request": {
+            "title": "Request renewal",
+            "summary": "SIMULATED: The client sends grant_type=refresh_token to the token endpoint and authenticates where required for that client.",
+            "explanation": "The client sends grant_type=refresh_token to the token endpoint and authenticates where required for that client."
+          },
+          "validate": {
+            "title": "Check grant and client binding",
+            "summary": "SIMULATED: The server checks validity, revocation and client binding. Requested scope must not exceed the original authorization.",
+            "explanation": "The server checks validity, revocation and client binding. Requested scope must not exceed the original authorization."
+          },
+          "issue": {
+            "title": "Explain renewed access",
+            "summary": "SIMULATED: The server can issue a new access token and optionally a new refresh token. Not every response rotates the refresh token.",
+            "explanation": "The server can issue a new access token and optionally a new refresh token. Not every response rotates the refresh token."
+          },
+          "rotation": {
+            "title": "Handle example rotation",
+            "summary": "SIMULATED: In this rotation example the client replaces the old refresh token. Reuse can trigger detection and revocation of the grant.",
+            "explanation": "In this rotation example the client replaces the old refresh token. Reuse can trigger detection and revocation of the grant."
+          },
+          "access": {
+            "title": "Use renewed authorization",
+            "summary": "SIMULATED: The client would call the resource API with the new access token. The simulation grants no real session or API authorization.",
+            "explanation": "The client would call the resource API with the new access token. The simulation grants no real session or API authorization."
+          },
+          "invalid-grant": {
+            "title": "Renewal rejected",
+            "summary": "SIMULATED: invalid_grant can indicate a revoked or invalid refresh token. New user authorization may be required.",
+            "explanation": "invalid_grant can indicate a revoked or invalid refresh token. New user authorization may be required."
+          }
+        }
+      },
+      "oidc": {
+        "title": "OpenID Connect",
+        "description": "The identity layer on OAuth 2.0: openid scope, ID token and relying-party validation. It is not a separate OAuth grant.",
+        "steps": {
+          "request": {
+            "title": "Prepare an identity request",
+            "summary": "SIMULATED: The relying party adds openid to the code flow. State binds the transaction; this example explains a nonce for ID-token binding.",
+            "explanation": "The relying party adds openid to the code flow. State binds the transaction; this example explains a nonce for ID-token binding."
+          },
+          "authorize": {
+            "title": "Authenticate at the OpenID provider",
+            "summary": "SIMULATED: The browser navigates to the authorization server acting as OpenID provider. Authentication occurs there, not in the playground.",
+            "explanation": "The browser navigates to the authorization server acting as OpenID provider. Authentication occurs there, not in the playground."
+          },
+          "callback": {
+            "title": "Return the code",
+            "summary": "SIMULATED: After authentication the browser delivers the code response to the registered redirect URI. The relying party checks transaction binding.",
+            "explanation": "After authentication the browser delivers the code response to the registered redirect URI. The relying party checks transaction binding."
+          },
+          "exchange": {
+            "title": "Exchange the code server-side",
+            "summary": "SIMULATED: The confidential client exchanges the code with PKCE on the server. This simulation generates no token or code values.",
+            "explanation": "The confidential client exchanges the code with PKCE on the server. This simulation generates no token or code values."
+          },
+          "validate": {
+            "title": "Validate the ID token",
+            "summary": "SIMULATED: The relying party checks signature, issuer, audience, expiry and the requested nonce. An access token does not replace this identity validation.",
+            "explanation": "The relying party checks signature, issuer, audience, expiry and the requested nonce. An access token does not replace this identity validation."
+          },
+          "identity": {
+            "title": "Separate identity from access",
+            "summary": "SIMULATED: A valid ID token describes authentication to the relying party. It is not an access token for a resource API. The existing Code/OIDC playground offers the separate live flow.",
+            "explanation": "A valid ID token describes authentication to the relying party. It is not an access token for a resource API. The existing Code/OIDC playground offers the separate live flow."
+          },
+          "nonce-mismatch": {
+            "title": "Nonce mismatch",
+            "summary": "SIMULATED: The expected nonce does not match in this example. The identity response is rejected; no real session is established.",
+            "explanation": "The expected nonce does not match in this example. The identity response is rejected; no real session is established."
+          }
+        }
+      },
+      "saml": {
+        "title": "SAML 2.0 · basics",
+        "description": "SP-initiated browser SSO: service provider, identity provider, AuthnRequest and the boundaries of a SAML assertion.",
+        "steps": {
+          "visit": {
+            "title": "Open the protected application",
+            "summary": "SIMULATED: The user opens an application at the service provider. This example starts without a local application session.",
+            "explanation": "The user opens an application at the service provider. This example starts without a local application session."
+          },
+          "request": {
+            "title": "Forward an AuthnRequest",
+            "summary": "SIMULATED: The service provider binds an AuthnRequest to the login attempt and redirects the browser to the identity provider.",
+            "explanation": "The service provider binds an AuthnRequest to the login attempt and redirects the browser to the identity provider."
+          },
+          "identity": {
+            "title": "Authenticate at the IdP",
+            "summary": "SIMULATED: Authentication occurs at the identity provider. The simulation collects no passwords and creates no real federation.",
+            "explanation": "Authentication occurs at the identity provider. The simulation collects no passwords and creates no real federation."
+          },
+          "response": {
+            "title": "Carry a SAML Response through the browser",
+            "summary": "SIMULATED: In this simplified browser-SSO example the browser receives a SAML Response to deliver to the SP assertion consumer service.",
+            "explanation": "In this simplified browser-SSO example the browser receives a SAML Response to deliver to the SP assertion consumer service."
+          },
+          "acs": {
+            "title": "Deliver the response to the ACS",
+            "summary": "SIMULATED: The browser delivers the response to the intended ACS. The assertion and transport are not an OAuth access token.",
+            "explanation": "The browser delivers the response to the intended ACS. The assertion and transport are not an OAuth access token."
+          },
+          "validate": {
+            "title": "Check trust and conditions",
+            "summary": "SIMULATED: The SP must check signature/trust, issuer, audience, recipient, time conditions and request correlation. This lesson generates no XML or signatures and performs no actual validation.",
+            "explanation": "The SP must check signature/trust, issuer, audience, recipient, time conditions and request correlation. This lesson generates no XML or signatures and performs no actual validation."
+          },
+          "session": {
+            "title": "Explain the local SP session",
+            "summary": "SIMULATED: Only after successful validation can the SP create its own application session. SAML SSO is not blanket authorization for arbitrary APIs.",
+            "explanation": "Only after successful validation can the SP create its own application session. SAML SSO is not blanket authorization for arbitrary APIs."
+          },
+          "audience-mismatch": {
+            "title": "Assertion audience mismatch",
+            "summary": "SIMULATED: The example assertion is not intended for this SP. The SP rejects it and creates no session.",
+            "explanation": "The example assertion is not intended for this SP. The SP rejects it and creates no session."
+          }
+        }
+      },
+      "actors": {
+        "browser": {
+          "label": "Browser",
+          "role": "Browser",
+          "description": "User agent on the user’s device."
+        },
+        "device": {
+          "label": "Device client",
+          "role": "Device client",
+          "description": "Input-constrained OAuth client, separate from the approval browser."
+        },
+        "bff": {
+          "label": "Client / relying party",
+          "role": "Client / relying party",
+          "description": "Confidential server-side client; keeps protocol material outside the browser."
+        },
+        "service-client": {
+          "label": "Service client",
+          "role": "Service client",
+          "description": "Confidential machine-to-machine client without a user login."
+        },
+        "authorization-server": {
+          "label": "Authorization server",
+          "role": "Authorization server",
+          "description": "Decides authorization; also the OpenID provider in OIDC."
+        },
+        "identity-provider": {
+          "label": "Identity provider",
+          "role": "Identity provider",
+          "description": "Authenticates the user and provides an identity statement to the SP."
+        },
+        "resource-server": {
+          "label": "Resource server",
+          "role": "Resource server",
+          "description": "Checks authorization when the protected API is accessed."
+        },
+        "service-provider": {
+          "label": "Service provider",
+          "role": "Service provider",
+          "description": "Trusts the IdP after validating the SAML response and manages its application session."
+        }
+      },
+      "stages": {
+        "understand": {
+          "title": "Understand",
+          "description": "Understand the example’s roles and starting point."
+        },
+        "follow": {
+          "title": "Follow the flow",
+          "description": "Distinguish message channels and local checks."
+        },
+        "outcome": {
+          "title": "Assess the outcome",
+          "description": "Assess the simulated result and its boundaries."
         }
       }
     }

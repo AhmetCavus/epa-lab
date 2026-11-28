@@ -39,5 +39,26 @@
     "notFound": "Page not found · Auth Protocol Playground"
   },
   "description": "Explore protocol roles and safe evidence in a fixture-only learning workspace.",
-  "description_public": "Explore OAuth with synthetic data and safe protocol observations."
+  "description_public": "Explore OAuth with synthetic data and safe protocol observations.",
+  "site": {
+    "source": "Source code on GitHub",
+    "light": "Enable light mode",
+    "dark": "Enable dark mode",
+    "legal": "Product and legal information",
+    "privacy": "Privacy & usage",
+    "imprint": "Imprint",
+    "storage": "Storage settings",
+    "close": "Close",
+    "product": "A product by",
+    "storageText": "Simulations run only in the browser. Progress stays in memory and is discarded on reload. Only explicitly selected language and appearance preferences are stored locally as auth-protocol-playground.locale and auth-protocol-playground.theme when the browser allows it.",
+    "liveStorage": "The separately selected live OAuth demo uses essential HttpOnly session cookies. OAuth tokens stay on the server in the BFF. JavaScript cannot access cookie values. Logging out ends local authentication; provider login can remain separate.",
+    "noTracking": "This learning interface embeds no analytics or advertising trackers. Local preferences can be removed through the browser’s website-data settings. A simulated session is not a real login.",
+    "usage": "About this demo",
+    "usageText": "Experimental learning platform with synthetic examples and owner-provisioned demo accounts only. Do not enter real patient data, credentials or confidential content. Simulations show no real protocol transactions and establish no security verification or gematik conformance.",
+    "contact": "Contact",
+    "contactText": "Questions about the application and data processing:",
+    "hosting": "Actual website and live API access involves technical connection data processed by the participating services. These storage notes describe the application; confirmed additional operator details about retention and providers are maintained separately.",
+    "operatorBrand": "yappai",
+    "email": "ahmet.cavus@yappai.de"
+  }
 }

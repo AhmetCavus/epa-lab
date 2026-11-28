@@ -32,6 +32,8 @@ export function MissionControl({
   const { execution } = workspace;
   const simulated = execution.kind === 'simulation';
   const conceptual = execution.kind === 'simulation' && execution.conceptual;
+  const latestEvent = simulated ? workspace.events.at(-1) : undefined;
+  const recapEvent = latestEvent?.visibility === 'simulated' ? latestEvent : undefined;
   let resourceReady = false;
   let incomplete = false;
   if (execution.kind === 'simulation') {
@@ -69,7 +71,7 @@ export function MissionControl({
   let headingKey = mission.titleKey;
   if (view.mode === 'inspect') {
     headingKey = 'control.inspectHeading';
-  } else if (view.panel === 'flow' || view.focusedResources) {
+  } else if (!mission.walkthroughId && (view.panel === 'flow' || view.focusedResources)) {
     headingKey = 'control.exploreHeading';
   }
   const [selectedStageId, setSelectedStageId] = useState<string | null>(null);
@@ -117,7 +119,9 @@ export function MissionControl({
         <nav className="mc-quick-links" aria-label={t('control.quickAccess')}>
           <Link to={view.destination('explore', 'resources')}>
             <WorkspaceIcon name="layers" />
-            {t('control.resourceExplorer')}
+            {t(
+              mission.walkthroughId ? 'simulation.lessons.resultTitle' : 'control.resourceExplorer',
+            )}
           </Link>
           <Link to={view.destination('explore', 'flow')}>
             <WorkspaceIcon name="play" />
@@ -190,13 +194,37 @@ export function MissionControl({
         <ExploreView
           execution={execution}
           showOverview={view.panel !== 'flow'}
-          compactOverview={view.focusedResources && (showingResult || resourceReady)}
+          compactOverview={
+            !mission.walkthroughId && view.focusedResources && (showingResult || resourceReady)
+          }
           selectedStageId={selectedStageId}
           onSelectStage={setSelectedStageId}
           onInvoke={onInvoke}
         >
+          {simulated && view.panel === 'resources' && (
+            <section
+              className="mc-panel mc-simulation-recap"
+              aria-labelledby="simulation-recap-title"
+            >
+              <h2 id="simulation-recap-title">{t('simulation.recap.title')}</h2>
+              <div role="status" aria-live="polite" aria-atomic="true">
+                {recapEvent ? (
+                  <>
+                    <p className="mc-event-caption">
+                      {t('protocol-flow:visibility.simulated')} ·{' '}
+                      {t('simulation.recap.step', { sequence: recapEvent.simulation.sequence })}
+                    </p>
+                    <h3>{t(recapEvent.titleKey)}</h3>
+                    <p>{t(recapEvent.summaryKey)}</p>
+                  </>
+                ) : (
+                  <p>{t('simulation.recap.empty')}</p>
+                )}
+              </div>
+            </section>
+          )}
           <section
-            className={`mc-panel mc-secondary-panel${view.panel === 'resources' && view.focusedResources ? ' mc-explorer-result' : ''}${showingResult && !view.focusedResources && view.panel === 'resources' ? ' mc-explore-result' : ''}`}
+            className={`mc-panel mc-secondary-panel${!mission.walkthroughId && view.panel === 'resources' && view.focusedResources ? ' mc-explorer-result' : ''}${showingResult && !view.focusedResources && view.panel === 'resources' ? ' mc-explore-result' : ''}`}
             data-panel={view.panel}
             aria-label={t('control.details')}
           >
@@ -206,7 +234,11 @@ export function MissionControl({
                 aria-current={view.panel === 'resources' ? 'page' : undefined}
               >
                 <WorkspaceIcon name="layers" />
-                {t('control.resourceExplorer')}
+                {t(
+                  mission.walkthroughId
+                    ? 'simulation.lessons.resultTitle'
+                    : 'control.resourceExplorer',
+                )}
               </Link>
               <Link
                 to={view.destination('explore', 'flow')}
@@ -216,7 +248,13 @@ export function MissionControl({
                 {t('control.flow')}
               </Link>
             </nav>
-            {view.panel === 'resources' ? (
+            {view.panel === 'resources' && mission.walkthroughId ? (
+              <div className="mc-panel-body">
+                <h2>{t('simulation.lessons.resultTitle')}</h2>
+                <p>{t('simulation.lessons.resultIntro')}</p>
+                <p role="status">{t(execution.experience.titleKey)}</p>
+              </div>
+            ) : view.panel === 'resources' ? (
               <div className="mc-panel-body mc-resource-intro">
                 <div className="mc-section-title">
                   <WorkspaceIcon name="database" />
@@ -231,7 +269,7 @@ export function MissionControl({
                 {resourceAction && conceptual && (
                   <RuntimeActionButton action={resourceAction} onInvoke={onInvoke} />
                 )}
-                {resourceAction && !conceptual && (
+                {resourceAction && !conceptual && 'fetchResource' in execution && (
                   <ResourceForm
                     action={resourceAction}
                     selection={resourceSelection}

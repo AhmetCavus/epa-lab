@@ -2,6 +2,7 @@ import { missions } from '../data/registry';
 import type { Mission } from '../domain/mission';
 
 export { missions };
+export { catalogMissions, oauthVariants } from '../data/registry';
 export { resolveMissionExecution } from '../domain/mission-execution';
 
 export function findMission(missionId: string | undefined) {

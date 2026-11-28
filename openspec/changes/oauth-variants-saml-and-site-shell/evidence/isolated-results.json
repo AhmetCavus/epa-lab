@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-28T13:17:06.871452+00:00",
+  "status": "passed",
+  "tests": 239,
+  "failures": 0,
+  "skipped": 0,
+  "duration": "3.4m",
+  "typecheck": "passed via tsc --noEmit in ordinary and Docker public builds",
+  "format": "npm run format:check passed",
+  "build": "ordinary and public-oauth Docker targets passed",
+  "lint": "No independent ESLint script is configured; repository formatting and architecture/localization tests used",
+  "command": "PLAYGROUND_NATIVE_CHROMIUM=/home/yappai/.cache/ms-playwright/chromium-1194/chrome-linux/chrome npx --no-install playwright test --workers=2 --output=/tmp/epa-variants-final --reporter=list",
+  "coverage": [
+    "strict local projection and safe DTOs",
+    "architecture and bilingual key parity",
+    "finite success/rejection/reset/stale attempts",
+    "crafted live selection and zero-network simulation",
+    "existing Code runtime/session/ownership/resource regressions",
+    "existing ePA conceptual behavior",
+    "blocked preference storage and persistence",
+    "footer dialog and keyboard focus",
+    "DE/EN dark/light desktop/mobile axe checks",
+    "actual native Chromium 100/200% zoom"
+  ],
+  "finalFollowup": {
+    "date": "2026-11-28T13:23:03.513746+00:00",
+    "tests": 29,
+    "failures": 0,
+    "skipped": 0,
+    "status": "passed",
+    "duration": "1.0m",
+    "purpose": "Post-public-check lesson tab visibility fix; full new-flow success/rejection/Inspect/Flow, old MissionControl, architecture/localization and both-theme native zoom regressions",
+    "command": "npx --no-install playwright test tests/protocol-variants.spec.ts tests/site-appearance.spec.ts tests/mission-control.spec.ts tests/architecture.spec.ts tests/localization-resources.spec.ts --workers=2",
+    "note": "One earlier isolated dev-page load timed out before the language control appeared; unchanged focused rerun passed all 29 checks."
+  }
+}

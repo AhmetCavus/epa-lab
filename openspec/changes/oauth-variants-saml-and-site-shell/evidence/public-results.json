@@ -1,0 +1,411 @@
+{
+  "date": "2026-11-28T13:25:24.539Z",
+  "status": "passed",
+  "results": [
+    {
+      "locale": "de",
+      "theme": "dark",
+      "width": 1366,
+      "mission": "oauth-device",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "de",
+      "theme": "dark",
+      "width": 1366,
+      "mission": "oauth-client-credentials",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "de",
+      "theme": "dark",
+      "width": 1366,
+      "mission": "oauth-refresh-token",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "de",
+      "theme": "dark",
+      "width": 1366,
+      "mission": "openid-connect",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "de",
+      "theme": "dark",
+      "width": 1366,
+      "mission": "saml-basics",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "de",
+      "theme": "dark",
+      "width": 390,
+      "mission": "oauth-device",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "de",
+      "theme": "dark",
+      "width": 390,
+      "mission": "oauth-client-credentials",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "de",
+      "theme": "dark",
+      "width": 390,
+      "mission": "oauth-refresh-token",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "de",
+      "theme": "dark",
+      "width": 390,
+      "mission": "openid-connect",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "de",
+      "theme": "dark",
+      "width": 390,
+      "mission": "saml-basics",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "de",
+      "theme": "light",
+      "width": 1366,
+      "mission": "oauth-device",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "de",
+      "theme": "light",
+      "width": 1366,
+      "mission": "oauth-client-credentials",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "de",
+      "theme": "light",
+      "width": 1366,
+      "mission": "oauth-refresh-token",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "de",
+      "theme": "light",
+      "width": 1366,
+      "mission": "openid-connect",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "de",
+      "theme": "light",
+      "width": 1366,
+      "mission": "saml-basics",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "de",
+      "theme": "light",
+      "width": 390,
+      "mission": "oauth-device",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "de",
+      "theme": "light",
+      "width": 390,
+      "mission": "oauth-client-credentials",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "de",
+      "theme": "light",
+      "width": 390,
+      "mission": "oauth-refresh-token",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "de",
+      "theme": "light",
+      "width": 390,
+      "mission": "openid-connect",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "de",
+      "theme": "light",
+      "width": 390,
+      "mission": "saml-basics",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 1366,
+      "mission": "oauth-device",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 1366,
+      "mission": "oauth-client-credentials",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 1366,
+      "mission": "oauth-refresh-token",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 1366,
+      "mission": "openid-connect",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 1366,
+      "mission": "saml-basics",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "mission": "oauth-device",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "mission": "oauth-client-credentials",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "mission": "oauth-refresh-token",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "mission": "openid-connect",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "mission": "saml-basics",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1366,
+      "mission": "oauth-device",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1366,
+      "mission": "oauth-client-credentials",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1366,
+      "mission": "oauth-refresh-token",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1366,
+      "mission": "openid-connect",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1366,
+      "mission": "saml-basics",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "mission": "oauth-device",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "mission": "oauth-client-credentials",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "mission": "oauth-refresh-token",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "mission": "openid-connect",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "mission": "saml-basics",
+      "startNextRecap": "passed",
+      "progressOnThemeChange": "passed",
+      "completionInspectResetRejectionFlow": "passed",
+      "axe": "passed"
+    }
+  ],
+  "scope": "40 actual public new-flow combinations; 8 catalog/group/footer/legacy Code/ePA and anonymous live-entry combinations; zero service calls during simulation. Live login/resource not executed; no credentials used.",
+  "spaImage": "sha256:34056c4e476cfdc802ac0d499f7bb61c0ac89bfbeeeabfdea5610d72bfc86b65",
+  "publicBundle": "/assets/index-U0eSEUX7.js",
+  "pageErrors": 0,
+  "simulationServiceRequests": 0
+}

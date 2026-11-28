@@ -192,9 +192,15 @@ for (const authenticated of [false, true]) {
     if (authenticated) {
       await page.getByRole('button', { name: /^Daten abrufen/ }).click();
     }
-    expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(
-      true,
-    );
+    expect(
+      await page.evaluate(
+        () =>
+          document.documentElement.scrollHeight <=
+          innerHeight +
+            (document.querySelector('.shell-footer')?.getBoundingClientRect().height ?? 0) +
+            1,
+      ),
+    ).toBe(true);
     const scan = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
       .analyze();

@@ -1,3 +1,4 @@
+import type { InteractionChannel } from '../../../protocol-flow/contracts';
 import { useTranslation } from 'react-i18next';
 import type { MissionWorkspace } from '../../application/useMissionWorkspace';
 import { Inspector, Timeline } from '../../../protocol-flow';
@@ -12,6 +13,7 @@ export function InspectionView({ workspace }: { workspace: RuntimeWorkspace }) {
   const simulated = execution.kind === 'simulation';
   const incomplete = execution.kind === 'live' && execution.experience.evidenceIncomplete;
   const filter = workspace.inspectionFilters;
+  const channels: readonly InteractionChannel[] = execution.channels;
   const outcomes = new Map(
     events.flatMap((event) => {
       if (event.visibility === 'observed')
@@ -67,7 +69,7 @@ export function InspectionView({ workspace }: { workspace: RuntimeWorkspace }) {
                   onChange={(event) => filter.setChannel(event.target.value)}
                 >
                   <option value="">{t('inspection.allChannels')}</option>
-                  {execution.channels.map((channel) => (
+                  {channels.map((channel) => (
                     <option key={channel.kind} value={channel.kind}>
                       {t(channel.labelKey)}
                     </option>

@@ -13,19 +13,15 @@ for (const locale of ['de', 'en']) {
       await page.goto('/missions');
       await page.getByRole('combobox', { name: /^(Sprache|Language)$/ }).selectOption(locale);
       const cards = page.locator('.mission-card');
-      await expect(cards).toHaveCount(2);
+      await expect(cards).toHaveCount(3);
       const oauth = cards.nth(0);
       const epa = cards.nth(1);
       const simulations = locale === 'de' ? 'Simulation starten' : 'Start simulation';
       const live = locale === 'de' ? 'Live-Demo starten' : 'Start live demo';
-      await expect(oauth.getByRole('link', { name: simulations })).toHaveAttribute(
-        'href',
-        '/missions/oauth-oidc/workspace?execution=simulation',
-      );
-      await expect(oauth.getByRole('link', { name: live })).toHaveAttribute(
-        'href',
-        '/missions/oauth-oidc/workspace?execution=live',
-      );
+      await expect(
+        oauth.getByRole('link', { name: locale === 'de' ? 'Abläufe entdecken' : 'Explore flows' }),
+      ).toHaveAttribute('href', '/missions/oauth');
+      await expect(oauth.getByRole('link', { name: live })).toHaveCount(0);
       await expect(epa.getByRole('link', { name: simulations })).toHaveAttribute(
         'href',
         '/missions/epa-concept/workspace?execution=simulation',
@@ -33,8 +29,6 @@ for (const locale of ['de', 'en']) {
       await expect(epa.getByRole('link', { name: live })).toHaveCount(0);
       await expect(oauth.locator('.mission-actions')).toHaveCSS('row-gap', '10px');
       const first = await oauth.locator('.button.primary').boundingBox();
-      const second = await oauth.locator('.button.secondary').boundingBox();
-      expect(first?.height).toBe(second?.height);
       if (width > 760) {
         const epaAction = await epa.locator('.button.primary').boundingBox();
         expect(first?.y).toBe(epaAction?.y);
@@ -75,7 +69,10 @@ test('ordinary static build offers simulations with live execution unavailable',
   });
   await page.goto('http://127.0.0.1:4173/missions');
   await expect(page.getByRole('link', { name: 'Simulation starten' })).toHaveCount(2);
-  await expect(page.getByRole('button', { name: 'Live-Demo starten' })).toBeDisabled();
-  await expect(page.locator('.mission-card').nth(1).getByRole('button')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Abläufe entdecken' }).click();
+  await expect(
+    page.locator('.variant-card').first().getByRole('button', { name: 'Live-Demo starten' }),
+  ).toBeDisabled();
+  await expect(page.locator('.variant-card').nth(1).getByRole('button')).toHaveCount(0);
   expect(calls).toEqual([]);
 });

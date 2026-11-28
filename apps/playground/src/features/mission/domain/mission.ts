@@ -28,10 +28,13 @@ export interface Mission {
   readonly topicKeys: readonly string[];
   readonly availability: 'fixture' | 'planned';
   readonly previewLabelKey: string;
-  readonly illustration: 'identity' | 'protected-system';
+  readonly illustration: 'identity' | 'protected-system' | 'federation';
   readonly groups: readonly ActorGroup[];
   readonly channels: readonly InteractionChannel[];
   readonly checkpoints: readonly Checkpoint[];
   readonly preview: MissionPreview;
   readonly execution?: 'oauth-standard';
+  readonly selectionPath?: string;
+  readonly family?: 'oauth' | 'saml';
+  readonly walkthroughId?: import('./protocol-walkthrough').WalkthroughId;
 }

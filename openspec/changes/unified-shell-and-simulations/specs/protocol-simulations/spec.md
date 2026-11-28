@@ -241,3 +241,30 @@ expose real protocol credentials through events, resource views, browser storage
 - **THEN** progress/selection and literal protocol identifiers remain unchanged and provenance stays visible without relying on color
 - **AND** no raw tokens, authorization codes, verifiers, secrets, cookies, callbacks or claim dumps appear
 - **AND** copy/display actions expose only the bounded fictional simulation content or validated safe live projection.
+
+### Requirement: Explore immediately recaps simulation progression
+
+Explore SHALL present a compact latest-event recap between its simulated-flow overview
+and resource section. It SHALL reuse the newest revealed simulated event's localized
+title and summary, label it simulated and announce updates politely without moving focus.
+Historical playback selection SHALL remain independent of this progression recap.
+
+#### Scenario: Start and advance show distinct feedback
+
+- **WHEN** the learner starts either mission simulation or advances it by one step
+- **THEN** Explore immediately displays the newest revealed event's title and explanation
+- **AND** the recap appears before the resource section without backend traffic.
+
+#### Scenario: Reset or failure keeps the recap truthful
+
+- **WHEN** simulation is reset
+- **THEN** the previous event is removed and the recap shows an idle instruction
+- **WHEN** a simulated failure or explicit resource result is revealed
+- **THEN** its latest event is recapped without implying an observed server outcome.
+
+#### Scenario: Locale and presentation retain progression
+
+- **WHEN** language or Explore/Inspect changes during the simulation
+- **THEN** the recap retains the same latest event with translated copy
+- **AND** historical selection does not advance/reset the simulation or execute services
+- **AND** the recap is absent from live execution and remains readable at narrow widths.

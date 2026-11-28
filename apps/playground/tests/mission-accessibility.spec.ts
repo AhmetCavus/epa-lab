@@ -79,13 +79,17 @@ for (const locale of ['de', 'en']) {
           document: document.documentElement.scrollWidth,
           height: innerHeight,
           documentHeight: document.documentElement.scrollHeight,
+          footerHeight:
+            document.querySelector('.shell-footer')?.getBoundingClientRect().height ?? 0,
           dpr: devicePixelRatio,
           reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
         }));
         expect(metrics.document, `${locale}/${width}/${view}`).toBeLessThanOrEqual(width);
         expect(metrics.reducedMotion).toBe(true);
         if (width === 1672 || (width === 1585 && view === 'inspect'))
-          expect(metrics.documentHeight).toBe(metrics.height);
+          expect(
+            Math.abs(metrics.documentHeight - metrics.height - metrics.footerHeight),
+          ).toBeLessThanOrEqual(1);
         evidence.push({ locale, width, view, axeViolations: scan.violations.length, ...metrics });
         if (width === 320 || width === 1366)
           await page.screenshot({

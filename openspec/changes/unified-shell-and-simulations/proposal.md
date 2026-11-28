@@ -1,5 +1,11 @@
 # Proposal
 
+**Public release, 2026-11-18:** following the owner's deployment-workflow clarification,
+the completed verified SPA was deployed to the existing public Playground. See
+[release verification](public-release-verification.md). The implementation-only wording
+below preserves its original approval context; no backend/provider/data change or archive
+was performed.
+
 **APPROVED for isolated implementation, 2026-11-17.** The owner's subsequent explicit apply
 request authorizes the 22 implementation/verification tasks. Public release requires its own
 instruction. Preserve the deployed Mission Control v2 SPA/BFF and provider/data configuration.

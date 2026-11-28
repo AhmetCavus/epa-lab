@@ -1,3 +1,4 @@
+import type { ProtocolWalkthroughExecution } from './useProtocolWalkthrough';
 import { useEffect, useRef, useState } from 'react';
 import type { FlowEvent } from '../../protocol-flow/contracts';
 import type { ProtocolPlayback } from '../../protocol-flow/selection';
@@ -11,7 +12,7 @@ export function useSimulationPlayback({
   select,
   enabled,
 }: {
-  execution: OAuthSimulation | EpaSimulation | undefined;
+  execution: OAuthSimulation | EpaSimulation | ProtocolWalkthroughExecution | undefined;
   events: readonly FlowEvent[];
   selectedId: string | null;
   select: (id: string) => void;

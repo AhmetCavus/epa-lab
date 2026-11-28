@@ -139,9 +139,15 @@ test('selected read matches the Explorer composition, copies only safe JSON and 
         .analyze()
     ).violations,
   ).toEqual([]);
-  expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(
-    true,
-  );
+  expect(
+    await page.evaluate(
+      () =>
+        document.documentElement.scrollHeight <=
+        innerHeight +
+          (document.querySelector('.shell-footer')?.getBoundingClientRect().height ?? 0) +
+          1,
+    ),
+  ).toBe(true);
   await page.screenshot({
     path: test.info().outputPath('05-resource-explorer.png'),
     fullPage: true,

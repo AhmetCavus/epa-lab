@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useMissionWorkspace } from '../application/useMissionWorkspace';
 import { useWorkspaceView } from '../application/useWorkspaceView';
 import { MissionControl } from './workspace/MissionControl';
+import { useProtocolWalkthrough } from '../application/useProtocolWalkthrough';
 import { useEpaSimulation } from '../application/useEpaSimulation';
 import { useOAuthMission } from '../application/useOAuthMission';
 import { useOAuthSimulation } from '../application/useOAuthSimulation';
@@ -28,6 +29,9 @@ export function Workspace({
   }
   if (execution === 'live') {
     return <LiveWorkspace mission={mission} publicRuntime={publicRuntime} />;
+  }
+  if (mission.walkthroughId) {
+    return <ProtocolWalkthroughWorkspace mission={mission} publicRuntime={publicRuntime} />;
   }
   if (mission.execution === 'oauth-standard') {
     return (
@@ -112,6 +116,50 @@ function SimulationWorkspace({
 }) {
   const view = useWorkspaceView();
   const execution = useEpaSimulation();
+  const workspace = useMissionWorkspace(
+    mission,
+    execution,
+    view.mode === 'explore' && view.panel === 'flow',
+    view.mode === 'inspect',
+  );
+  return (
+    <MissionControl
+      mission={mission}
+      view={view}
+      workspace={{ ...workspace, execution }}
+      publicRuntime={publicRuntime}
+      liveAvailable={false}
+    />
+  );
+}
+
+function ProtocolWalkthroughWorkspace({
+  mission,
+  publicRuntime,
+}: {
+  mission: Mission;
+  publicRuntime: boolean;
+}) {
+  if (!mission.walkthroughId) throw new Error('A local walkthrough is required');
+  return (
+    <MountedProtocolWalkthrough
+      mission={mission}
+      walkthroughId={mission.walkthroughId}
+      publicRuntime={publicRuntime}
+    />
+  );
+}
+function MountedProtocolWalkthrough({
+  mission,
+  walkthroughId,
+  publicRuntime,
+}: {
+  mission: Mission;
+  walkthroughId: import('../domain/protocol-walkthrough').WalkthroughId;
+  publicRuntime: boolean;
+}) {
+  const view = useWorkspaceView();
+  const execution = useProtocolWalkthrough(walkthroughId);
   const workspace = useMissionWorkspace(
     mission,
     execution,

@@ -1,9 +1,18 @@
 # Unified shell and simulations — acceptance matrix
 
-Scope: isolated implementation of the 22 approved tasks. No public release or archive.
+**Subsequent public release, 2026-11-18:** the completed verified SPA is deployed under
+the owner's clarified deployment workflow. See [actual public verification](public-release-verification.md).
+
+Original scope: isolated implementation of the 22 approved tasks, without public release or archive.
 The two [specifications](specs/) define **18 requirements / 32 scenarios**. Each scenario
 is covered below; exact commands, corrections and limitations are in
 [implementation verification](implementation-verification.md).
+
+The owner-requested 2026-11-18 recap follow-up adds one requirement and three scenarios.
+`tests/simulation-recap.spec.ts` verifies latest-event feedback, placement, reset/failure,
+locale/view continuity, independent historical selection, keyboard/axe and live absence.
+All 24 tasks are complete. [Follow-up evidence](explore-recap-verification.md) records
+45 clean isolated checks and eight actual public mission/locale/viewport combinations.
 
 Final frozen-source acceptance: **220 distinct cases verified** (215 quality/regression +
 4 five-surface/native-zoom + 1 actual back-forward-cache), plus the real isolated OAuth/HAPI/

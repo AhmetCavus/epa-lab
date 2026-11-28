@@ -12,6 +12,16 @@ Primary: software developers and architects who need to understand protocols and
 
 ## Product model
 
+**Owner-authorized extension, 2026-11-28:** the catalog groups OAuth 2.0/OIDC under
+`/missions/oauth`, preserves the existing Code and ePA workspaces, and adds local
+Device, Client Credentials, Refresh Token, OIDC identity and basic SAML walkthroughs.
+These lessons demonstrate authored success/rejection examples, not protocol execution.
+Only the existing Code mission offers live authentication. The shared header/footer
+now include source, explicit dark/light appearance and factual storage information.
+See [the approved change](../../openspec/changes/oauth-variants-saml-and-site-shell/proposal.md).
+Its targeted SPA release follows the owner's standing deploy-after-iteration workflow;
+historical preparation-only restrictions below do not supersede that authorization.
+
 The owner-approved `unified-shell-and-simulations` implementation adds two explicitly
 separate learning modes in the existing Mission Control v2: browser-local interactive
 simulation for OAuth and conceptual ePA, and the already implemented real OAuth demo.

@@ -39,5 +39,26 @@
     "notFound": "Seite nicht gefunden · Auth Protocol Playground"
   },
   "description": "Protokollrollen und sichere Nachweise in einer Lernumgebung mit Beispieldaten erkunden.",
-  "description_public": "Erkunde OAuth mit synthetischen Daten und sicheren Protokollbeobachtungen."
+  "description_public": "Erkunde OAuth mit synthetischen Daten und sicheren Protokollbeobachtungen.",
+  "site": {
+    "source": "Quellcode auf GitHub",
+    "light": "Hellen Modus aktivieren",
+    "dark": "Dunklen Modus aktivieren",
+    "legal": "Produkt und rechtliche Informationen",
+    "privacy": "Datenschutz & Nutzung",
+    "imprint": "Impressum",
+    "storage": "Speichereinstellungen",
+    "close": "Schließen",
+    "product": "Ein Produkt von",
+    "storageText": "Simulationen laufen nur im Browser. Ihr Fortschritt bleibt im Arbeitsspeicher und wird beim Neuladen verworfen. Nur ausdrücklich gewählte Sprache und Farbdarstellung werden lokal unter auth-protocol-playground.locale und auth-protocol-playground.theme gespeichert, sofern der Browser dies erlaubt.",
+    "liveStorage": "Die separat gewählte OAuth-Live-Demo verwendet technisch notwendige HttpOnly-Sitzungscookies. OAuth-Tokens bleiben im BFF auf dem Server. Die Cookie-Werte sind für JavaScript nicht zugänglich. Abmelden beendet die lokale Anmeldung; die Anmeldung beim Provider kann getrennt bestehen bleiben.",
+    "noTracking": "Es werden keine Analyse- oder Werbetracker für diese Lernoberfläche eingebunden. Lokale Einstellungen lassen sich in den Website-Daten des Browsers löschen. Eine simulierte Sitzung ist keine echte Anmeldung.",
+    "usage": "Hinweise zur Demo",
+    "usageText": "Experimentelle Lernplattform mit ausschließlich synthetischen Beispielen und eigenen Demokonten. Bitte keine echten Patientendaten, Zugangsdaten oder vertraulichen Inhalte eingeben. Simulationen zeigen keine echten Protokolltransaktionen und bestätigen keine Sicherheitsprüfung oder gematik-Konformität.",
+    "contact": "Kontakt",
+    "contactText": "Fragen zur Anwendung und Datenverarbeitung:",
+    "hosting": "Beim tatsächlichen Website- und Live-API-Aufruf verarbeiten die beteiligten Dienste technische Verbindungsdaten. Die Speicherinformationen hier beschreiben die Anwendung; bestätigte ergänzende Betreiberangaben zu Aufbewahrung und Dienstleistern werden gesondert gepflegt.",
+    "operatorBrand": "yappai",
+    "email": "ahmet.cavus@yappai.de"
+  }
 }

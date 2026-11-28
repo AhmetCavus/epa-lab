@@ -111,6 +111,8 @@ const events: readonly FixtureEvent[] = [
 ];
 export const oauthMission: Mission = {
   id: 'oauth-oidc',
+  family: 'oauth',
+  selectionPath: '/missions/oauth',
   execution: 'oauth-standard',
   availability: 'fixture',
   illustration: 'identity',

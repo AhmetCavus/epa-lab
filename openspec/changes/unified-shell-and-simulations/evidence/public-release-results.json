@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-18",
+  "origin": "https://auth-playground.yappai.de",
+  "status": "passed",
+  "results": [
+    {
+      "locale": "de",
+      "width": 1366,
+      "bundle": "/assets/index-rwzC8kaU.js",
+      "sharedHeader": "passed",
+      "catalog": "passed",
+      "oauthSimulation": "passed",
+      "epaSimulation": "passed",
+      "simulationServiceRequests": 0,
+      "liveSessionRestore": "passed",
+      "accessibility": "catalog and OAuth simulation Inspect passed",
+      "liveLoginOrResourceOperation": false
+    },
+    {
+      "locale": "de",
+      "width": 390,
+      "bundle": "/assets/index-rwzC8kaU.js",
+      "sharedHeader": "passed",
+      "catalog": "passed",
+      "oauthSimulation": "passed",
+      "epaSimulation": "passed",
+      "simulationServiceRequests": 0,
+      "liveSessionRestore": "passed",
+      "accessibility": "catalog and OAuth simulation Inspect passed",
+      "liveLoginOrResourceOperation": false
+    },
+    {
+      "locale": "en",
+      "width": 1366,
+      "bundle": "/assets/index-rwzC8kaU.js",
+      "sharedHeader": "passed",
+      "catalog": "passed",
+      "oauthSimulation": "passed",
+      "epaSimulation": "passed",
+      "simulationServiceRequests": 0,
+      "liveSessionRestore": "passed",
+      "accessibility": "catalog and OAuth simulation Inspect passed",
+      "liveLoginOrResourceOperation": false
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "bundle": "/assets/index-rwzC8kaU.js",
+      "sharedHeader": "passed",
+      "catalog": "passed",
+      "oauthSimulation": "passed",
+      "epaSimulation": "passed",
+      "simulationServiceRequests": 0,
+      "liveSessionRestore": "passed",
+      "accessibility": "catalog and OAuth simulation Inspect passed",
+      "liveLoginOrResourceOperation": false
+    }
+  ],
+  "limits": "No live account login or authenticated HAPI request was performed; the unchanged BFF/provider journey remains covered by prior live and exact-image isolated evidence."
+}
