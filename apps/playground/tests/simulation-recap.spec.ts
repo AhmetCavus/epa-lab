@@ -45,11 +45,28 @@ for (const locale of ['de', 'en'] as const) {
         await page.keyboard.press('Enter');
         await expect(recap.getByRole('heading', { level: 3 })).toHaveText(first.title);
         await expect(recap).toContainText(first.summary);
+        await expect(recap.locator('.compact-flow')).toHaveAttribute('data-kind', 'local');
+        await expect(recap.locator('.compact-flow-track')).toHaveCount(0);
         const advance = page.locator('[data-runtime-action="advance"]').first();
         await advance.focus();
         await page.keyboard.press('Enter');
         await expect(recap.getByRole('heading', { level: 3 })).toHaveText(second.title);
         await expect(recap).toContainText(second.summary);
+        const exchange = recap.locator('.compact-flow');
+        await expect(exchange).toHaveAttribute('data-kind', 'message');
+        await expect(exchange.locator('[data-source]')).toHaveAttribute(
+          'data-source',
+          mission === 'oauth-oidc' ? 'bff' : 'fdv',
+        );
+        await expect(exchange.locator('[data-target]')).toHaveAttribute(
+          'data-target',
+          mission === 'oauth-oidc' ? 'browser' : 'epa-authorization',
+        );
+        const signal = exchange.locator('.compact-flow-signal');
+        await expect(signal).toHaveCSS('animation-name', 'compact-signal');
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await expect(signal).toHaveCSS('animation-name', 'none');
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
         await expect(advance).toBeFocused();
         const overview = await page.locator('.mc-auth-hero').boundingBox();
         const feedback = await recap.boundingBox();
@@ -98,6 +115,7 @@ for (const locale of ['de', 'en'] as const) {
         await page.locator('[data-runtime-action="reset"]').first().click();
         await expect(recap).toContainText(copy.simulation.recap.empty);
         await expect(recap.getByRole('heading', { level: 3 })).toHaveCount(0);
+        await expect(recap.locator('.compact-flow')).toHaveCount(0);
         await page
           .getByRole('combobox', { name: copy.simulation.scenario })
           .selectOption(mission === 'oauth-oidc' ? 'pkce-rejected' : 'par-rejected');
@@ -109,6 +127,7 @@ for (const locale of ['de', 'en'] as const) {
         }
         await expect(recap.getByRole('heading', { level: 3 })).toHaveText(rejected.title);
         await expect(recap).toContainText(rejected.summary);
+        await expect(recap.locator('.compact-flow')).toHaveAttribute('data-tone', 'negative');
       }
       expect(requests).toEqual([]);
     });

@@ -11,4 +11,4 @@ export const catalogMissions = [
 export const oauthVariants = [
   oauthMission,
   ...walkthroughMissions.filter((mission) => mission.family === 'oauth'),
-];
+] as const;

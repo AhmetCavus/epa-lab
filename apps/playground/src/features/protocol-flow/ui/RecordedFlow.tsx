@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   interactionActorIds,
@@ -8,6 +8,7 @@ import {
 } from '../domain/protocol-flow';
 import type { ProtocolPlayback } from '../application/useProtocolPlayback';
 import { PlaybackControls } from './PlaybackControls';
+import { FlowConnection } from './FlowConnection';
 
 interface RecordedFlowProps {
   events: readonly FlowEvent[];
@@ -47,8 +48,10 @@ export function RecordedFlow({
       : -1;
   const sourceParticipant = participants[source];
   const targetParticipant = participants[target];
-  const sourceX = ((source + 0.5) / participants.length) * 1000;
-  const targetX = ((target + 0.5) / participants.length) * 1000;
+  const message =
+    event?.kind === 'message' && sourceParticipant && targetParticipant && source !== target
+      ? { event, source: sourceParticipant, target: targetParticipant }
+      : undefined;
   const observed = event?.visibility === 'observed' ? event.observation : undefined;
   let observerText = t('inspector.noObserver');
   if (event?.visibility === 'simulated') {
@@ -91,72 +94,50 @@ export function RecordedFlow({
                 className="flow-participants"
                 style={{ gridTemplateColumns: `repeat(${participants.length}, minmax(0, 1fr))` }}
               >
-                {participants.map((participant) => (
-                  <div
-                    className="flow-participant"
-                    key={participant.id}
-                    data-participant={participant.id}
-                    data-active={participant.actorIds.some((id) => highlighted.includes(id))}
-                  >
-                    {renderIcon(participant)}
-                    <strong>{t(participant.titleKey)}</strong>
-                    <span>{t(participant.descriptionKey)}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="flow-connection">
-                {event?.kind === 'message' &&
-                sourceParticipant &&
-                targetParticipant &&
-                source !== target ? (
-                  <>
-                    <svg
-                      className="flow-path"
-                      viewBox="0 0 1000 56"
-                      preserveAspectRatio="none"
-                      aria-hidden="true"
+                {participants.map((participant) => {
+                  const active = participant.actorIds.some((id) => highlighted.includes(id));
+                  return (
+                    <div
+                      className="flow-participant"
+                      key={participant.id}
+                      data-participant={participant.id}
+                      data-active={active}
                     >
-                      <defs>
-                        <marker
-                          id="recorded-arrow"
-                          markerWidth="9"
-                          markerHeight="9"
-                          refX="7"
-                          refY="4"
-                          orient="auto"
-                        >
-                          <path
-                            d="M0 0 8 4 0 8"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.5"
-                          />
-                        </marker>
-                      </defs>
-                      <path
-                        d={`M${sourceX} 3 V27 H${targetX} V3`}
-                        markerEnd="url(#recorded-arrow)"
-                        data-source={event.sourceActorId}
-                        data-target={event.targetActorId}
-                        data-source-participant={sourceParticipant.id}
-                        data-target-participant={targetParticipant.id}
-                        data-channel={event.channel.kind}
-                      />
-                    </svg>
-                    <p>
-                      {t('diagram.messageDirection', {
-                        source: t(sourceParticipant.titleKey),
-                        target: t(targetParticipant.titleKey),
-                      })}{' '}
-                      · {t(event.channel.labelKey)}
-                    </p>
-                  </>
-                ) : (
-                  <p className="flow-local">{t(localNoteKey)}</p>
-                )}
+                      <Fragment key={active ? event?.id : undefined}>
+                        {renderIcon(participant)}
+                      </Fragment>
+                      <strong>{t(participant.titleKey)}</strong>
+                      <span>{t(participant.descriptionKey)}</span>
+                    </div>
+                  );
+                })}
               </div>
+              {message ? (
+                <FlowConnection
+                  event={message.event}
+                  source={message.source}
+                  target={message.target}
+                  sourceIndex={source}
+                  targetIndex={target}
+                  participantCount={participants.length}
+                  playing={playback.playing}
+                />
+              ) : (
+                <div className="flow-connection">
+                  <p className="flow-local">{t(localNoteKey)}</p>
+                </div>
+              )}
             </div>
           </div>
+          {message && (
+            <p className="flow-route-caption">
+              {t('diagram.messageDirection', {
+                source: t(message.source.titleKey),
+                target: t(message.target.titleKey),
+              })}{' '}
+              · {t(message.event.channel.labelKey)}
+            </p>
+          )}
           <label className="flow-progress">
             <span>
               {t(

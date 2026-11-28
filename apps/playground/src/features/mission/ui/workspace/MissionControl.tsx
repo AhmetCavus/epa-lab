@@ -7,7 +7,7 @@ import { InspectionView } from './InspectionView';
 import { WorkspaceFrame } from './WorkspaceFrame';
 import { WorkspaceIcon } from './WorkspaceIcon';
 import type { useWorkspaceView } from '../../application/useWorkspaceView';
-import { RecordedFlow } from '../../../protocol-flow';
+import { CompactFlow, RecordedFlow } from '../../../protocol-flow';
 import { ExploreView } from './ExploreView';
 import { syntheticResource, type ResourceSelection } from '../../domain/synthetic-resource';
 import { ResourceResult } from './ResourceResult';
@@ -209,14 +209,19 @@ export function MissionControl({
               <h2 id="simulation-recap-title">{t('simulation.recap.title')}</h2>
               <div role="status" aria-live="polite" aria-atomic="true">
                 {recapEvent ? (
-                  <>
+                  <div className="mc-recap-step" key={recapEvent.id}>
                     <p className="mc-event-caption">
                       {t('protocol-flow:visibility.simulated')} ·{' '}
                       {t('simulation.recap.step', { sequence: recapEvent.simulation.sequence })}
                     </p>
                     <h3>{t(recapEvent.titleKey)}</h3>
+                    <CompactFlow
+                      event={recapEvent}
+                      participants={execution.experience.participants}
+                      renderIcon={(participant) => <WorkspaceIcon name={participant.icon} />}
+                    />
                     <p>{t(recapEvent.summaryKey)}</p>
-                  </>
+                  </div>
                 ) : (
                   <p>{t('simulation.recap.empty')}</p>
                 )}

@@ -480,7 +480,7 @@
         "explanation": "A transport or response failure is distinct from an observed Resource Server denial. No hidden root cause or body is exposed."
       }
     },
-    "subtitle": "Authorization Code + PKCE S256 · private integration",
+    "subtitle": "Authorization Code + PKCE · private integration",
     "catalogIntro": "Explore the existing learning previews or open the explicitly configured private integration for verification. Runnable availability remains pending.",
     "catalogNoticeTitle": "Private verification · availability unchanged",
     "notice_public": "Demo with synthetic data and individually provisioned accounts. The BFF holds OAuth credentials; Keycloak supplies the login screen. Internal password checks, PKCE comparison and token creation are explained, not observable.",
@@ -488,7 +488,7 @@
     "catalogNotice_public": "The OAuth mission uses real protocol operations with synthetic data. The owner supplies individual demo accounts; public registration is disabled. Fixture and conceptual previews remain available.",
     "catalogIntro_public": "Explore the learning previews or start the OAuth mission with your demo account.",
     "catalogNoticeTitle_public": "Synthetic demo · safe observations",
-    "subtitle_public": "Authorization Code + PKCE S256 · synthetic demo"
+    "subtitle_public": "Authorization Code + PKCE · synthetic demo"
   },
   "control": {
     "beta": "Beta",
@@ -736,83 +736,83 @@
     "oauth": {
       "stages": {
         "authenticate": {
-          "title": "Simulate sign-in",
-          "description": "The browser redirect and provider role are explained only; this view is never left."
+          "title": "Sign in",
+          "description": "The browser takes the user to Keycloak, where they sign in."
         },
         "session": {
-          "title": "Explain validation",
-          "description": "The simulated BFF explains code exchange, ID-token validation and a session. No real tokens are created."
+          "title": "Validate and establish a session",
+          "description": "The BFF exchanges the authorization code, validates the ID token and opens an application session."
         },
         "resource": {
-          "title": "Simulate access",
-          "description": "Explicitly request the local fictional resource. A simulated session is not real HAPI permission."
+          "title": "Access the resource",
+          "description": "Request the example resource. The Resource Server checks whether the access token grants read permission."
         }
       },
       "events": {
         "authorization": {
-          "title": "Simulate authorization initiation",
-          "summary": "SIMULATED: The BFF is the confidential client. S256 is explained without generating a transaction or verifier.",
-          "explanation": "The BFF is the confidential client. S256 is explained without generating a transaction or verifier."
+          "title": "BFF prepares the PKCE request",
+          "summary": "SIMULATED: The BFF acts as the confidential OAuth client. It prepares a PKCE challenge from a fresh code verifier.",
+          "explanation": "The BFF keeps the code verifier for the token exchange. The authorization request carries the PKCE challenge."
         },
         "redirect": {
-          "title": "Simulated browser redirect",
-          "summary": "SIMULATED: The BFF would redirect the browser to the Authorization Server. This illustration stays local.",
-          "explanation": "The BFF would redirect the browser to the Authorization Server. This illustration stays local."
+          "title": "BFF redirects the browser",
+          "summary": "SIMULATED: The BFF redirects the browser to Keycloak to begin sign-in.",
+          "explanation": "The browser follows the redirect to Keycloak, which handles the user’s sign-in."
         },
         "authorization-request": {
-          "title": "Simulated authorization request",
-          "summary": "SIMULATED: The browser carries the Code/S256 request on the front channel. The standard mission uses no PAR.",
-          "explanation": "The browser carries the Code/S256 request on the front channel. The standard mission uses no PAR."
+          "title": "Browser sends the PKCE challenge",
+          "summary": "SIMULATED: The browser sends the authorization request with the PKCE challenge to Keycloak.",
+          "explanation": "Keycloak binds the challenge to the authorization code it issues after sign-in."
         },
         "identity": {
-          "title": "Explain the simulated provider role",
-          "summary": "SIMULATED: Identity verification is a conceptual provider-internal action. There is no login form or real observation here.",
-          "explanation": "Identity verification is a conceptual provider-internal action. There is no login form or real observation here."
+          "title": "Keycloak verifies the user’s identity",
+          "summary": "SIMULATED: Keycloak checks the example user’s sign-in and confirms their identity.",
+          "explanation": "Keycloak performs the sign-in check as the identity provider. After successful sign-in, the authorization server continues the Code Flow."
         },
         "callback": {
-          "title": "Simulated return to the BFF",
-          "summary": "SIMULATED: The callback is explained as a Browser-to-BFF interaction. No code or callback URL is generated.",
-          "explanation": "The callback is explained as a Browser-to-BFF interaction. No code or callback URL is generated."
+          "title": "Browser returns the authorization code",
+          "summary": "SIMULATED: The browser brings the authorization code back to the BFF.",
+          "explanation": "The browser delivers the code to the BFF’s registered redirect URI. The BFF handles the next exchange server-side."
         },
         "exchange": {
-          "title": "Simulated code exchange",
-          "summary": "SIMULATED: The confidential client would exchange the code with PKCE on the back channel. No token request occurs.",
-          "explanation": "The confidential client would exchange the code with PKCE on the back channel. No token request occurs."
+          "title": "BFF exchanges the code with PKCE",
+          "summary": "SIMULATED: The BFF sends the authorization code and the PKCE code verifier to Keycloak’s token endpoint.",
+          "explanation": "Keycloak computes a challenge from the verifier and compares it with the challenge in the authorization request before issuing tokens."
         },
         "token-response": {
-          "title": "Simulated token response",
-          "summary": "SIMULATED: A token response is described only. The simulation contains no usable Access Tokens or ID Tokens.",
-          "explanation": "A token response is described only. The simulation contains no usable Access Tokens or ID Tokens."
+          "title": "Keycloak returns the tokens",
+          "summary": "SIMULATED: The PKCE check succeeds. Keycloak returns an ID token and an access token to the BFF.",
+          "explanation": "The ID token tells the BFF who signed in. The access token is for requesting the protected resource."
         },
         "validation": {
-          "title": "Simulated local validation",
-          "summary": "SIMULATED: The BFF would validate the OIDC response. This actor-local explanation is neither a real check nor a network event.",
-          "explanation": "The BFF would validate the OIDC response. This actor-local explanation is neither a real check nor a network event."
+          "title": "BFF validates the ID token",
+          "summary": "SIMULATED: The BFF checks the ID token’s signature, issuer, audience and expiry.",
+          "explanation": "The BFF verifies that the ID token came from the expected issuer, is intended for this client and is still valid."
         },
         "session": {
-          "title": "Establish a simulated session",
-          "summary": "SIMULATED: The local learning state is shown as a simulated session. No BFF session or cookies are created.",
-          "explanation": "The local learning state is shown as a simulated session. No BFF session or cookies are created."
+          "title": "BFF establishes the application session",
+          "summary": "SIMULATED: The BFF opens an application session for the signed-in user.",
+          "explanation": "The application session represents the signed-in user. The Resource Server separately checks permission to read the resource."
         },
         "pkce-rejected": {
-          "title": "Simulated PKCE rejection",
-          "summary": "SIMULATED: This fixed failure example ends at code exchange. No real provider validates a verifier and no session is established.",
-          "explanation": "This fixed failure example ends at code exchange. No real provider validates a verifier and no session is established."
+          "title": "Keycloak rejects the PKCE exchange",
+          "summary": "SIMULATED: The verifier does not match the original PKCE challenge. Keycloak rejects the exchange, so the BFF cannot establish a session.",
+          "explanation": "Keycloak derives a challenge from the verifier it receives. A mismatch ends the exchange before any tokens are issued."
         },
         "resource-request": {
-          "title": "Show a simulated resource request",
-          "summary": "SIMULATED: The learning flow illustrates a BFF-to-Resource-Server call. Only local fictional data is used.",
-          "explanation": "The learning flow illustrates a BFF-to-Resource-Server call. Only local fictional data is used."
+          "title": "BFF requests the protected resource",
+          "summary": "SIMULATED: The BFF sends the access token to the Resource Server and requests the example Basic resource.",
+          "explanation": "The Resource Server evaluates the token and the permission required for the read."
         },
         "resource-allowed": {
-          "title": "Allow simulated access",
-          "summary": "SIMULATED: The example illustrates independent resource authorization. The JSON view contains only a local fictional Basic resource.",
-          "explanation": "The example illustrates independent resource authorization. The JSON view contains only a local fictional Basic resource."
+          "title": "Resource Server allows the read",
+          "summary": "SIMULATED: The Resource Server accepts the access token and returns the example Basic resource.",
+          "explanation": "The token grants the required read permission. The result panel shows the fictional Basic resource."
         },
         "resource-denied": {
-          "title": "Deny simulated access",
-          "summary": "SIMULATED: Despite the simulated session, this example lacks demo.fhir.read. This is not an observed HAPI decision.",
-          "explanation": "Despite the simulated session, this example lacks demo.fhir.read. This is not an observed HAPI decision."
+          "title": "Resource Server denies the read",
+          "summary": "SIMULATED: The access token lacks demo.fhir.read. The Resource Server denies the request.",
+          "explanation": "The user is signed in. The Resource Server still requires the demo.fhir.read permission for this request."
         }
       }
     },
@@ -928,10 +928,11 @@
     },
     "lessons": {
       "groupTitle": "OAuth 2.0 / OpenID Connect",
-      "groupIntro": "Choose a journey. Code Flow opens the existing playground with simulation and a separate available live demo. Other journeys remain local simulations.",
+      "groupIntro": "Choose a flow to see how applications obtain authorization or verify identity.",
+      "moreFlows": "More simulations",
       "choose": "Explore flows",
       "code": "Authorization Code Flow",
-      "codeDescription": "The existing Code/OIDC playground with PKCE, simulation and a separate available live demo.",
+      "codeDescription": "Follow Authorization Code with PKCE, from the browser redirect to access to a protected resource.",
       "resultTitle": "Learning outcome",
       "resultIntro": "Follow the journey one step at a time. The latest-event card explains each step; Inspect shows its simulated evidence.",
       "idle": "Ready for the learning journey",

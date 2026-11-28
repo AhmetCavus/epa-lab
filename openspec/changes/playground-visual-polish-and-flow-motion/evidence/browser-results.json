@@ -1,0 +1,74 @@
+[
+  {
+    "locale": "de",
+    "theme": "dark",
+    "width": 1366,
+    "bundle": "/assets/index-J_imD5vj.js",
+    "requestsInSimulation": 0,
+    "liveEntry": "anonymous session ready",
+    "status": "passed"
+  },
+  {
+    "locale": "de",
+    "theme": "dark",
+    "width": 390,
+    "bundle": "/assets/index-J_imD5vj.js",
+    "requestsInSimulation": 0,
+    "liveEntry": "anonymous session ready",
+    "status": "passed"
+  },
+  {
+    "locale": "de",
+    "theme": "light",
+    "width": 1366,
+    "bundle": "/assets/index-J_imD5vj.js",
+    "requestsInSimulation": 0,
+    "liveEntry": "anonymous session ready",
+    "status": "passed"
+  },
+  {
+    "locale": "de",
+    "theme": "light",
+    "width": 390,
+    "bundle": "/assets/index-J_imD5vj.js",
+    "requestsInSimulation": 0,
+    "liveEntry": "anonymous session ready",
+    "status": "passed"
+  },
+  {
+    "locale": "en",
+    "theme": "dark",
+    "width": 1366,
+    "bundle": "/assets/index-J_imD5vj.js",
+    "requestsInSimulation": 0,
+    "liveEntry": "anonymous session ready",
+    "status": "passed"
+  },
+  {
+    "locale": "en",
+    "theme": "dark",
+    "width": 390,
+    "bundle": "/assets/index-J_imD5vj.js",
+    "requestsInSimulation": 0,
+    "liveEntry": "anonymous session ready",
+    "status": "passed"
+  },
+  {
+    "locale": "en",
+    "theme": "light",
+    "width": 1366,
+    "bundle": "/assets/index-J_imD5vj.js",
+    "requestsInSimulation": 0,
+    "liveEntry": "anonymous session ready",
+    "status": "passed"
+  },
+  {
+    "locale": "en",
+    "theme": "light",
+    "width": 390,
+    "bundle": "/assets/index-J_imD5vj.js",
+    "requestsInSimulation": 0,
+    "liveEntry": "anonymous session ready",
+    "status": "passed"
+  }
+]

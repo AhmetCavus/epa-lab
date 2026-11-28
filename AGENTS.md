@@ -1,5 +1,21 @@
 # Agent Guidelines — Auth Protocol Playground
 
+**Code Flow narration follow-up (2026-11-28):** the German and English simulation steps
+describe the scenario actions in the present tense. The Keycloak identity step remains
+actor-local. Both public locales passed on SPA image `sha256:c669b55f1597f6b2365d12f2c199283fc9f29b2cf74b079836f7c5472a276615`.
+See the [follow-up verification](openspec/changes/playground-visual-polish-and-flow-motion/verification.md#code-flow-scenario-narration).
+
+**PKCE wording follow-up (2026-11-28):** the German and English learner-facing copy
+uses PKCE. Safe technical evidence retains the literal method `S256`. Both public
+locales were verified on SPA image `sha256:3155a36eaa1ff0aa7337a935ad18eb064b8d0b69968912fcc405fd0b80b945cb`.
+See the [follow-up verification](openspec/changes/playground-visual-polish-and-flow-motion/verification.md#pkce-wording-follow-up).
+
+**Playground facelift public release (2026-11-28):** the OAuth selection now has a featured
+Code Flow with simulation and live-demo buttons. Explore highlights active actors and shows
+a compact animated exchange. Details uses aligned arrows with finite motion, and both
+appearances honor reduced motion. The public SPA is `sha256:1ed7f924fc3735a2e07bef4c4684973accc18c898094ea5ba1ff9252e15e79da`.
+Only its pin and container changed. See the [verification and rollback record](openspec/changes/playground-visual-polish-and-flow-motion/verification.md).
+
 **Protocol families and appearance public release (2026-11-28):** the owner explicitly
 requested proposal artifacts and immediate implementation without questions. The existing
 public SPA now runs `sha256:34056c4e476cfdc802ac0d499f7bb61c0ac89bfbeeeabfdea5610d72bfc86b65`.

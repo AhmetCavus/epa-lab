@@ -154,8 +154,14 @@ test('family selection, existing Code entry and footer preferences remain usable
   await page.locator('.mission-card').first().getByRole('link').click();
   await expect(page).toHaveURL(/\/missions\/oauth$/);
   await expect(page.locator('.variant-card')).toHaveCount(5);
-  await page.locator('.variant-card').first().getByRole('link').first().click();
-  await expect(page).toHaveURL(/\/missions\/oauth-oidc\/workspace/);
+  const code = page.locator('.variant-featured');
+  await expect(code.getByRole('link')).toHaveCount(2);
+  await expect(code.getByRole('link', { name: 'Live-Demo starten' })).toHaveAttribute(
+    'href',
+    '/missions/oauth-oidc/workspace?execution=live',
+  );
+  await code.getByRole('link', { name: 'Simulation starten' }).click();
+  await expect(page).toHaveURL(/\/missions\/oauth-oidc\/workspace\?execution=simulation$/);
   const storage = page.locator('.shell-footer > nav > button');
   await storage.click();
   await expect(page.getByRole('dialog')).toBeVisible();

@@ -6,6 +6,18 @@
 
 A credible developer workstation: dark navy surfaces, clear hierarchy, restrained cyan emphasis and readable technical metadata. Avoid an imitation terminal, over-decorated game, or generic admin dashboard.
 
+The owner-approved Playground facelift uses semantic colors in both existing appearances.
+
+| Role | Use |
+| --- | --- |
+| Primary | The featured simulation action and front-channel flow emphasis |
+| Secondary | Live demo and alternate lesson actions |
+| Ternary | Neutral teaching context and back-channel signal |
+| Positive | Completed simulation stages and granted or established example outcomes |
+| Negative | Rejected or denied example outcomes |
+
+The OAuth page gives the existing Code Flow the featured artwork and two execution choices. The additional local lessons are arranged in a compact grid. In Explore the recap shows the latest exchange or actor-local check. Details use a fixed-size arrowhead aligned to the actor lanes, with a brief traveling highlight. At narrow widths the exchange caption stays readable above the playback controls while the diagram can scroll independently. Reduced motion keeps the diagrams steady and preserves manual step navigation.
+
 ## Proposed colors (subject to accessibility testing)
 
 | Token      | Hex       | Purpose                            |

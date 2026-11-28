@@ -95,6 +95,26 @@ test('shipped simulation keeps participant order, directional selection and read
       'data-target-participant',
       'keycloak',
     );
+    await expect
+      .poll(async () =>
+        page.locator('.flow-path > path').evaluate((path) => {
+          if (!(path instanceof SVGPathElement)) return false;
+          const matrix = path.getScreenCTM();
+          if (!matrix) return false;
+          const lanes = path.closest('.flow-diagram');
+          const from = lanes?.querySelector('[data-participant="bff"]')?.getBoundingClientRect();
+          const to = lanes?.querySelector('[data-participant="keycloak"]')?.getBoundingClientRect();
+          if (!from || !to) return false;
+          const start = path.getPointAtLength(0).matrixTransform(matrix);
+          const end = path.getPointAtLength(path.getTotalLength()).matrixTransform(matrix);
+          return (
+            Math.abs(start.x - from.x - from.width / 2) < 2 &&
+            Math.abs(end.x - to.x - to.width / 2) < 2 &&
+            Math.abs(matrix.a - matrix.d) < 0.01
+          );
+        }),
+      )
+      .toBe(true);
     const participants = await page.locator('.flow-participant').evaluateAll((elements) =>
       elements.map((element) => ({
         top: element.getBoundingClientRect().top,

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { MissionWorkspace } from '../../application/useMissionWorkspace';
 import { RuntimeActionButton } from './RuntimeActionButton';
@@ -26,6 +26,11 @@ export function ExploreView({
   const { t } = useTranslation('mission');
   const experience = execution.experience;
   const simulated = execution.kind === 'simulation';
+  const latestStep = simulated ? execution.events.at(-1) : undefined;
+  const activeActors =
+    latestStep?.kind === 'message'
+      ? [latestStep.sourceActorId, latestStep.targetActorId]
+      : [latestStep?.actorId];
   let progressReady = false;
   let retainedAuthentication = false;
   let incomplete = false;
@@ -112,13 +117,18 @@ export function ExploreView({
                 role="group"
                 aria-label={t('control.participantOverview')}
               >
-                {experience.participants.map((participant) => (
-                  <div className="mc-participant" key={participant.id}>
-                    <WorkspaceIcon name={participant.icon} />
-                    <strong>{t(participant.titleKey)}</strong>
-                    <span>{t(participant.descriptionKey)}</span>
-                  </div>
-                ))}
+                {experience.participants.map((participant) => {
+                  const active = participant.actorIds.some((id) => activeActors.includes(id));
+                  return (
+                    <div className="mc-participant" key={participant.id} data-active={active}>
+                      <Fragment key={active ? latestStep?.id : undefined}>
+                        <WorkspaceIcon name={participant.icon} />
+                      </Fragment>
+                      <strong>{t(participant.titleKey)}</strong>
+                      <span>{t(participant.descriptionKey)}</span>
+                    </div>
+                  );
+                })}
               </div>
             )}
             {compactOverview && (
