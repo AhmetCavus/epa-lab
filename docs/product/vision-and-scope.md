@@ -12,6 +12,12 @@ Primary: software developers and architects who need to understand protocols and
 
 ## Product model
 
+**Public discovery launch, 2026-11-29.** The catalog and OAuth selection expose readable
+project information and social metadata. The two discovery pages support optional,
+consent-based traffic measurement when a dedicated GA4 stream is configured. Protocol
+workspaces remain outside analytics. See the
+[approved launch change](../../openspec/changes/public-launch-discovery-and-analytics/proposal.md).
+
 **Owner-authorized extension, 2026-11-28:** the catalog groups OAuth 2.0/OIDC under
 `/missions/oauth`, preserves the existing Code and ePA workspaces, and adds local
 Device, Client Credentials, Refresh Token, OIDC identity and basic SAML walkthroughs.
@@ -54,7 +60,7 @@ A polished catalog and reusable workspace hosting one genuine end-to-end OAuth/O
 
 - Native mobile/desktop clients; own login/password form; new authorization server or IdP.
 - Real gematik/TI/ePA/VAU connectivity, patient data, certification or regulatory compliance claims.
-- Production public multi-tenant deployment, self-service user management, analytics, badges/leaderboards, AI tutor.
+- Production public multi-tenant deployment, self-service user management, mission analytics, badges/leaderboards, AI tutor.
 - Arbitrary protocol scripting, installable mission marketplace or runtime plugin engine.
 - PAR and full security-experiment suite until later approved changes.
 

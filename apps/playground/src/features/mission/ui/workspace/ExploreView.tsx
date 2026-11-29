@@ -51,7 +51,7 @@ export function ExploreView({
     (action) =>
       action.id !== 'resource' &&
       action.id !== experience.primaryAction &&
-      (!simulated || !['start', 'advance'].includes(action.id)),
+      (!simulated || (!action.disabled && !['start', 'advance'].includes(action.id))),
   );
   const completed = experience.stages.filter((stage) => stage.outcome === 'complete').length;
 

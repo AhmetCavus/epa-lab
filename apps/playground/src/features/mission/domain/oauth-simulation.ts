@@ -107,3 +107,13 @@ export function reduceOAuthSimulation(
   }
   return state;
 }
+import type { DemoToken } from './synthetic-resource';
+
+export interface SimulatedTokenResponse {
+  readonly eventId: string;
+  readonly body: {
+    readonly access_token: DemoToken;
+    readonly token_type: 'Bearer';
+    readonly scope: 'openid' | 'openid demo.fhir.read';
+  };
+}

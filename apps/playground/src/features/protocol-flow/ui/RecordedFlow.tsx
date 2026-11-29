@@ -19,6 +19,7 @@ interface RecordedFlowProps {
   incomplete: boolean;
   renderIcon: (participant: FlowParticipant) => ReactNode;
   presentation?: 'observed' | 'simulated';
+  stepSupplement?: ReactNode;
 }
 
 export function RecordedFlow({
@@ -30,6 +31,7 @@ export function RecordedFlow({
   incomplete,
   renderIcon,
   presentation = 'observed',
+  stepSupplement,
 }: RecordedFlowProps) {
   const { t } = useTranslation('protocol-flow');
   const events = providedEvents.filter((event) => matchesEventPresentation(event, presentation));
@@ -169,6 +171,7 @@ export function RecordedFlow({
             <p>{t(event?.explanationKey ?? emptyDescriptionKey)}</p>
             <p className="flow-observer">{observerText}</p>
           </section>
+          {stepSupplement}
         </div>
         <aside className="flow-overview" aria-labelledby="flow-overview-title">
           <h3 id="flow-overview-title">{t('playback.overview')}</h3>

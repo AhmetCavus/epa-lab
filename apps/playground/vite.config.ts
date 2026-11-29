@@ -32,6 +32,11 @@ export function privateOrigin(candidate: string | undefined): string {
 
 export default defineConfig(({ command, mode, isPreview }) => {
   const enabled = command === 'serve' && !isPreview && mode === 'private';
+  const publicBuild = command === 'build' && mode === 'public-oauth';
+  const measurementId = publicBuild ? (process.env.PLAYGROUND_GA_MEASUREMENT_ID?.trim() ?? '') : '';
+  if (measurementId && !/^G-[A-Z0-9]{6,24}$/.test(measurementId)) {
+    throw new Error('PLAYGROUND_GA_MEASUREMENT_ID must be a GA4 web-stream measurement ID');
+  }
   const origin = enabled ? privateOrigin(process.env.PLAYGROUND_PRIVATE_ORIGIN) : '';
   const target = enabled ? privateOrigin(process.env.PLAYGROUND_BFF_TARGET) : undefined;
   const logger = createLogger();
@@ -40,7 +45,8 @@ export default defineConfig(({ command, mode, isPreview }) => {
     define: {
       __PLAYGROUND_PRIVATE_OAUTH__: JSON.stringify(enabled),
       __PLAYGROUND_PRIVATE_ORIGIN__: JSON.stringify(origin),
-      __PLAYGROUND_PUBLIC_OAUTH__: JSON.stringify(command === 'build' && mode === 'public-oauth'),
+      __PLAYGROUND_PUBLIC_OAUTH__: JSON.stringify(publicBuild),
+      __PLAYGROUND_GA_MEASUREMENT_ID__: JSON.stringify(measurementId),
     },
     // Vite's default proxy error logger includes request URLs and exception stacks.
     // Private callback traffic must never reach that diagnostic surface.

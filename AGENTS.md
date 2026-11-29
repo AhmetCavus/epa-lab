@@ -1,5 +1,23 @@
 # Agent Guidelines — Auth Protocol Playground
 
+**Public discovery launch (2026-11-29):** the Playground serves official yappai browser
+icons, a LinkedIn preview, and crawler-readable catalog and OAuth pages. The public SPA is
+`sha256:19ec28877d61bc1da8de27f7c0c9c7f3db85c756ca66e3198d965083fb06d1f2`.
+GA4 activation awaits the Playground's dedicated measurement ID. See the
+[verified release and recovery record](openspec/changes/public-launch-discovery-and-analytics/verification.md).
+
+**All-mission narration public release (2026-11-28):** German and English event copy
+describes actions and results as they happen in each scenario. Mode badges and Inspector
+provenance identify the simulation. The release used SPA image
+`sha256:2475c10b766c6685ca3982383c9592581064ff69ab88d993081442a5cb2304f5`.
+See the [verified release and rollback record](openspec/changes/simulated-http-exchanges-and-progressive-actions/verification.md#all-mission-scenario-narration).
+
+**Simulated HTTP examples public release (2026-11-28):** Code Flow shows JSON at token
+issuance and a simulated BFF request plus response after a resource read. Example tokens
+are inert in-memory labels. The resource action appears once the example session exists.
+The release used SPA image `sha256:ed3b8630684506e481e2e131c15aedcdefd7be5de4b261107f49089ebc93e662`.
+See the [verified release and rollback record](openspec/changes/simulated-http-exchanges-and-progressive-actions/verification.md).
+
 **Code Flow narration follow-up (2026-11-28):** the German and English simulation steps
 describe the scenario actions in the present tense. The Keycloak identity step remains
 actor-local. Both public locales passed on SPA image `sha256:c669b55f1597f6b2365d12f2c199283fc9f29b2cf74b079836f7c5472a276615`.

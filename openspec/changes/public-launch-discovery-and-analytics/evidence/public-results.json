@@ -1,0 +1,52 @@
+{
+  "bundle": "/assets/index-CWVrTSlM.js",
+  "crawlers": [
+    {
+      "path": "/",
+      "agent": "LinkedInBot/1.0",
+      "canonical": "/missions",
+      "status": 200
+    },
+    {
+      "path": "/missions",
+      "agent": "Mozilla/5.0 (compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot)",
+      "canonical": "/missions",
+      "status": 200
+    },
+    {
+      "path": "/missions/oauth",
+      "agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+      "canonical": "/missions/oauth",
+      "status": 200
+    }
+  ],
+  "noJavaScript": "passed",
+  "socialImage": [
+    1200,
+    627
+  ],
+  "robots": "passed",
+  "sitemap": "passed",
+  "llms": "passed",
+  "notFound": 404,
+  "reviews": [
+    {
+      "locale": "de",
+      "theme": "dark",
+      "width": 1366,
+      "analyticsRequests": 0,
+      "simulation": "passed",
+      "anonymousSession": "passed",
+      "accessibility": "passed"
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "analyticsRequests": 0,
+      "simulation": "passed",
+      "anonymousSession": "passed",
+      "accessibility": "passed"
+    }
+  ]
+}

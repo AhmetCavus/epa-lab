@@ -8,10 +8,10 @@ export function OAuthVariants({ runtimeEnabled }: { runtimeEnabled: boolean }) {
   const { t } = useTranslation('mission');
   const [code, ...lessons] = oauthVariants;
   const codePaths = workspacePaths(code, runtimeEnabled);
-  const title = t('simulation.lessons.groupTitle');
+  const title = t('common:seo.oauthTitle');
 
   useEffect(() => {
-    document.title = `${title} · Auth Protocol Playground`;
+    document.title = title;
   }, [title]);
 
   return (
@@ -20,7 +20,7 @@ export function OAuthVariants({ runtimeEnabled }: { runtimeEnabled: boolean }) {
         <Link className="variant-back" to="/missions">
           {t('common:actions.backArrow')}
         </Link>
-        <h1>{title}</h1>
+        <h1>{t('simulation.lessons.groupTitle')}</h1>
         <p className="intro-copy">{t('simulation.lessons.groupIntro')}</p>
       </header>
 

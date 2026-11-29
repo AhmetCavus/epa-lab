@@ -22,7 +22,7 @@ for (const locale of ['de', 'en']) {
     await expect(page.locator('[data-runtime-action="resource"]')).toBeEnabled();
     await page.locator('[data-runtime-action="resource"]').click();
     await expect(page.locator('.mc-resource-result')).toHaveAttribute('data-outcome', 'conceptual');
-    await expect(page.locator('.mc-resource-result')).toContainText(/KONZEPT|CONCEPT/);
+    await expect(page.locator('.mc-resource-result')).toContainText(/KONZEPT|CONCEPT/i);
     await expect(page.locator('.mc-resource-result')).not.toContainText('200');
     await expect(page.locator('.mc-resource-result pre')).toHaveCount(0);
     await expect(page.locator('.mc-resource-result')).not.toContainText('Basic');

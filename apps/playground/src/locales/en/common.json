@@ -34,12 +34,12 @@
     "backArrow": "← Back to Missions"
   },
   "titles": {
-    "catalog": "Mission Catalog · Auth Protocol Playground",
+    "catalog": "Auth Protocol Playground · yappai Duisburg",
     "workspace": "{{mission}} · Mission Control",
     "notFound": "Page not found · Auth Protocol Playground"
   },
   "description": "Explore protocol roles and safe evidence in a fixture-only learning workspace.",
-  "description_public": "Explore OAuth with synthetic data and safe protocol observations.",
+  "description_public": "Explore OAuth 2.0, OpenID Connect, SAML, and ePA with interactive walkthroughs. A publicly documented learning project by yappai in Duisburg, Germany.",
   "site": {
     "source": "Source code on GitHub",
     "light": "Enable light mode",
@@ -49,8 +49,7 @@
     "imprint": "Imprint",
     "storage": "Storage settings",
     "close": "Close",
-    "product": "A product by",
-    "storageText": "Simulations run only in the browser. Progress stays in memory and is discarded on reload. Only explicitly selected language and appearance preferences are stored locally as auth-protocol-playground.locale and auth-protocol-playground.theme when the browser allows it.",
+    "storageText": "Simulations run only in the browser. Progress stays in memory and is discarded on reload. Explicitly selected language and appearance preferences are stored locally as auth-protocol-playground.locale and auth-protocol-playground.theme when the browser allows it.",
     "liveStorage": "The separately selected live OAuth demo uses essential HttpOnly session cookies. OAuth tokens stay on the server in the BFF. JavaScript cannot access cookie values. Logging out ends local authentication; provider login can remain separate.",
     "noTracking": "This learning interface embeds no analytics or advertising trackers. Local preferences can be removed through the browser’s website-data settings. A simulated session is not a real login.",
     "usage": "About this demo",
@@ -60,5 +59,21 @@
     "hosting": "Actual website and live API access involves technical connection data processed by the participating services. These storage notes describe the application; confirmed additional operator details about retention and providers are maintained separately.",
     "operatorBrand": "yappai",
     "email": "ahmet.cavus@yappai.de"
+  },
+  "seo": {
+    "oauthTitle": "OAuth 2.0 & OpenID Connect · Auth Protocol Playground",
+    "oauthDescription": "Explore Authorization Code with PKCE, Device Flow, Client Credentials, Refresh Token, and OpenID Connect in interactive walkthroughs.",
+    "publisher": "Software engineering and AI services in Duisburg, Germany",
+    "publisherUrl": "https://yappai.de/en/digitalization"
+  },
+  "analytics": {
+    "title": "Optional site analytics",
+    "intro": "With your consent, we use Google Analytics to measure visits to the mission catalog.",
+    "essential": "Essential only",
+    "accept": "Allow analytics",
+    "frame": "Google Analytics for the catalog",
+    "details": "If you consent, the catalog loads Google Analytics 4 from Google Ireland Limited. Google receives technical connection data, the catalog page visited and, where applicable, the label for our LinkedIn link. Processing may take place in the United States. Measurement is limited to the catalog and OAuth selection.",
+    "choice": "Your choice is stored locally as auth-protocol-playground.analytics-consent. You can withdraw consent at any time in Storage settings. The Playground also works with analytics disabled.",
+    "googlePrivacy": "Google Privacy Policy"
   }
 }

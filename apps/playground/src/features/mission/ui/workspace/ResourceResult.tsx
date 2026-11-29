@@ -2,6 +2,7 @@ import { useRef, useState, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { PresentedResourceResult } from '../../domain/synthetic-resource';
 import { WorkspaceIcon } from './WorkspaceIcon';
+import { ResourceRequestExample } from './SimulatedHttpExamples';
 
 const tabs = ['json', 'overview', 'metadata'] as const;
 type Tab = (typeof tabs)[number];
@@ -22,9 +23,11 @@ export function ResourceResult({
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const resource = result?.outcome === 'allowed' ? result.resource : undefined;
-  const json = resource ? JSON.stringify(resource, null, 2) : '';
-  const state = loading ? 'loading' : (result?.outcome ?? 'empty');
   const simulated = result?.source === 'simulated';
+  const request = simulated && result.outcome !== 'conceptual' ? result.request : undefined;
+  const body = simulated && result.outcome === 'denied' ? result.body : resource;
+  const json = body ? JSON.stringify(body, null, 2) : '';
+  const state = loading ? 'loading' : (result?.outcome ?? 'empty');
 
   function navigateTabs(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     let next = index;
@@ -54,8 +57,10 @@ export function ResourceResult({
     <section
       className="mc-resource-result"
       data-outcome={state}
+      data-example={request ? 'exchange' : undefined}
       aria-label={t('control.results.heading')}
     >
+      {request && <ResourceRequestExample request={request} />}
       <div className="mc-resource-summary">
         <div className="mc-result-state" role="status" aria-atomic="true">
           <WorkspaceIcon name={state === 'allowed' ? 'check' : 'shield'} />
@@ -133,8 +138,11 @@ export function ResourceResult({
           >
             {tab === 'json' && (
               <>
-                {resource ? (
+                {body ? (
                   <>
+                    {request && (
+                      <p className="mc-http-body-label">{t('simulation.http.responseBody')}</p>
+                    )}
                     <button className="mc-button mc-copy" onClick={() => void copyJson()}>
                       {t('control.results.copy')}
                     </button>

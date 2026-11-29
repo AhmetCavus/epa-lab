@@ -143,8 +143,8 @@
   "simulation": {
     "count_one": "{{count}} simulated event",
     "count_other": "{{count}} simulated events",
-    "order": "Deterministic simulation sequence – no observed protocol events.",
-    "empty": "Explicitly start the simulation. No events exist until it starts.",
+    "order": "Events are listed in the order they occur in the run.",
+    "empty": "Start the simulation to see the first event.",
     "source": "SIMULATED – local learning simulation",
     "conceptualSource": "SIMULATED / CONCEPTUAL – no real ePA flow",
     "noObserver": "No real observer – simulation",
@@ -152,17 +152,17 @@
     "elapsed": "+{{milliseconds}} ms (virtual, simulated)",
     "evidence": "Simulated explanation",
     "details": "Only predefined safe simulation fields; no observed HTTP content.",
-    "flowNote": "Interactive learning simulation. Every step and time is simulated; no server is contacted.",
+    "flowNote": "Follow the exchange in order or select an earlier step to review it.",
     "outcomes": {
-      "pending": "Simulated step",
-      "succeeded": "Simulated success",
-      "rejected": "Simulated rejection",
-      "denied": "Simulated access denied",
-      "established": "Simulated session established",
-      "allowed": "Simulated access allowed"
+      "pending": "In progress",
+      "succeeded": "Step completed",
+      "rejected": "Rejected",
+      "denied": "Access denied",
+      "established": "Established",
+      "allowed": "Access granted"
     },
     "traceId": "Local simulation ID",
-    "local": "Actor-local explanation (simulated)",
+    "local": "Internal step",
     "controls": "Simulation playback",
     "position": "Simulation position"
   }

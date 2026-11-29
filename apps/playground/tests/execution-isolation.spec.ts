@@ -76,5 +76,13 @@ test('returning to live restores only real authoritative state and never logs in
     .click();
   await expect(page.locator('[data-runtime-action="start"]').first()).toBeEnabled();
   await expect(page.locator('[data-runtime-action="resource"]')).toBeDisabled();
-  expect(fixture.calls.map((call) => call.path)).toEqual(['/api/oauth/session']);
+  // A development mount can replay the read. The boundary permits only session restoration.
+  expect(fixture.calls.length).toBeGreaterThanOrEqual(1);
+  expect(fixture.calls.length).toBeLessThanOrEqual(2);
+  expect(fixture.calls.map(({ method, path }) => ({ method, path }))).toEqual(
+    Array.from({ length: fixture.calls.length }, () => ({
+      method: 'GET',
+      path: '/api/oauth/session',
+    })),
+  );
 });

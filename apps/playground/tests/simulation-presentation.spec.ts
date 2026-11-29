@@ -161,6 +161,14 @@ test('resource projection cannot present simulated content in a live result view
     status: 200,
     outcome: 'allowed',
     messageKey: 'execution.simulationNotice',
+    request: {
+      method: 'GET',
+      path: '/fhir/Basic/playground-demo',
+      headers: {
+        Authorization: 'Bearer DEMO_ONLY_1_NOT_A_TOKEN',
+        Accept: 'application/fhir+json',
+      },
+    },
     resource: {
       resourceType: 'Basic',
       id: 'playground-demo',
@@ -186,5 +194,7 @@ test('resource projection cannot present simulated content in a live result view
     );
   expect(render('simulated')).toContain('SIMULATION');
   expect(render('simulated')).toContain('playground-demo');
+  expect(render('simulated')).toContain('Bearer DEMO_ONLY_1_NOT_A_TOKEN');
   expect(render('observed')).not.toContain('playground-demo');
+  expect(render('observed')).not.toContain('DEMO_ONLY_1_NOT_A_TOKEN');
 });

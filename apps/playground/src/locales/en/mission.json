@@ -677,21 +677,27 @@
     "conceptualNotice": "CONCEPTUAL SIMULATION – no real ePA authentication"
   },
   "simulation": {
-    "recap": {
-      "title": "Latest simulated step",
-      "step": "Step {{sequence}}",
-      "empty": "Start the simulation. After each step, this recap explains what happened in the example."
+    "http": {
+      "tokenResponse": "Simulated token response · JSON",
+      "clientRequest": "Simulated BFF request · headers",
+      "responseBody": "Simulated response body",
+      "demoToken": "The access token is a fictional demo value."
     },
-    "scenario": "Simulation example",
-    "progress": "Simulated learning progress",
-    "objective": "Understand the flow in a local simulation. No real authentication takes place.",
-    "disclaimer": "Every step, outcome and time is simulated. No provider, BFF or Resource Server is contacted.",
-    "resourceTitle": "Simulate synthetic resource access",
+    "recap": {
+      "title": "Latest step",
+      "step": "Step {{sequence}}",
+      "empty": "Start the simulation to see what happens first."
+    },
+    "scenario": "Scenario",
+    "progress": "Run progress",
+    "objective": "Follow the messages and checks as the run unfolds.",
+    "disclaimer": "Choose an outcome for this run. Reset when you want to try another.",
+    "resourceTitle": "Read the protected resource",
     "resourceDescription": "Only Basic/playground-demo from local fictional data. No request to HAPI.",
-    "resourceReady": "The simulated session is ready. Explicitly request the local example resource.",
-    "resourceWaiting": "Complete the simulated authorization steps first.",
-    "resourceAllowed": "SIMULATED: a local fictional Basic resource, not a response from HAPI.",
-    "resourceDenied": "SIMULATED: this example lacks read permission. No real JWT or permission check took place.",
+    "resourceReady": "The application session is active. Request the resource to check read permission.",
+    "resourceWaiting": "Complete authorization before requesting the resource.",
+    "resourceAllowed": "The Resource Server grants read access and returns the example resource.",
+    "resourceDenied": "The Resource Server denies access because the token lacks read permission.",
     "actions": {
       "start": "Start simulation",
       "advance": "Next simulation step",
@@ -700,37 +706,37 @@
     },
     "scenarios": {
       "success": "Successful example flow",
-      "pkceRejected": "PKCE rejected (simulation)",
-      "missingPermission": "Missing read permission (simulation)"
+      "pkceRejected": "PKCE check fails",
+      "missingPermission": "Missing read permission"
     },
     "fields": {
-      "pkce": "Explained PKCE method",
+      "pkce": "PKCE challenge method",
       "operation": "Conceptual operation"
     },
     "states": {
       "idle": {
-        "title": "Ready for simulation",
-        "description": "Start the local learning flow. No login or server request is performed."
+        "title": "Ready to begin",
+        "description": "The BFF starts by preparing the PKCE request."
       },
       "authorizing": {
-        "title": "Simulated flow",
-        "description": "Advance one step or use the pausable animation. Every interaction stays in the browser."
+        "title": "Authorization in progress",
+        "description": "Advance one step at a time or play the exchange in Flow & details."
       },
       "session": {
-        "title": "Simulated session established",
-        "description": "This is a learning state, not real authentication. Resource permission has not yet been demonstrated."
+        "title": "Application session established",
+        "description": "The BFF can now request the protected resource."
       },
       "complete": {
-        "title": "Simulated resource read succeeded",
-        "description": "The local example shows an allowed read. It does not establish real HAPI authorization."
+        "title": "Resource returned",
+        "description": "Review the request and response in Resource Explorer."
       },
       "failed": {
-        "title": "Simulated flow rejected",
-        "description": "The selected failure example ends here. Reset the simulation for a fresh attempt."
+        "title": "PKCE exchange rejected",
+        "description": "Keycloak rejects the code exchange. Reset to try another outcome."
       },
       "denied": {
-        "title": "Simulated access denied",
-        "description": "This example separates a simulated session from permission to read a resource."
+        "title": "Resource access denied",
+        "description": "The application session stays active. The Resource Server denies the read because the token lacks permission."
       }
     },
     "oauth": {
@@ -751,178 +757,178 @@
       "events": {
         "authorization": {
           "title": "BFF prepares the PKCE request",
-          "summary": "SIMULATED: The BFF acts as the confidential OAuth client. It prepares a PKCE challenge from a fresh code verifier.",
+          "summary": "The BFF acts as the confidential OAuth client. It prepares a PKCE challenge from a fresh code verifier.",
           "explanation": "The BFF keeps the code verifier for the token exchange. The authorization request carries the PKCE challenge."
         },
         "redirect": {
           "title": "BFF redirects the browser",
-          "summary": "SIMULATED: The BFF redirects the browser to Keycloak to begin sign-in.",
+          "summary": "The BFF redirects the browser to Keycloak to begin sign-in.",
           "explanation": "The browser follows the redirect to Keycloak, which handles the user’s sign-in."
         },
         "authorization-request": {
           "title": "Browser sends the PKCE challenge",
-          "summary": "SIMULATED: The browser sends the authorization request with the PKCE challenge to Keycloak.",
+          "summary": "The browser sends the authorization request with the PKCE challenge to Keycloak.",
           "explanation": "Keycloak binds the challenge to the authorization code it issues after sign-in."
         },
         "identity": {
           "title": "Keycloak verifies the user’s identity",
-          "summary": "SIMULATED: Keycloak checks the example user’s sign-in and confirms their identity.",
+          "summary": "Keycloak checks the example user’s sign-in and confirms their identity.",
           "explanation": "Keycloak performs the sign-in check as the identity provider. After successful sign-in, the authorization server continues the Code Flow."
         },
         "callback": {
           "title": "Browser returns the authorization code",
-          "summary": "SIMULATED: The browser brings the authorization code back to the BFF.",
+          "summary": "The browser brings the authorization code back to the BFF.",
           "explanation": "The browser delivers the code to the BFF’s registered redirect URI. The BFF handles the next exchange server-side."
         },
         "exchange": {
           "title": "BFF exchanges the code with PKCE",
-          "summary": "SIMULATED: The BFF sends the authorization code and the PKCE code verifier to Keycloak’s token endpoint.",
+          "summary": "The BFF sends the authorization code and the PKCE code verifier to Keycloak’s token endpoint.",
           "explanation": "Keycloak computes a challenge from the verifier and compares it with the challenge in the authorization request before issuing tokens."
         },
         "token-response": {
           "title": "Keycloak returns the tokens",
-          "summary": "SIMULATED: The PKCE check succeeds. Keycloak returns an ID token and an access token to the BFF.",
+          "summary": "The PKCE check succeeds. Keycloak returns an ID token and an access token to the BFF.",
           "explanation": "The ID token tells the BFF who signed in. The access token is for requesting the protected resource."
         },
         "validation": {
           "title": "BFF validates the ID token",
-          "summary": "SIMULATED: The BFF checks the ID token’s signature, issuer, audience and expiry.",
+          "summary": "The BFF checks the ID token’s signature, issuer, audience and expiry.",
           "explanation": "The BFF verifies that the ID token came from the expected issuer, is intended for this client and is still valid."
         },
         "session": {
           "title": "BFF establishes the application session",
-          "summary": "SIMULATED: The BFF opens an application session for the signed-in user.",
+          "summary": "The BFF opens an application session for the signed-in user.",
           "explanation": "The application session represents the signed-in user. The Resource Server separately checks permission to read the resource."
         },
         "pkce-rejected": {
           "title": "Keycloak rejects the PKCE exchange",
-          "summary": "SIMULATED: The verifier does not match the original PKCE challenge. Keycloak rejects the exchange, so the BFF cannot establish a session.",
+          "summary": "The verifier does not match the original PKCE challenge. Keycloak rejects the exchange, so the BFF cannot establish a session.",
           "explanation": "Keycloak derives a challenge from the verifier it receives. A mismatch ends the exchange before any tokens are issued."
         },
         "resource-request": {
           "title": "BFF requests the protected resource",
-          "summary": "SIMULATED: The BFF sends the access token to the Resource Server and requests the example Basic resource.",
+          "summary": "The BFF sends the access token to the Resource Server and requests the example Basic resource.",
           "explanation": "The Resource Server evaluates the token and the permission required for the read."
         },
         "resource-allowed": {
           "title": "Resource Server allows the read",
-          "summary": "SIMULATED: The Resource Server accepts the access token and returns the example Basic resource.",
+          "summary": "The Resource Server accepts the access token and returns the example Basic resource.",
           "explanation": "The token grants the required read permission. The result panel shows the fictional Basic resource."
         },
         "resource-denied": {
           "title": "Resource Server denies the read",
-          "summary": "SIMULATED: The access token lacks demo.fhir.read. The Resource Server denies the request.",
+          "summary": "The access token lacks demo.fhir.read. The Resource Server denies the request.",
           "explanation": "The user is signed in. The Resource Server still requires the demo.fhir.read permission for this request."
         }
       }
     },
-    "resourceFinished": "The fixed simulation example is complete. Inspect the result or reset the simulation.",
+    "resourceFinished": "Review the response or reset to try another outcome.",
     "epa": {
-      "objective": "Interactively explore ePA roles, PAR and protocol boundaries as concepts.",
-      "disclaimer": "All steps and virtual timings are SIMULATED and CONCEPTUAL. No gematik integration, certification or conformance claim.",
-      "clientRole": "OAuth client toward the IdP (conceptual)",
-      "providerRole": "AS/IdP responsibility in the learning model",
-      "protectedRole": "Protected system boundary, no VAU protocol",
-      "protectedAction": "Explain conceptual protected access",
-      "protectedTitle": "Conceptual protected access",
-      "protectedDescription": "Security-boundary explanation only. No endpoint, HTTP result or clinical/FHIR payload is invented.",
-      "protectedResult": "SIMULATED / CONCEPTUAL: the protected boundary is explained. No real authorization, VAU communication or data response.",
-      "conceptualOutcome": "Concept explained",
+      "objective": "Follow the ePA app from the access request through PAR and identity verification.",
+      "disclaimer": "The model ends at the VAU boundary.",
+      "clientRole": "OAuth client toward the identity provider",
+      "providerRole": "Authorization server and identity provider",
+      "protectedRole": "Boundary of the protected ePA system",
+      "protectedAction": "Continue to the VAU boundary",
+      "protectedTitle": "Access to the protected system",
+      "protectedDescription": "Follow the hand-off from application authorization to the boundary of the protected ePA system.",
+      "protectedResult": "The flow ends at the VAU boundary, before the hand-off to the protected ePA system.",
+      "conceptualOutcome": "VAU boundary · conceptual",
       "scenarios": {
-        "success": "Conceptual journey",
-        "parRejected": "Conceptual PAR rejection"
+        "success": "Request accepted",
+        "parRejected": "PAR rejected"
       },
       "stages": {
         "par": {
-          "title": "PAR and roles",
-          "description": "Direct service communication from OAuth client to IdP; browser navigation remains separate."
+          "title": "Pushed authorization request",
+          "description": "The authorization service sends the request directly to the identity provider. The app follows the redirect separately."
         },
         "identity": {
-          "title": "Identity and authorization boundaries",
-          "description": "Conceptual responsibilities without real login or tokens."
+          "title": "Identity and authorization",
+          "description": "The identity provider verifies the user. The authorization service handles the access decision."
         },
         "protected": {
-          "title": "Protected boundary",
-          "description": "Explicitly open an explanation without patient data or VAU transactions."
+          "title": "Protected system boundary",
+          "description": "The app proceeds to the VAU boundary, where this run ends."
         }
       },
       "states": {
         "idle": {
-          "title": "Conceptual simulation ready",
-          "description": "Start opens the first step paused. No services are contacted."
+          "title": "Ready to begin",
+          "description": "The run starts when the user opens the ePA app."
         },
         "authorizing": {
-          "title": "Conceptual journey paused",
-          "description": "Use Step or Play to explore roles and channels."
+          "title": "Authorization in progress",
+          "description": "Follow the request and the decisions it triggers."
         },
         "session": {
-          "title": "Conceptual authorization boundary reached",
-          "description": "No real session. The protected-access explanation requires its own action."
+          "title": "Authorization boundary reached",
+          "description": "Continue to see where the protected ePA system begins."
         },
         "complete": {
-          "title": "Conceptual journey explained",
-          "description": "Local learning history only; no ePA or FHIR response."
+          "title": "VAU boundary reached",
+          "description": "The run ends before access to the protected system."
         },
         "failed": {
-          "title": "Conceptual PAR rejected",
-          "description": "The example stops before redirection. Reset starts a new learning attempt."
+          "title": "PAR rejected",
+          "description": "The identity provider rejects the request before the app receives a redirect."
         }
       },
       "events": {
         "intent": {
-          "title": "Explain access intent",
-          "summary": "SIMULATED / CONCEPTUAL: A fictional insured person starts the learning model.",
-          "explanation": "A fictional insured person starts the learning model."
+          "title": "User opens the ePA app",
+          "summary": "The insured person opens the ePA app (FdV) to access their record.",
+          "explanation": "The FdV represents the user-facing entry point. The authorization service handles the next step."
         },
         "fdv-request": {
-          "title": "FdV to authorization service",
-          "summary": "SIMULATED / CONCEPTUAL: The FdV conveys conceptual access intent; no real request is sent here.",
-          "explanation": "The FdV conveys conceptual access intent; no real request is sent here."
+          "title": "App contacts the authorization service",
+          "summary": "The FdV forwards the user’s access request to the ePA authorization service.",
+          "explanation": "The authorization service prepares the request to the sectoral identity provider."
         },
         "par": {
-          "title": "Direct PAR",
-          "summary": "SIMULATED / CONCEPTUAL: The ePA authorization service acts as OAuth client toward the IdP. PAR is direct service communication, distinct from a browser redirect.",
-          "explanation": "The ePA authorization service acts as OAuth client toward the IdP. PAR is direct service communication, distinct from a browser redirect."
+          "title": "Authorization service pushes the request",
+          "summary": "The authorization service sends the authorization parameters directly to the identity provider using PAR.",
+          "explanation": "The authorization service acts as the OAuth client here. It sends the parameters over the back channel before redirecting the user."
         },
         "par-reference": {
-          "title": "Explain PAR reference",
-          "summary": "SIMULATED / CONCEPTUAL: The model explains request_uri as a reference; it generates no usable reference and names no normative endpoint.",
-          "explanation": "The model explains request_uri as a reference; it generates no usable reference and names no normative endpoint."
+          "title": "Identity provider returns the request reference",
+          "summary": "The identity provider accepts the PAR and returns a request_uri for the stored request.",
+          "explanation": "The reference lets the later navigation point to the parameters the identity provider already holds."
         },
         "redirect": {
-          "title": "Explain browser redirect",
-          "summary": "SIMULATED / CONCEPTUAL: The authorization service returns a conceptual redirect to the FdV. This is not another PAR.",
-          "explanation": "The authorization service returns a conceptual redirect to the FdV. This is not another PAR."
+          "title": "Authorization service sends the redirect",
+          "summary": "The authorization service returns a redirect carrying the request reference to the FdV.",
+          "explanation": "The redirect hands navigation back to the app. The original authorization parameters remain with the identity provider."
         },
         "identity-navigation": {
-          "title": "Navigation to IdP",
-          "summary": "SIMULATED / CONCEPTUAL: The user agent conceptually follows to identity verification. No real page is opened.",
-          "explanation": "The user agent conceptually follows to identity verification. No real page is opened."
+          "title": "App opens the identity provider",
+          "summary": "The FdV follows the redirect to the sectoral identity provider.",
+          "explanation": "The user reaches the identity provider over the front channel, with the reference linking this step to the earlier PAR."
         },
         "identity-boundary": {
-          "title": "Identity boundary",
-          "summary": "SIMULATED / CONCEPTUAL: Actor-local conceptual explanation: no observed IdP transaction, real authenticator or device binding.",
-          "explanation": "Actor-local conceptual explanation: no observed IdP transaction, real authenticator or device binding."
+          "title": "Identity provider checks the user’s identity",
+          "summary": "The identity provider checks the insured person’s identity before handing the outcome back to the authorization flow.",
+          "explanation": "The identity check is the provider’s responsibility. The authorization service handles the access decision that follows."
         },
         "authorization-boundary": {
-          "title": "Authorization boundary",
-          "summary": "SIMULATED / CONCEPTUAL: The learning model reaches a conceptual authorization boundary. It establishes no real session or TI permission.",
-          "explanation": "The learning model reaches a conceptual authorization boundary. It establishes no real session or TI permission."
+          "title": "Authorization service checks access",
+          "summary": "The authorization service reaches the access decision after identity verification.",
+          "explanation": "Identity establishes who is asking. Authorization determines which access the request may receive."
         },
         "par-rejected": {
-          "title": "PAR conceptually rejected",
-          "summary": "SIMULATED / CONCEPTUAL: This fixed failure example stops before browser redirection. It is not a real gematik error response.",
-          "explanation": "This fixed failure example stops before browser redirection. It is not a real gematik error response."
+          "title": "Identity provider rejects the PAR",
+          "summary": "The identity provider refuses the pushed request, and the authorization flow stops before redirection.",
+          "explanation": "The later navigation depends on a reference from an accepted PAR. Reset the run to try another example."
         },
         "protected-intent": {
-          "title": "Explain protected access",
-          "summary": "SIMULATED / CONCEPTUAL: An explicit learning action explains access intent. No FHIR or ePA data is read.",
-          "explanation": "An explicit learning action explains access intent. No FHIR or ePA data is read."
+          "title": "App prepares a protected operation",
+          "summary": "The FdV prepares to use the protected ePA system after reaching the authorization boundary.",
+          "explanation": "The authorization decision is the prerequisite for the hand-off to the protected system."
         },
         "protected-boundary": {
-          "title": "VAU as a concept only",
-          "summary": "SIMULATED / CONCEPTUAL: The protected system boundary remains an actor-local explanation. No VAU handshake, clinical data or conformance evidence.",
-          "explanation": "The protected system boundary remains an actor-local explanation. No VAU handshake, clinical data or conformance evidence."
+          "title": "The flow reaches the VAU boundary",
+          "summary": "The flow ends at the VAU boundary, before the hand-off to the protected ePA system.",
+          "explanation": "This boundary separates application authorization from the protected communication and processing handled beyond it."
         }
       }
     },
@@ -933,62 +939,62 @@
       "choose": "Explore flows",
       "code": "Authorization Code Flow",
       "codeDescription": "Follow Authorization Code with PKCE, from the browser redirect to access to a protected resource.",
-      "resultTitle": "Learning outcome",
-      "resultIntro": "Follow the journey one step at a time. The latest-event card explains each step; Inspect shows its simulated evidence.",
-      "idle": "Ready for the learning journey",
-      "running": "Simulated learning journey",
-      "complete": "Example journey completed",
-      "failed": "Example journey rejected",
+      "resultTitle": "Run outcome",
+      "resultIntro": "See the current outcome here. Open Flow & details to revisit each exchange.",
+      "idle": "Ready to begin",
+      "running": "Run in progress",
+      "complete": "Run complete",
+      "failed": "Run rejected",
       "success": "Successful example",
-      "rejection": "Explain a rejection",
+      "rejection": "Rejected request",
       "device": {
         "title": "Device Flow",
         "description": "Understand authorization on a second device: device request, browser approval and controlled polling.",
         "steps": {
           "request": {
-            "title": "Request device authorization",
-            "summary": "SIMULATED: The constrained device asks the authorization server for device authorization.",
-            "explanation": "The constrained device asks the authorization server for device authorization."
+            "title": "Device starts authorization",
+            "summary": "The device sends a device authorization request to the authorization server.",
+            "explanation": "The device initiates the grant. A separate browser handles the user’s approval."
           },
           "instructions": {
-            "title": "Display approval instructions",
-            "summary": "SIMULATED: The server would return device_code, user_code and verification_uri. This lesson explains their roles without generating usable codes.",
-            "explanation": "The server would return device_code, user_code and verification_uri. This lesson explains their roles without generating usable codes."
+            "title": "Server returns the device and user codes",
+            "summary": "The authorization server returns device_code, user_code and verification_uri to the device.",
+            "explanation": "The device keeps device_code for polling and shows the user the user_code and the verification address."
           },
           "browser-approval": {
-            "title": "Use a separate browser",
-            "summary": "SIMULATED: The user opens the approval page on a second device. The original device does not collect a password or perform the user login.",
-            "explanation": "The user opens the approval page on a second device. The original device does not collect a password or perform the user login."
+            "title": "User opens the approval page",
+            "summary": "The user visits verification_uri on another device and enters user_code to find the pending request.",
+            "explanation": "The browser links the entered code to the request started by the device."
           },
           "pending": {
-            "title": "Wait for approval",
-            "summary": "SIMULATED: The device client polls the token endpoint at the prescribed interval. authorization_pending means the decision is still pending.",
-            "explanation": "The device client polls the token endpoint at the prescribed interval. authorization_pending means the decision is still pending."
+            "title": "Device polls for approval",
+            "summary": "The device checks the token endpoint with device_code. The request is still awaiting approval.",
+            "explanation": "The server responds with authorization_pending. The device waits until the next permitted poll."
           },
           "slow-down": {
-            "title": "Slow down polling",
-            "summary": "SIMULATED: For slow_down the client must increase its polling interval. This virtual presentation sends no repeated requests.",
-            "explanation": "For slow_down the client must increase its polling interval. This virtual presentation sends no repeated requests."
+            "title": "Server asks the device to poll less often",
+            "summary": "The authorization server returns slow_down. The device increases the interval between token requests.",
+            "explanation": "The device keeps the longer polling interval while it waits for approval."
           },
           "approve": {
-            "title": "Explain user approval",
-            "summary": "SIMULATED: Authentication and approval in the separate browser are explained conceptually. No actual identity check occurs.",
-            "explanation": "Authentication and approval in the separate browser are explained conceptually. No actual identity check occurs."
+            "title": "User approves the device",
+            "summary": "The user signs in on the second device and approves the pending request. The authorization server records the approval.",
+            "explanation": "The approval applies to this device authorization. The device learns the result when it polls again."
           },
           "issue": {
-            "title": "Return authorization to the device",
-            "summary": "SIMULATED: After approval, a permitted poll can return an access token. The simulation creates no token.",
-            "explanation": "After approval, a permitted poll can return an access token. The simulation creates no token."
+            "title": "Server returns the device access token",
+            "summary": "After approval, the authorization server answers the device’s next permitted poll with an access token.",
+            "explanation": "The token carries the scope granted to the device."
           },
           "access": {
-            "title": "Explain protected access",
-            "summary": "SIMULATED: The device uses the resulting authorization at the resource API. The resource server independently decides access.",
-            "explanation": "The device uses the resulting authorization at the resource API. The resource server independently decides access."
+            "title": "Device requests the protected resource",
+            "summary": "The device sends its access token to the resource API.",
+            "explanation": "The resource server checks whether the token allows this operation."
           },
           "expired": {
-            "title": "Device authorization expired",
-            "summary": "SIMULATED: expired_token ends this example attempt. The client would need to begin a new device authorization request.",
-            "explanation": "expired_token ends this example attempt. The client would need to begin a new device authorization request."
+            "title": "Device authorization expires",
+            "summary": "The approval window closes. The authorization server returns expired_token to the device.",
+            "explanation": "The device ends polling for this request. The user can start again with a new request."
           }
         }
       },
@@ -997,34 +1003,34 @@
         "description": "Machine-to-machine authorization: a confidential client acts with its own authorization, without a user login.",
         "steps": {
           "request": {
-            "title": "Client authenticates",
-            "summary": "SIMULATED: A confidential service authenticates at the token endpoint and requests grant_type=client_credentials with a bounded scope.",
-            "explanation": "A confidential service authenticates at the token endpoint and requests grant_type=client_credentials with a bounded scope."
+            "title": "Service requests an access token",
+            "summary": "The service authenticates at the token endpoint and sends grant_type=client_credentials with its requested scope.",
+            "explanation": "The confidential client requests authorization for its own service identity."
           },
           "validate": {
-            "title": "Check client and authorization",
-            "summary": "SIMULATED: The authorization server checks the client and its permitted authorization. There is no interactive resource-owner login.",
-            "explanation": "The authorization server checks the client and its permitted authorization. There is no interactive resource-owner login."
+            "title": "Authorization server checks the service",
+            "summary": "The authorization server verifies the client’s credentials and checks which scopes the service can request.",
+            "explanation": "The decision uses the client’s authorization and the requested scope."
           },
           "issue": {
-            "title": "Grant service authorization",
-            "summary": "SIMULATED: The server would issue a time-limited access token for the service. A refresh token should not be included for this grant.",
-            "explanation": "The server would issue a time-limited access token for the service. A refresh token should not be included for this grant."
+            "title": "Server issues a service access token",
+            "summary": "The authorization server returns a time-limited access token with the scope granted to the service.",
+            "explanation": "The service requests a fresh access token with its client credentials when the current token expires."
           },
           "access": {
-            "title": "Call an API as the service",
-            "summary": "SIMULATED: The service calls the resource API within its own authorization. No actual request is sent here.",
-            "explanation": "The service calls the resource API within its own authorization. No actual request is sent here."
+            "title": "Service calls the protected API",
+            "summary": "The service sends the access token in its API request.",
+            "explanation": "The token presents the service’s granted scope to the resource server."
           },
           "decision": {
-            "title": "Explain the access decision",
-            "summary": "SIMULATED: The resource server checks validity, audience and required permissions. Possessing a token is not blanket access.",
-            "explanation": "The resource server checks validity, audience and required permissions. Possessing a token is not blanket access."
+            "title": "Resource server checks the token and allows access",
+            "summary": "The resource server verifies the token’s validity, audience and required permissions. It grants the requested access.",
+            "explanation": "The resource server makes the access decision for this request using the privileges the token carries."
           },
           "invalid-client": {
-            "title": "Client authentication rejected",
-            "summary": "SIMULATED: invalid_client represents failed client authentication. This example grants no authorization.",
-            "explanation": "invalid_client represents failed client authentication. This example grants no authorization."
+            "title": "Authorization server rejects the service credentials",
+            "summary": "The authorization server cannot authenticate the client and returns invalid_client.",
+            "explanation": "The authorization request ends at client authentication."
           }
         }
       },
@@ -1033,39 +1039,39 @@
         "description": "Renew an existing grant: server-side storage, client binding, optional rotation and revocation.",
         "steps": {
           "prior-grant": {
-            "title": "Assume an existing grant",
-            "summary": "SIMULATED: This example begins after earlier authorization. The client holds a refresh token securely on the server; none is generated here.",
-            "explanation": "This example begins after earlier authorization. The client holds a refresh token securely on the server; none is generated here."
+            "title": "Client holds an existing grant",
+            "summary": "The client has a refresh token from an earlier authorization and keeps it on the server.",
+            "explanation": "The refresh step starts from the authorization the client already holds."
           },
           "request": {
-            "title": "Request renewal",
-            "summary": "SIMULATED: The client sends grant_type=refresh_token to the token endpoint and authenticates where required for that client.",
-            "explanation": "The client sends grant_type=refresh_token to the token endpoint and authenticates where required for that client."
+            "title": "Client requests a fresh access token",
+            "summary": "The client sends its refresh token with grant_type=refresh_token to the token endpoint.",
+            "explanation": "A confidential client also authenticates at the token endpoint."
           },
           "validate": {
-            "title": "Check grant and client binding",
-            "summary": "SIMULATED: The server checks validity, revocation and client binding. Requested scope must not exceed the original authorization.",
-            "explanation": "The server checks validity, revocation and client binding. Requested scope must not exceed the original authorization."
+            "title": "Server checks the refresh grant",
+            "summary": "The authorization server verifies that the refresh token is valid, belongs to this client and still represents an active grant.",
+            "explanation": "The server restricts the requested scope to the authorization already granted."
           },
           "issue": {
-            "title": "Explain renewed access",
-            "summary": "SIMULATED: The server can issue a new access token and optionally a new refresh token. Not every response rotates the refresh token.",
-            "explanation": "The server can issue a new access token and optionally a new refresh token. Not every response rotates the refresh token."
+            "title": "Server returns renewed tokens",
+            "summary": "The authorization server issues a fresh access token and includes a replacement refresh token for this attempt.",
+            "explanation": "The access token restores the client’s ability to call the API within the existing scope. The replacement token supports the next refresh."
           },
           "rotation": {
-            "title": "Handle example rotation",
-            "summary": "SIMULATED: In this rotation example the client replaces the old refresh token. Reuse can trigger detection and revocation of the grant.",
-            "explanation": "In this rotation example the client replaces the old refresh token. Reuse can trigger detection and revocation of the grant."
+            "title": "Client replaces the old refresh token",
+            "summary": "The client stores the replacement refresh token and discards the previous one.",
+            "explanation": "When the server rotates a refresh token, the client uses the replacement for its next refresh request."
           },
           "access": {
-            "title": "Use renewed authorization",
-            "summary": "SIMULATED: The client would call the resource API with the new access token. The simulation grants no real session or API authorization.",
-            "explanation": "The client would call the resource API with the new access token. The simulation grants no real session or API authorization."
+            "title": "Client calls the API with the renewed token",
+            "summary": "The client sends the fresh access token to the resource server.",
+            "explanation": "The resource server checks the new token and its permissions for the requested operation."
           },
           "invalid-grant": {
-            "title": "Renewal rejected",
-            "summary": "SIMULATED: invalid_grant can indicate a revoked or invalid refresh token. New user authorization may be required.",
-            "explanation": "invalid_grant can indicate a revoked or invalid refresh token. New user authorization may be required."
+            "title": "Server rejects the refresh grant",
+            "summary": "The authorization server rejects the invalid refresh token and returns invalid_grant.",
+            "explanation": "The client stops refreshing with this token and can ask for a fresh authorization when needed."
           }
         }
       },
@@ -1074,39 +1080,39 @@
         "description": "The identity layer on OAuth 2.0: openid scope, ID token and relying-party validation. It is not a separate OAuth grant.",
         "steps": {
           "request": {
-            "title": "Prepare an identity request",
-            "summary": "SIMULATED: The relying party adds openid to the code flow. State binds the transaction; this example explains a nonce for ID-token binding.",
-            "explanation": "The relying party adds openid to the code flow. State binds the transaction; this example explains a nonce for ID-token binding."
+            "title": "Client prepares an OpenID Connect request",
+            "summary": "The relying party prepares an Authorization Code request with the openid scope, state and a nonce.",
+            "explanation": "The nonce connects the ID token to this request. State connects the browser response to the client’s transaction."
           },
           "authorize": {
-            "title": "Authenticate at the OpenID provider",
-            "summary": "SIMULATED: The browser navigates to the authorization server acting as OpenID provider. Authentication occurs there, not in the playground.",
-            "explanation": "The browser navigates to the authorization server acting as OpenID provider. Authentication occurs there, not in the playground."
+            "title": "User signs in at the OpenID provider",
+            "summary": "The browser sends the request to the OpenID provider, where the user signs in.",
+            "explanation": "The OpenID provider verifies the user before continuing the authorization request."
           },
           "callback": {
-            "title": "Return the code",
-            "summary": "SIMULATED: After authentication the browser delivers the code response to the registered redirect URI. The relying party checks transaction binding.",
-            "explanation": "After authentication the browser delivers the code response to the registered redirect URI. The relying party checks transaction binding."
+            "title": "Browser returns the authorization code",
+            "summary": "The browser delivers the code to the relying party’s registered redirect URI. The client checks state.",
+            "explanation": "The client uses state to match the response to the request it opened."
           },
           "exchange": {
-            "title": "Exchange the code server-side",
-            "summary": "SIMULATED: The confidential client exchanges the code with PKCE on the server. This simulation generates no token or code values.",
-            "explanation": "The confidential client exchanges the code with PKCE on the server. This simulation generates no token or code values."
+            "title": "Client exchanges the code with PKCE",
+            "summary": "The relying party sends the authorization code and PKCE verifier to the provider’s token endpoint and gets the tokens back.",
+            "explanation": "The client receives the ID token it can use to verify the authentication result."
           },
           "validate": {
-            "title": "Validate the ID token",
-            "summary": "SIMULATED: The relying party checks signature, issuer, audience, expiry and the requested nonce. An access token does not replace this identity validation.",
-            "explanation": "The relying party checks signature, issuer, audience, expiry and the requested nonce. An access token does not replace this identity validation."
+            "title": "Client validates the ID token",
+            "summary": "The relying party checks the ID token’s signature, issuer, audience, expiry and nonce.",
+            "explanation": "These checks confirm that the token came from the expected provider and belongs to this client and its request."
           },
           "identity": {
-            "title": "Separate identity from access",
-            "summary": "SIMULATED: A valid ID token describes authentication to the relying party. It is not an access token for a resource API. The existing Code/OIDC playground offers the separate live flow.",
-            "explanation": "A valid ID token describes authentication to the relying party. It is not an access token for a resource API. The existing Code/OIDC playground offers the separate live flow."
+            "title": "Client recognizes the signed-in identity",
+            "summary": "The relying party uses the validated ID token to identify the signed-in user.",
+            "explanation": "The ID token describes authentication. The separate access token carries authorization for an API."
           },
           "nonce-mismatch": {
-            "title": "Nonce mismatch",
-            "summary": "SIMULATED: The expected nonce does not match in this example. The identity response is rejected; no real session is established.",
-            "explanation": "The expected nonce does not match in this example. The identity response is rejected; no real session is established."
+            "title": "Client rejects the ID token",
+            "summary": "The nonce in the ID token differs from the nonce sent with the request. The relying party rejects the authentication result.",
+            "explanation": "The client leaves the user signed out because it cannot link the ID token to this request."
           }
         }
       },
@@ -1115,44 +1121,44 @@
         "description": "SP-initiated browser SSO: service provider, identity provider, AuthnRequest and the boundaries of a SAML assertion.",
         "steps": {
           "visit": {
-            "title": "Open the protected application",
-            "summary": "SIMULATED: The user opens an application at the service provider. This example starts without a local application session.",
-            "explanation": "The user opens an application at the service provider. This example starts without a local application session."
+            "title": "User opens the service provider",
+            "summary": "The user opens the protected application in a browser. The service provider finds no application session.",
+            "explanation": "The application starts SAML sign-in for the user."
           },
           "request": {
-            "title": "Forward an AuthnRequest",
-            "summary": "SIMULATED: The service provider binds an AuthnRequest to the login attempt and redirects the browser to the identity provider.",
-            "explanation": "The service provider binds an AuthnRequest to the login attempt and redirects the browser to the identity provider."
+            "title": "Service provider sends an AuthnRequest",
+            "summary": "The service provider creates an AuthnRequest, associates it with the sign-in attempt and redirects the browser to the identity provider.",
+            "explanation": "The service provider can use the request later to match the response to this sign-in attempt."
           },
           "identity": {
-            "title": "Authenticate at the IdP",
-            "summary": "SIMULATED: Authentication occurs at the identity provider. The simulation collects no passwords and creates no real federation.",
-            "explanation": "Authentication occurs at the identity provider. The simulation collects no passwords and creates no real federation."
+            "title": "User signs in at the identity provider",
+            "summary": "The browser carries the AuthnRequest to the identity provider. The identity provider verifies the user’s identity.",
+            "explanation": "The identity provider uses that authentication result to prepare its response."
           },
           "response": {
-            "title": "Carry a SAML Response through the browser",
-            "summary": "SIMULATED: In this simplified browser-SSO example the browser receives a SAML Response to deliver to the SP assertion consumer service.",
-            "explanation": "In this simplified browser-SSO example the browser receives a SAML Response to deliver to the SP assertion consumer service."
+            "title": "Identity provider returns a SAML Response",
+            "summary": "The identity provider sends a SAML Response with an assertion to the browser for delivery to the service provider.",
+            "explanation": "The assertion describes the user’s authentication and is intended for the service provider."
           },
           "acs": {
-            "title": "Deliver the response to the ACS",
-            "summary": "SIMULATED: The browser delivers the response to the intended ACS. The assertion and transport are not an OAuth access token.",
-            "explanation": "The browser delivers the response to the intended ACS. The assertion and transport are not an OAuth access token."
+            "title": "Browser delivers the response to the ACS",
+            "summary": "The browser posts the SAML Response to the service provider’s Assertion Consumer Service (ACS).",
+            "explanation": "The ACS receives the response and hands it to the service provider for validation."
           },
           "validate": {
-            "title": "Check trust and conditions",
-            "summary": "SIMULATED: The SP must check signature/trust, issuer, audience, recipient, time conditions and request correlation. This lesson generates no XML or signatures and performs no actual validation.",
-            "explanation": "The SP must check signature/trust, issuer, audience, recipient, time conditions and request correlation. This lesson generates no XML or signatures and performs no actual validation."
+            "title": "Service provider validates the assertion",
+            "summary": "The service provider verifies the signature and trusted issuer, then checks the audience, recipient, time limits and request reference.",
+            "explanation": "The checks tie the response to a trusted provider, this service and the original sign-in request."
           },
           "session": {
-            "title": "Explain the local SP session",
-            "summary": "SIMULATED: Only after successful validation can the SP create its own application session. SAML SSO is not blanket authorization for arbitrary APIs.",
-            "explanation": "Only after successful validation can the SP create its own application session. SAML SSO is not blanket authorization for arbitrary APIs."
+            "title": "Service provider opens an application session",
+            "summary": "The service provider accepts the validated assertion and establishes a session for the user in the application.",
+            "explanation": "The application uses this session for its own pages and applies its access rules."
           },
           "audience-mismatch": {
-            "title": "Assertion audience mismatch",
-            "summary": "SIMULATED: The example assertion is not intended for this SP. The SP rejects it and creates no session.",
-            "explanation": "The example assertion is not intended for this SP. The SP rejects it and creates no session."
+            "title": "Service provider rejects the assertion",
+            "summary": "The assertion names a different audience. The service provider rejects it and leaves the user signed out.",
+            "explanation": "The audience check ensures the assertion is intended for this service provider."
           }
         }
       },
@@ -1209,7 +1215,7 @@
         },
         "outcome": {
           "title": "Assess the outcome",
-          "description": "Assess the simulated result and its boundaries."
+          "description": "Check which request succeeds or where it stops."
         }
       }
     }

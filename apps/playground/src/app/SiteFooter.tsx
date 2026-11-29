@@ -2,8 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SourceLink } from './SiteControls';
+import { AnalyticsChoiceButtons, type AnalyticsSettings } from './DiscoveryAnalytics';
 
-function StorageDialog({ close }: { close: () => void }) {
+function StorageDialog({
+  analytics,
+  close,
+}: {
+  analytics: AnalyticsSettings | null;
+  close: () => void;
+}) {
   const { t } = useTranslation('common');
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -22,7 +29,8 @@ function StorageDialog({ close }: { close: () => void }) {
       <h2 id="storage-dialog-title">{t('site.storage')}</h2>
       <p>{t('site.storageText')}</p>
       <p>{t('site.liveStorage')}</p>
-      <p>{t('site.noTracking')}</p>
+      <p>{t(analytics ? 'analytics.choice' : 'site.noTracking')}</p>
+      {analytics && <AnalyticsChoiceButtons settings={analytics} />}
       <Link to="/privacy" onClick={() => dialog.current?.close()}>
         {t('site.privacy')}
       </Link>
@@ -32,7 +40,7 @@ function StorageDialog({ close }: { close: () => void }) {
     </dialog>
   );
 }
-export function SiteFooter() {
+export function SiteFooter({ analytics }: { analytics: AnalyticsSettings | null }) {
   const { t, i18n } = useTranslation('common');
   const [settings, setSettings] = useState(false);
   const locale = i18n.resolvedLanguage === 'en' ? 'en' : 'de';
@@ -58,14 +66,14 @@ export function SiteFooter() {
         </a>
         <SourceLink />
       </nav>
-      <a href="https://yappai.de/" target="_blank" rel="noopener noreferrer">
-        {t('site.product')} <strong>{t('site.operatorBrand')}</strong>
+      <a href={t('seo.publisherUrl')} target="_blank" rel="noopener noreferrer">
+        <strong>{t('site.operatorBrand')}</strong> · {t('seo.publisher')}
       </a>
-      {settings && <StorageDialog close={() => setSettings(false)} />}
+      {settings && <StorageDialog analytics={analytics} close={() => setSettings(false)} />}
     </footer>
   );
 }
-export function PrivacyPage() {
+export function PrivacyPage({ analyticsEnabled }: { analyticsEnabled: boolean }) {
   const { t } = useTranslation('common');
   useEffect(() => {
     document.title = `${t('site.privacy')} · Auth Protocol Playground`;
@@ -78,8 +86,18 @@ export function PrivacyPage() {
         <h2>{t('site.storage')}</h2>
         <p>{t('site.storageText')}</p>
         <p>{t('site.liveStorage')}</p>
-        <p>{t('site.noTracking')}</p>
+        {!analyticsEnabled && <p>{t('site.noTracking')}</p>}
       </section>
+      {analyticsEnabled && (
+        <section>
+          <h2>{t('analytics.title')}</h2>
+          <p>{t('analytics.details')}</p>
+          <p>{t('analytics.choice')}</p>
+          <a href="https://policies.google.com/privacy" rel="noreferrer">
+            {t('analytics.googlePrivacy')}
+          </a>
+        </section>
+      )}
       <section>
         <h2>{t('site.usage')}</h2>
         <p>{t('site.usageText')}</p>

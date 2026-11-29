@@ -13,10 +13,13 @@ export function RuntimeActionButton({
   onInvoke?: (id: string) => void;
 }) {
   const { t } = useTranslation('mission');
+  let style = 'mc-button';
+  if (action.primary) style += ' mc-primary';
+  if (action.id === 'reset') style += ' mc-destructive';
   return (
     <button
       data-runtime-action={action.id}
-      className={action.primary ? 'mc-button mc-primary' : 'mc-button'}
+      className={style}
       disabled={action.disabled}
       onClick={() => {
         onInvoke?.(action.id);

@@ -1,5 +1,31 @@
 # Auth Protocol Playground — Mission Control
 
+## Public discovery and launch analytics
+
+The public image serves crawler-readable HTML at `/` and `/missions`, with `/missions`
+as the canonical catalog URL. `/missions/oauth` has its own topic metadata. The build
+ships official yappai icons, the LinkedIn preview, `robots.txt`, `sitemap.xml` and
+`llms.txt`. The SPA still defaults to German and offers English through its language
+control.
+
+To enable opt-in analytics, configure a dedicated GA4 web stream and pass its public
+measurement ID when building the `public-runtime` image. Leave Enhanced Measurement
+and advertising features disabled for this stream so the explicit catalog page views
+are the measurement source.
+
+```sh
+docker build --target public-runtime \
+  --build-arg PLAYGROUND_GA_MEASUREMENT_ID="$PLAYGROUND_GA_MEASUREMENT_ID" \
+  --tag epa-lab/playground:public-launch apps/playground
+```
+
+With no ID, the public build embeds no Google tag. With an ID, the tag runs only
+in a sandboxed frame on the two discovery pages after consent. The Storage settings
+dialog allows withdrawal. Verify the dedicated stream in GA4 Realtime before relying
+on the measurement. LinkedIn attribution accepts the fixed combination of
+`utm_source=linkedin`, `utm_medium=social`, and `utm_campaign=auth_playground_launch`.
+See the [launch design](../../openspec/changes/public-launch-discovery-and-analytics/design.md).
+
 ## Protocol family selection and appearance
 
 The 2026-11-28 extension groups OAuth 2.0/OIDC at `/missions/oauth`, leaves ePA/gematik

@@ -1,5 +1,17 @@
 # Mission Control Workspace — UX Design
 
+In the Code Flow simulation, the token response step includes a sample JSON body. The
+same fictional token appears in the BFF's illustrated Authorization header after the
+resource action. Resource Explorer becomes available once the simulated session is
+established. An allowed fetch shows the fictional Basic body and a denied fetch shows a
+fictional OperationOutcome. Flow & Details and Inspect remain available during setup.
+The [simulation exchange change](../../openspec/changes/simulated-http-exchanges-and-progressive-actions/design.md)
+records the UI state and the in-memory example boundary.
+
+Across all missions, the recap and Inspector describe each scenario in the present tense.
+Name the actor, the exchange or check, and the result as it occurs. Keep the Simulation
+badge and Inspector provenance visible. The ePA run ends at the VAU boundary.
+
 **Protocol lessons and appearance, 2026-11-28:** Device, Client Credentials, Refresh
 Token, OIDC identity and SAML use the existing Explore recap, Inspect and Flow playback
 with finite local events. Each offers an authored success and rejection example; Reset

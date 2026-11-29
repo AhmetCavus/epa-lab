@@ -111,7 +111,7 @@ for (const locale of ['de', 'en']) {
           .click();
         await page
           .getByRole('combobox', {
-            name: locale === 'de' ? 'Simulationsbeispiel' : 'Simulation example',
+            name: locale === 'de' ? 'Szenario' : 'Scenario',
           })
           .selectOption('rejected');
         await page.locator('[data-runtime-action="start"]').first().click();

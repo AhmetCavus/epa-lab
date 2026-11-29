@@ -4,6 +4,13 @@
 
 ## Purpose
 
+**Public launch, 2026-11-29.** The official yappai icon appears in the header, browser tab
+and mobile bookmark. The public catalog and OAuth selection also serve readable discovery
+content before JavaScript starts. The footer links to the localized yappai service page.
+If GA4 is configured, the two discovery pages ask for optional consent, and Storage
+settings offer withdrawal. The workspace and provider screens remain outside measurement.
+See the [launch design](../../openspec/changes/public-launch-discovery-and-analytics/design.md).
+
 **Current extension, 2026-11-28:** show three families in order: OAuth 2.0/OIDC,
 unchanged ePA/gematik, SAML. OAuth opens `/missions/oauth` with Code Flow, Device Flow,
 Client Credentials Flow, Refresh Token Flow and OpenID Connect identity basics.
@@ -16,7 +23,7 @@ The navy layout and approved artwork remain the default. A light palette, GitHub
 source link and guarded explicit theme selection share the existing application header;
 the shared footer remains in normal document flow after the workspace. Its storage
 dialog supports Escape/focus return, with local factual privacy information and the
-operator's existing imprint. No analytics or optional tracking are introduced.
+operator's existing imprint. That release introduced no optional tracking.
 This extension supersedes the historical two-card and source/theme-free shell below.
 
 **Unified shell and simulations, 2026-11-17:** the approved isolated implementation

@@ -143,8 +143,8 @@
   "simulation": {
     "count_one": "{{count}} simuliertes Ereignis",
     "count_other": "{{count}} simulierte Ereignisse",
-    "order": "Deterministische Simulationsfolge – keine beobachteten Protokollereignisse.",
-    "empty": "Starte die Simulation ausdrücklich. Ohne Start entstehen keine Ereignisse.",
+    "order": "Die Ereignisse stehen in der Reihenfolge, in der sie auftreten.",
+    "empty": "Starte die Simulation, um das erste Ereignis zu sehen.",
     "source": "SIMULIERT – lokale Lernsimulation",
     "conceptualSource": "SIMULIERT / KONZEPTIONELL – kein echter ePA-Ablauf",
     "noObserver": "Kein realer Beobachter – Simulation",
@@ -152,17 +152,17 @@
     "elapsed": "+{{milliseconds}} ms (virtuell, simuliert)",
     "evidence": "Simulierte Erläuterung",
     "details": "Nur vorgegebene sichere Simulationsfelder; kein beobachteter HTTP-Inhalt.",
-    "flowNote": "Interaktive Lernsimulation. Alle Schritte und Zeiten sind simuliert; kein Server wird kontaktiert.",
+    "flowNote": "Verfolge den Austausch oder wähle einen früheren Schritt aus.",
     "outcomes": {
-      "pending": "Simulierter Schritt",
-      "succeeded": "Simuliert erfolgreich",
-      "rejected": "Simuliert abgelehnt",
-      "denied": "Simulierter Zugriff verweigert",
-      "established": "Simulierte Sitzung hergestellt",
-      "allowed": "Simulierter Zugriff erlaubt"
+      "pending": "In Bearbeitung",
+      "succeeded": "Schritt abgeschlossen",
+      "rejected": "Abgelehnt",
+      "denied": "Zugriff verweigert",
+      "established": "Bestätigt",
+      "allowed": "Zugriff erlaubt"
     },
     "traceId": "Lokale Simulations-ID",
-    "local": "Akteurlokale Erklärung (simuliert)",
+    "local": "Interner Schritt",
     "controls": "Simulationswiedergabe",
     "position": "Position in der Simulation"
   }

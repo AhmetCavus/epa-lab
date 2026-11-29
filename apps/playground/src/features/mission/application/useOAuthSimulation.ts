@@ -6,7 +6,11 @@ import {
 } from '../domain/oauth-simulation';
 import type { MissionStage, SimulationExperience } from '../domain/mission-experience';
 import { syntheticResource, type ResourceSelection } from '../domain/synthetic-resource';
-import { oauthSimulatedResource, presentOAuthSimulation } from '../data/oauth-simulation';
+import {
+  oauthSimulatedResource,
+  oauthSimulatedTokenResponse,
+  presentOAuthSimulation,
+} from '../data/oauth-simulation';
 import { oauthParticipants } from './oauth-experience';
 
 export function useOAuthSimulation() {
@@ -146,6 +150,7 @@ export function useOAuthSimulation() {
     runId: `simulation:oauth:${state.attempt}`,
     runExpiresAt: undefined,
     resourceResult: oauthSimulatedResource(state),
+    tokenResponse: oauthSimulatedTokenResponse(state, events),
     fetchResource,
     resourceMessageKey: undefined,
     problemKey: undefined,

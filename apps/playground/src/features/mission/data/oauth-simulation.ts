@@ -3,8 +3,14 @@ import {
   oauthSimulationSteps,
   type OAuthSimulationState,
   type OAuthSimulationStep,
+  type SimulatedTokenResponse,
 } from '../domain/oauth-simulation';
-import type { SimulatedResourceResult } from '../domain/synthetic-resource';
+import {
+  syntheticResource,
+  type DemoToken,
+  type SimulatedResourceRequest,
+  type SimulatedResourceResult,
+} from '../domain/synthetic-resource';
 import { parseSimulationEvent } from './simulation-contract';
 
 type Interaction =
@@ -121,24 +127,60 @@ export function presentOAuthSimulation(state: OAuthSimulationState): readonly Si
   });
 }
 
+function demoToken(attempt: number): DemoToken {
+  return `DEMO_ONLY_${attempt}_NOT_A_TOKEN`;
+}
+
+export function oauthSimulatedTokenResponse(
+  state: OAuthSimulationState,
+  events: readonly SimulatedEvent[],
+): SimulatedTokenResponse | null {
+  const issued = events.find(
+    (event) => event.titleKey === 'mission:simulation.oauth.events.token-response.title',
+  );
+  if (!issued) return null;
+
+  return {
+    eventId: issued.id,
+    body: {
+      access_token: demoToken(state.attempt),
+      token_type: 'Bearer',
+      scope: state.scenario === 'missing-permission' ? 'openid' : 'openid demo.fhir.read',
+    },
+  };
+}
+
 export function oauthSimulatedResource(
   state: OAuthSimulationState,
 ): SimulatedResourceResult | null {
+  if (state.phase !== 'complete' && state.phase !== 'denied') return null;
+
+  const request: SimulatedResourceRequest = {
+    method: 'GET',
+    path: `/fhir/${syntheticResource.resourceType}/${syntheticResource.resourceId}`,
+    headers: {
+      Authorization: `Bearer ${demoToken(state.attempt)}`,
+      Accept: 'application/fhir+json',
+    },
+  };
   if (state.phase === 'denied') {
     return {
       source: 'simulated',
       status: 403,
       outcome: 'denied',
       messageKey: 'mission:simulation.resourceDenied',
+      request,
+      body: {
+        resourceType: 'OperationOutcome',
+        issue: [{ severity: 'error', code: 'forbidden' }],
+      },
     };
-  }
-  if (state.phase !== 'complete') {
-    return null;
   }
   return {
     source: 'simulated',
     status: 200,
     outcome: 'allowed',
+    request,
     messageKey: 'mission:simulation.resourceAllowed',
     resource: {
       resourceType: 'Basic',
