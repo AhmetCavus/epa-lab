@@ -1,0 +1,111 @@
+{
+  "date": "2026-11-18",
+  "status": "passed",
+  "results": [
+    {
+      "locale": "de",
+      "mission": "oauth-oidc",
+      "width": 1366,
+      "bundle": "/assets/index-CJaRObjK.js",
+      "start": "passed",
+      "nextStep": "passed",
+      "placement": "passed",
+      "reset": "passed",
+      "keyboard": "passed",
+      "axe": "passed",
+      "serviceRequests": 0
+    },
+    {
+      "locale": "de",
+      "mission": "oauth-oidc",
+      "width": 390,
+      "bundle": "/assets/index-CJaRObjK.js",
+      "start": "passed",
+      "nextStep": "passed",
+      "placement": "passed",
+      "reset": "passed",
+      "keyboard": "passed",
+      "axe": "passed",
+      "serviceRequests": 0
+    },
+    {
+      "locale": "de",
+      "mission": "epa-concept",
+      "width": 1366,
+      "bundle": "/assets/index-CJaRObjK.js",
+      "start": "passed",
+      "nextStep": "passed",
+      "placement": "passed",
+      "reset": "passed",
+      "keyboard": "passed",
+      "axe": "passed",
+      "serviceRequests": 0
+    },
+    {
+      "locale": "de",
+      "mission": "epa-concept",
+      "width": 390,
+      "bundle": "/assets/index-CJaRObjK.js",
+      "start": "passed",
+      "nextStep": "passed",
+      "placement": "passed",
+      "reset": "passed",
+      "keyboard": "passed",
+      "axe": "passed",
+      "serviceRequests": 0
+    },
+    {
+      "locale": "en",
+      "mission": "oauth-oidc",
+      "width": 1366,
+      "bundle": "/assets/index-CJaRObjK.js",
+      "start": "passed",
+      "nextStep": "passed",
+      "placement": "passed",
+      "reset": "passed",
+      "keyboard": "passed",
+      "axe": "passed",
+      "serviceRequests": 0
+    },
+    {
+      "locale": "en",
+      "mission": "oauth-oidc",
+      "width": 390,
+      "bundle": "/assets/index-CJaRObjK.js",
+      "start": "passed",
+      "nextStep": "passed",
+      "placement": "passed",
+      "reset": "passed",
+      "keyboard": "passed",
+      "axe": "passed",
+      "serviceRequests": 0
+    },
+    {
+      "locale": "en",
+      "mission": "epa-concept",
+      "width": 1366,
+      "bundle": "/assets/index-CJaRObjK.js",
+      "start": "passed",
+      "nextStep": "passed",
+      "placement": "passed",
+      "reset": "passed",
+      "keyboard": "passed",
+      "axe": "passed",
+      "serviceRequests": 0
+    },
+    {
+      "locale": "en",
+      "mission": "epa-concept",
+      "width": 390,
+      "bundle": "/assets/index-CJaRObjK.js",
+      "start": "passed",
+      "nextStep": "passed",
+      "placement": "passed",
+      "reset": "passed",
+      "keyboard": "passed",
+      "axe": "passed",
+      "serviceRequests": 0
+    }
+  ],
+  "liveEntry": "anonymous session restored; simulated recap absent; no authentication or resource action executed"
+}

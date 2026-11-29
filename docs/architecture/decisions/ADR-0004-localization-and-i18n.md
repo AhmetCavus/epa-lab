@@ -15,6 +15,13 @@ The product should launch primarily for German-speaking users while offering an 
 
 ## Decision
 
+**Appearance extension, 2026-11-28:** the explicitly authorized
+`oauth-variants-saml-and-site-shell` change adds a separate guarded local preference,
+`auth-protocol-playground.theme`, written only after an explicit light/dark choice.
+Dark is the default; blocked or invalid storage does not prevent use. This does not
+change German-first language resolution or persist mission/session evidence. Theme
+and locale changes preserve active mission state and use the same resource namespaces.
+
 ### 1. Supported languages and selection
 
 - **German (`de`) is the default and fallback language**, regardless of browser language.

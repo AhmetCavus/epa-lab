@@ -43,7 +43,7 @@
         "bff": {
           "label": "NestJS BFF",
           "role": "OAuth / OIDC Client",
-          "description": "Der geplante vertrauliche Client verwaltet Transaktionen, serverseitige Tokens und die Anwendungssitzung. An diese Vorschau ist kein Backend angebunden."
+          "description": "Der vertrauliche Client verwaltet im Live-Modus Transaktionen, serverseitige Tokens und Sitzungen. Die Simulation erklärt diese Rolle ohne Backend-Aufruf."
         },
         "authorization-server": {
           "label": "Authorization Server",
@@ -58,7 +58,7 @@
         "resource-server": {
           "label": "Resource Server",
           "role": "API-Autorisierung",
-          "description": "Prüft Access Token und Berechtigungen eigenständig, bevor er in einer künftigen ausführbaren Mission synthetische Daten zurückgibt."
+          "description": "Prüft im Live-Modus Access Token und Berechtigungen unabhängig. Ein simuliertes Ergebnis stellt keine echte Ressourcenautorisierung dar."
         }
       },
       "checkpoints": {
@@ -213,15 +213,15 @@
   "catalog": {
     "eyebrow": "MISSIONSKATALOG",
     "lab": "/ LERNLABOR",
-    "heading": "Verstehe den Ablauf.",
-    "headingAccent": "Erkenne die Grenzen.",
-    "intro": "Erkunde Authentifizierung und Autorisierung anhand von Akteuren, Erklärungen und sicheren Nachweisen. Wähle eine Vorschau für Mission Control.",
+    "heading": "Wähle deine Mission",
+    "headingAccent": "Protokolle verstehen.",
+    "intro": "Erkunde OAuth/OIDC, ePA/gematik und SAML in lokalen Simulationen. Die bestehende OAuth-Code-Mission bietet zusätzlich eine separate Live-Demo.",
     "artCaption": "PROTOKOLLE / PERSPEKTIVE / PRAXIS",
     "choose": "Wähle deine Mission",
-    "previewCount_one": "{{count, number}} VORSCHAU · KEINE LIVE-INTEGRATIONEN",
-    "previewCount_other": "{{count, number}} VORSCHAUEN · KEINE LIVE-INTEGRATIONEN",
-    "noticeTitle": "Raum zum Erkunden, mit ehrlichen Nachweisen.",
-    "notice": "Diese Vorschauen verwenden Beispieldaten. Hier laufen weder Anmeldung noch geschützte API-Aufrufe oder Live-Protokollintegrationen. Geplante Missionen bleiben geplant, bis ihre echte Ausführung verifiziert ist.",
+    "previewCount_one": "{{count, number}} MISSION",
+    "previewCount_other": "{{count, number}} MISSIONEN",
+    "noticeTitle": "Simulation und echte Ausführung – klar getrennt.",
+    "notice": "Simulationen laufen nur in deinem Browser. Es werden weder echte Anmeldungen noch API-Anfragen ausgeführt. Die Live-Demo ist in dieser Umgebung nicht aktiviert; ePA bleibt konzeptionell.",
     "principles": {
       "label": "So funktioniert Mission Control",
       "actorsTitle": "Ordne die Akteure ein",
@@ -232,8 +232,16 @@
       "evidence": "Unterscheide Beobachtungen von Erklärungen."
     },
     "cardNumber": "MISSION {{number}}",
-    "learningPreview": "LERNVORSCHAU",
-    "topics": "Themen"
+    "learningPreview": "INTERAKTIVE MISSION",
+    "topics": "Themen",
+    "intro_live": "Erkunde OAuth/OIDC, ePA/gematik und SAML in lokalen Simulationen. Die bestehende OAuth-Code-Mission bietet zusätzlich eine separate Live-Demo.",
+    "notice_live": "Simulationen benötigen keine Anmeldung und bleiben im Browser. Die OAuth-Live-Demo nutzt Keycloak, serverseitige Sitzungen und synthetische FHIR-Daten. ePA ist ausschließlich eine konzeptionelle Simulation.",
+    "simulationAction": "Simulation starten",
+    "liveAction": "Live-Demo starten",
+    "liveUnavailable": "Live-Demo in dieser Umgebung nicht aktiviert.",
+    "availableSimulation": "Simulation",
+    "availableLive": "Simulation + Live-Demo",
+    "availableConcept": "Konzeptionelle Simulation"
   },
   "availability": {
     "fixture": "Beispielvorschau",
@@ -472,7 +480,7 @@
         "explanation": "Ein Transport- oder Antwortfehler ist von einer beobachteten Serverablehnung getrennt. Verborgene Ursachen und Antwortkörper werden nicht angezeigt."
       }
     },
-    "subtitle": "Authorization Code + PKCE S256 · private Integration",
+    "subtitle": "Authorization Code + PKCE · private Integration",
     "catalogIntro": "Erkunde die bestehenden Lernvorschauen oder öffne die ausdrücklich konfigurierte private Integration zur Prüfung. Ausführbare Verfügbarkeit bleibt ausstehend.",
     "catalogNoticeTitle": "Private Prüfung · Verfügbarkeit unverändert",
     "notice_public": "Demo mit synthetischen Daten und individuell bereitgestellten Konten. Das BFF hält die OAuth-Zugangsdaten; Keycloak zeigt die Anmeldung. Interne Passwortprüfung, PKCE-Vergleich und Token-Erstellung sind erklärt, nicht beobachtbar.",
@@ -480,6 +488,736 @@
     "catalogNotice_public": "Die OAuth-Mission verwendet echte Protokolloperationen mit synthetischen Daten. Individuelle Demokonten werden vom Betreiber bereitgestellt; es gibt keine öffentliche Registrierung. Beispiel- und Konzeptvorschauen bleiben verfügbar.",
     "catalogIntro_public": "Erkunde die Lernvorschauen oder starte die OAuth-Mission mit deinem Demokonto.",
     "catalogNoticeTitle_public": "Synthetische Demo · sichere Beobachtungen",
-    "subtitle_public": "Authorization Code + PKCE S256 · synthetische Demo"
+    "subtitle_public": "Authorization Code + PKCE · synthetische Demo"
+  },
+  "control": {
+    "beta": "Beta",
+    "navigation": "Arbeitsbereich",
+    "missionControl": "Mission Control",
+    "explore": "Explore",
+    "inspect": "Inspect",
+    "missions": "Missionen",
+    "missionLabel": "MISSION · AUTHENTIFIZIERUNG",
+    "syntheticNotice": "Experimentelle Demo. Nur synthetische Daten und eigene Demokonten.",
+    "quickAccess": "Schnellzugriff",
+    "resourceExplorer": "Resource Explorer",
+    "flow": "Ablauf & Details",
+    "inspectHeading": "Technische Analyse (Inspect)",
+    "inspectDescription": "Beobachtete Ereignisse und sichere Nachweise deiner aktuellen Ausführung.",
+    "details": "Missionsdetails",
+    "panels": "Explore-Bereiche",
+    "chooseEvent": "Wähle ein aufgezeichnetes Ereignis in Inspect. Der Wechsel der Ansicht führt keine Protokolloperation aus.",
+    "brand": "Yappai",
+    "stageNavigation": "Lernschritte der Mission",
+    "flowExplanation": "Ablauf im Detail",
+    "explanationNote": "Rollen und sichere Nachweise verstehen.",
+    "participantOverview": "Erklärte Systemübersicht, keine beobachtete Netzwerkspur",
+    "recordedProgress": "Durch Nachweise belegte Lernschritte",
+    "sessionActions": "Sitzungsaktionen",
+    "retainedAuthentication": "Eine frühere Anwendungssitzung ist noch aktiv. Sie belegt diesen Versuch nicht als Erfolg.",
+    "incompleteEvidence": "Einzelne Beobachtungen sind nicht verfügbar. Der Sitzungsstatus wird unabhängig davon geprüft.",
+    "resourceTitle": "Geschützte FHIR-Ressource abrufen",
+    "resourceDescription": "Rufe die synthetische Ressource über deine Sitzung ab. Der BFF hält den Access Token serverseitig.",
+    "firstFetch": "Die Sitzung ist aktiv. HAPI prüft die Berechtigung bei jedem expliziten Abruf.",
+    "loginRequired": "Melde dich an, um die Ressource über deine eigene Sitzung abzurufen.",
+    "fetchResource": "Ressource abrufen",
+    "actions": {
+      "start": "Neu anmelden",
+      "restore": "Status",
+      "logout": "Abmelden"
+    },
+    "stageOutcomes": {
+      "complete": "Belegt",
+      "current": "Nächster Schritt",
+      "pending": "Noch offen",
+      "unavailable": "Nachweis nicht verfügbar",
+      "failed": "Nicht abgeschlossen"
+    },
+    "stages": {
+      "authenticate": {
+        "title": "Anmelden",
+        "description": "Der Browser startet die Anmeldung über den BFF. Die Anmeldung bei Keycloak verlässt diese Ansicht."
+      },
+      "session": {
+        "title": "Token prüfen",
+        "description": "Der BFF validiert den ID Token und erstellt die Anwendungssitzung. HAPI prüft den Access Token erst beim Ressourcenabruf."
+      },
+      "resource": {
+        "title": "Daten abrufen",
+        "description": "Fordere die erlaubte synthetische Ressource an. HAPI prüft JWT und Berechtigung unabhängig vom BFF."
+      }
+    },
+    "participants": {
+      "browser": {
+        "title": "Browser",
+        "description": "Oberfläche & Navigation"
+      },
+      "bff": {
+        "title": "BFF",
+        "description": "OAuth-Client & Sitzung"
+      },
+      "provider": {
+        "title": "Keycloak",
+        "description": "AS & Identity Provider"
+      },
+      "resource": {
+        "title": "Resource Server",
+        "description": "Geschütztes FHIR-API"
+      }
+    },
+    "states": {
+      "anonymous": {
+        "title": "Bereit zur Anmeldung",
+        "description": "Starte den echten Anmeldeablauf. Der BFF leitet deinen Browser zu Keycloak weiter."
+      },
+      "restoring": {
+        "title": "Sitzung wird geprüft",
+        "description": "Der aktuelle Sitzungsstatus wird beim BFF geprüft. Ein Erfolg steht noch nicht fest."
+      },
+      "navigating": {
+        "title": "Anmeldung wird gestartet",
+        "description": "Der Browser startet die vom BFF geführte Anmeldung. Nach der Rückkehr wird die Sitzung geprüft."
+      },
+      "pending": {
+        "title": "Anmeldung noch offen",
+        "description": "Für den aktuellen Versuch liegt noch kein bestätigter Sitzungsabschluss vor."
+      },
+      "authenticated": {
+        "title": "Anmeldung erfolgreich",
+        "description": "Deine Anwendungssitzung ist aktiv. HAPI prüft die Berechtigung bei jedem Abruf."
+      },
+      "resource": {
+        "title": "Ressourcenabruf läuft",
+        "description": "Warte auf den validierten Rückgabewert. Ergebnis und Sicherheitsentscheidung sind noch offen."
+      },
+      "expired": {
+        "title": "Sitzung abgelaufen",
+        "description": "Diese Anwendungssitzung kann nicht mehr verwendet werden. Melde dich erneut an."
+      },
+      "failed": {
+        "title": "Anmeldung nicht bestätigt",
+        "description": "Der aktuelle Versuch wurde nicht erfolgreich bestätigt. Starte einen neuen Anmeldeversuch."
+      },
+      "signed-out": {
+        "title": "Lokal abgemeldet",
+        "description": "Die Anwendungssitzung ist beendet. Sichere Nachweise können bleiben; Keycloak-SSO kann weiterhin bestehen."
+      },
+      "logout": {
+        "title": "Lokale Abmeldung läuft",
+        "description": "Die Anwendungssitzung wird beendet. Die Bereinigung ist unabhängig von der Beobachtungsspeicherung."
+      }
+    },
+    "form": {
+      "title": "Synthetische Ressource auswählen",
+      "type": "Ressourcentyp",
+      "id": "Ressourcen-ID",
+      "allowlist": "Erlaubt ist ausschließlich Basic/playground-demo. HAPI prüft jeden tatsächlichen Abruf unabhängig."
+    },
+    "explorerTitle": "Resource Explorer (FHIR)",
+    "results": {
+      "heading": "Ressourcenergebnis",
+      "notFound": "Die erlaubte Ressource wurde bei HAPI nicht gefunden (HTTP 404). Die Anwendungssitzung bleibt davon unabhängig.",
+      "throttled": "Die Anfrage wurde an der Proxy-/BFF-Grenze gedrosselt (HTTP 429). Es ist keine HAPI-Entscheidung aufgezeichnet.",
+      "selectionRejected": "Der BFF hat die Ressourcenauswahl abgelehnt (HTTP 403). HAPI wurde nicht kontaktiert.",
+      "sessionRejected": "Der BFF hat die aktuelle Sitzung abgelehnt (HTTP 401). Melde dich erneut an.",
+      "loading": "Ressource wird angefordert. Ein Sicherheitsergebnis ist noch nicht bekannt.",
+      "source": "HTTP-Quelle",
+      "views": "Ergebnisansichten",
+      "copy": "JSON kopieren",
+      "safeJson": "Sicher projiziertes FHIR JSON",
+      "noPayload": "Kein sicherer FHIR-Inhalt für dieses Ergebnis verfügbar.",
+      "coding": "Code",
+      "system": "Codesystem",
+      "version": "Version",
+      "updated": "Zuletzt aktualisiert",
+      "unavailable": "Nicht verfügbar",
+      "measurements": "Latenz / Größe",
+      "unmeasured": "Nicht gemessen; es werden keine Beispielwerte angezeigt.",
+      "projection": "Darstellung",
+      "projectionNote": "Nur validierte synthetische FHIR-Felder. Quell-URLs, Narrative und nicht freigegebene Felder werden nicht angezeigt.",
+      "copied": "JSON kopiert.",
+      "failed": "JSON konnte nicht kopiert werden.",
+      "retryAfter": "Die Grenze verlangt {{seconds}} Sekunden Wartezeit. Danach bewusst erneut abrufen.",
+      "retryUnknown": "Später bewusst erneut abrufen. Es ist keine verlässliche Wartezeit verfügbar.",
+      "states": {
+        "allowed": "OK",
+        "denied": "Zugriff abgelehnt",
+        "not-found": "Nicht gefunden",
+        "rejected": "BFF-Anfrage abgelehnt",
+        "unavailable": "Nicht verfügbar",
+        "throttled": "Zu viele Anfragen",
+        "loading": "Abruf läuft",
+        "empty": "Noch kein Abruf"
+      },
+      "sources": {
+        "hapi": "HAPI",
+        "bff": "BFF",
+        "boundary": "Proxy/BFF · genaue Quelle nicht verfügbar",
+        "unavailable": "Nicht verfügbar"
+      },
+      "tabs": {
+        "json": "FHIR (JSON)",
+        "overview": "Übersicht",
+        "metadata": "Metadaten"
+      },
+      "allowed": "Synthetischer Lesezugriff erlaubt."
+    },
+    "exploreHeading": "Authentifizierung verstehen",
+    "objective": "Authentifizierung verstehen – mit PKCE und sicherem Ressourcenzugriff (FHIR)."
+  },
+  "execution": {
+    "unavailableTitle": "Ausführungsart nicht verfügbar",
+    "unavailableDescription": "Diese Auswahl wird in dieser Umgebung nicht unterstützt. Wähle im Missionskatalog eine Simulation oder eine verfügbare Live-Demo.",
+    "simulation": "SIMULATION",
+    "live": "LIVE-DEMO",
+    "simulationNotice": "Simulierter Ablauf – keine echte Authentifizierung",
+    "liveNotice": "Echte Protokollausführung",
+    "switchingNote": "Ein Moduswechsel meldet dich nicht ab. Abmelden oder Abbrechen erfolgt ausdrücklich im Live-Modus.",
+    "selection": "Ausführungsart",
+    "conceptualNotice": "KONZEPTUELLE SIMULATION – keine echte ePA-Authentifizierung"
+  },
+  "simulation": {
+    "http": {
+      "tokenResponse": "Simulierte Tokenantwort · JSON",
+      "clientRequest": "Simulierte BFF-Anfrage · Header",
+      "responseBody": "Simulierter Antwortinhalt",
+      "demoToken": "Das Access Token ist ein fiktiver Demowert."
+    },
+    "recap": {
+      "title": "Letzter Schritt",
+      "step": "Schritt {{sequence}}",
+      "empty": "Starte die Simulation, um den ersten Schritt zu sehen."
+    },
+    "scenario": "Szenario",
+    "progress": "Fortschritt im Ablauf",
+    "objective": "Verfolge die Nachrichten und Prüfungen im Ablauf.",
+    "disclaimer": "Wähle den Ausgang für diesen Durchlauf. Setze den Ablauf zurück, um einen anderen auszuprobieren.",
+    "resourceTitle": "Geschützte Ressource abrufen",
+    "resourceDescription": "Nur Basic/playground-demo aus lokalen Beispieldaten. Keine Anfrage an HAPI.",
+    "resourceReady": "Die Anwendungssitzung ist aktiv. Beim Abruf prüft der Resource Server die Leseberechtigung.",
+    "resourceWaiting": "Schließe die Autorisierung ab, bevor du die Ressource anforderst.",
+    "resourceAllowed": "Der Resource Server erlaubt den Lesezugriff und gibt die Beispielressource zurück.",
+    "resourceDenied": "Der Resource Server verweigert den Zugriff, weil dem Token die Leseberechtigung fehlt.",
+    "actions": {
+      "start": "Simulation starten",
+      "advance": "Nächster Simulationsschritt",
+      "resource": "Ressource simuliert abrufen",
+      "reset": "Simulation zurücksetzen"
+    },
+    "scenarios": {
+      "success": "Erfolgreicher Beispielablauf",
+      "pkceRejected": "PKCE-Prüfung schlägt fehl",
+      "missingPermission": "Fehlende Leseberechtigung"
+    },
+    "fields": {
+      "pkce": "PKCE-Challenge-Verfahren",
+      "operation": "Konzeptionelle Operation"
+    },
+    "states": {
+      "idle": {
+        "title": "Bereit für den Start",
+        "description": "Der BFF bereitet als Erstes die PKCE-Anfrage vor."
+      },
+      "authorizing": {
+        "title": "Autorisierung läuft",
+        "description": "Gehe schrittweise weiter oder spiele den Austausch unter „Ablauf & Details“ ab."
+      },
+      "session": {
+        "title": "Anwendungssitzung hergestellt",
+        "description": "Der BFF kann jetzt die geschützte Ressource anfordern."
+      },
+      "complete": {
+        "title": "Ressource erhalten",
+        "description": "Im Ressourcen-Explorer findest du Anfrage und Antwort."
+      },
+      "failed": {
+        "title": "PKCE-Austausch abgelehnt",
+        "description": "Keycloak lehnt den Code-Austausch ab. Setze den Ablauf zurück, um einen anderen Ausgang auszuprobieren."
+      },
+      "denied": {
+        "title": "Ressourcenzugriff verweigert",
+        "description": "Die Anwendungssitzung bleibt aktiv. Der Resource Server verweigert den Lesezugriff, weil dem Token die Berechtigung fehlt."
+      }
+    },
+    "oauth": {
+      "stages": {
+        "authenticate": {
+          "title": "Anmelden",
+          "description": "Der Browser leitet den Nutzer zu Keycloak weiter, wo er sich anmeldet."
+        },
+        "session": {
+          "title": "Prüfen und Sitzung öffnen",
+          "description": "Der BFF tauscht den Autorisierungscode aus, prüft das ID-Token und öffnet eine Anwendungssitzung."
+        },
+        "resource": {
+          "title": "Ressource abrufen",
+          "description": "Fordere die Beispielressource an. Der Resource Server prüft die Leseberechtigung im Access Token."
+        }
+      },
+      "events": {
+        "authorization": {
+          "title": "BFF bereitet die PKCE-Anfrage vor",
+          "summary": "Der BFF ist der vertrauliche OAuth-Client. Er leitet eine PKCE-Challenge aus einem neuen Code-Verifier ab.",
+          "explanation": "Der BFF behält den Code-Verifier für den Token-Austausch. Die Autorisierungsanfrage enthält die PKCE-Challenge."
+        },
+        "redirect": {
+          "title": "BFF leitet den Browser weiter",
+          "summary": "Der BFF leitet den Browser zur Anmeldung an Keycloak weiter.",
+          "explanation": "Der Browser folgt der Weiterleitung zu Keycloak. Dort meldet sich der Nutzer an."
+        },
+        "authorization-request": {
+          "title": "Browser sendet die PKCE-Challenge",
+          "summary": "Der Browser sendet die Autorisierungsanfrage mit der PKCE-Challenge an Keycloak.",
+          "explanation": "Keycloak bindet die Challenge an den Autorisierungscode, den es nach der Anmeldung ausstellt."
+        },
+        "identity": {
+          "title": "Keycloak prüft die Identität",
+          "summary": "Keycloak prüft die Anmeldung des Beispielnutzers und bestätigt seine Identität.",
+          "explanation": "Keycloak übernimmt als Identity Provider die Anmeldung. Nach erfolgreicher Prüfung setzt der Authorization Server den Code Flow fort."
+        },
+        "callback": {
+          "title": "Browser übermittelt den Autorisierungscode",
+          "summary": "Der Browser bringt den Autorisierungscode zum BFF zurück.",
+          "explanation": "Der Browser übermittelt den Code an die registrierte Redirect-URI des BFF. Der BFF führt den nächsten Austausch auf dem Server aus."
+        },
+        "exchange": {
+          "title": "BFF tauscht den Code mit PKCE aus",
+          "summary": "Der BFF sendet den Autorisierungscode und den PKCE-Code-Verifier an den Token-Endpunkt von Keycloak.",
+          "explanation": "Keycloak berechnet aus dem Verifier die Challenge und vergleicht sie mit der Challenge aus der Autorisierungsanfrage, bevor es Tokens ausgibt."
+        },
+        "token-response": {
+          "title": "Keycloak liefert die Tokens aus",
+          "summary": "Die PKCE-Prüfung ist erfolgreich. Keycloak liefert ein ID-Token und ein Access Token an den BFF.",
+          "explanation": "Das ID-Token beschreibt die angemeldete Identität. Das Access Token dient zum Abruf der geschützten Ressource."
+        },
+        "validation": {
+          "title": "BFF prüft das ID-Token",
+          "summary": "Der BFF prüft Signatur, Aussteller, Empfänger und Ablaufzeit des ID-Tokens.",
+          "explanation": "Der BFF stellt sicher, dass das ID-Token vom erwarteten Aussteller stammt, für diesen Client bestimmt und noch gültig ist."
+        },
+        "session": {
+          "title": "BFF eröffnet die Anwendungssitzung",
+          "summary": "Der BFF öffnet eine Anwendungssitzung für den angemeldeten Nutzer.",
+          "explanation": "Die Anwendungssitzung ordnet die Anmeldung dem Nutzer zu. Der Resource Server prüft die Leseberechtigung separat."
+        },
+        "pkce-rejected": {
+          "title": "Keycloak lehnt den PKCE-Austausch ab",
+          "summary": "Der Verifier passt nicht zur ursprünglichen PKCE-Challenge. Keycloak lehnt den Austausch ab, sodass der BFF keine Sitzung eröffnet.",
+          "explanation": "Keycloak leitet aus dem empfangenen Verifier die Challenge ab. Bei einer Abweichung endet der Austausch vor der Token-Ausgabe."
+        },
+        "resource-request": {
+          "title": "BFF fordert die geschützte Ressource an",
+          "summary": "Der BFF sendet das Access Token an den Resource Server und fordert die Basic-Beispielressource an.",
+          "explanation": "Der Resource Server prüft das Token und die für den Abruf erforderliche Leseberechtigung."
+        },
+        "resource-allowed": {
+          "title": "Resource Server erlaubt den Abruf",
+          "summary": "Der Resource Server akzeptiert das Access Token und liefert die Basic-Beispielressource zurück.",
+          "explanation": "Das Token gewährt die erforderliche Leseberechtigung. Der Ergebnisbereich zeigt die fiktive Basic-Ressource."
+        },
+        "resource-denied": {
+          "title": "Resource Server verweigert den Abruf",
+          "summary": "Im Access Token fehlt demo.fhir.read. Der Resource Server lehnt den Abruf ab.",
+          "explanation": "Der Nutzer ist angemeldet. Für diesen Abruf verlangt der Resource Server zusätzlich die Berechtigung demo.fhir.read."
+        }
+      }
+    },
+    "resourceFinished": "Sieh dir die Antwort an oder setze den Ablauf zurück, um einen anderen Ausgang auszuprobieren.",
+    "epa": {
+      "objective": "Begleite die ePA-App von der Zugriffsanfrage über PAR bis zur Identitätsprüfung.",
+      "disclaimer": "Das Modell endet an der VAU-Grenze.",
+      "clientRole": "OAuth-Client gegenüber dem Identitätsanbieter",
+      "providerRole": "Autorisierungsserver und Identitätsanbieter",
+      "protectedRole": "Grenze des geschützten ePA-Systems",
+      "protectedAction": "Zur VAU-Grenze weitergehen",
+      "protectedTitle": "Zugriff auf das geschützte System",
+      "protectedDescription": "Verfolge den Ablauf von der Autorisierung bis zur Grenze des geschützten ePA-Systems.",
+      "protectedResult": "Der Ablauf endet an der VAU-Grenze vor der Übergabe an das geschützte ePA-System.",
+      "conceptualOutcome": "VAU-Grenze · konzeptionell",
+      "scenarios": {
+        "success": "Anfrage angenommen",
+        "parRejected": "PAR abgelehnt"
+      },
+      "stages": {
+        "par": {
+          "title": "Pushed Authorization Request",
+          "description": "Der Autorisierungsdienst sendet die Anfrage direkt an den Identitätsanbieter. Die App folgt der Weiterleitung getrennt davon."
+        },
+        "identity": {
+          "title": "Identität und Autorisierung",
+          "description": "Der Identitätsanbieter prüft die Identität. Der Autorisierungsdienst entscheidet über den Zugriff."
+        },
+        "protected": {
+          "title": "Grenze des geschützten Systems",
+          "description": "Die App erreicht die VAU-Grenze. Dort endet der Ablauf."
+        }
+      },
+      "states": {
+        "idle": {
+          "title": "Bereit für den Start",
+          "description": "Der Ablauf beginnt, sobald die versicherte Person die ePA-App öffnet."
+        },
+        "authorizing": {
+          "title": "Autorisierung läuft",
+          "description": "Verfolge die Anfrage und die Entscheidungen, die sie auslöst."
+        },
+        "session": {
+          "title": "Autorisierungsgrenze erreicht",
+          "description": "Im nächsten Schritt siehst du, wo das geschützte ePA-System beginnt."
+        },
+        "complete": {
+          "title": "VAU-Grenze erreicht",
+          "description": "Der Ablauf endet vor dem Zugriff auf das geschützte System."
+        },
+        "failed": {
+          "title": "PAR abgelehnt",
+          "description": "Der Identitätsanbieter lehnt die Anfrage ab. Die App erhält keine Weiterleitung."
+        }
+      },
+      "events": {
+        "intent": {
+          "title": "Versicherter öffnet die ePA-App",
+          "summary": "Der Versicherte öffnet die ePA-App (FdV), um auf seine Akte zuzugreifen.",
+          "explanation": "Das FdV ist der Einstieg für den Versicherten. Der Autorisierungsdienst übernimmt den nächsten Schritt."
+        },
+        "fdv-request": {
+          "title": "App kontaktiert den Autorisierungsdienst",
+          "summary": "Das FdV leitet den Zugriffswunsch an den ePA-Autorisierungsdienst weiter.",
+          "explanation": "Der Autorisierungsdienst bereitet die Anfrage an den sektoralen Identity Provider vor."
+        },
+        "par": {
+          "title": "Autorisierungsdienst sendet eine PAR-Anfrage",
+          "summary": "Der Autorisierungsdienst sendet die Autorisierungsparameter per PAR direkt an den Identity Provider.",
+          "explanation": "Der Autorisierungsdienst handelt hier als OAuth-Client. Er sendet die Parameter im Rückkanal, bevor er den Nutzer weiterleitet."
+        },
+        "par-reference": {
+          "title": "Identity Provider gibt die Anfragereferenz zurück",
+          "summary": "Der Identity Provider nimmt die PAR-Anfrage an und gibt eine request_uri für die hinterlegte Anfrage zurück.",
+          "explanation": "Die Referenz verweist bei der späteren Weiterleitung auf die bereits hinterlegten Parameter."
+        },
+        "redirect": {
+          "title": "Autorisierungsdienst gibt die Weiterleitung zurück",
+          "summary": "Der Autorisierungsdienst gibt eine Weiterleitung mit der Anfragereferenz an das FdV zurück.",
+          "explanation": "Die Weiterleitung übergibt die Navigation an die App. Die ursprünglichen Autorisierungsparameter bleiben beim Identity Provider."
+        },
+        "identity-navigation": {
+          "title": "App öffnet den Identity Provider",
+          "summary": "Das FdV folgt der Weiterleitung zum sektoralen Identity Provider.",
+          "explanation": "Der Nutzer erreicht den Identity Provider über den Frontkanal. Die Referenz verknüpft diesen Schritt mit der vorherigen PAR-Anfrage."
+        },
+        "identity-boundary": {
+          "title": "Identity Provider prüft die Identität",
+          "summary": "Der Identity Provider prüft die Identität des Versicherten und gibt das Ergebnis an den Autorisierungsablauf weiter.",
+          "explanation": "Die Identitätsprüfung liegt beim Provider. Der Autorisierungsdienst bearbeitet die anschließende Zugriffsentscheidung."
+        },
+        "authorization-boundary": {
+          "title": "Autorisierungsdienst prüft den Zugriff",
+          "summary": "Nach der Identitätsprüfung erreicht der Autorisierungsdienst die Zugriffsentscheidung.",
+          "explanation": "Die Identität bestimmt, wer anfragt. Die Autorisierung bestimmt, welcher Zugriff gewährt werden darf."
+        },
+        "par-rejected": {
+          "title": "Identity Provider lehnt die PAR-Anfrage ab",
+          "summary": "Der Identity Provider lehnt die weitergereichte Anfrage ab. Der Ablauf endet vor der Weiterleitung.",
+          "explanation": "Die spätere Weiterleitung benötigt die Referenz einer angenommenen PAR-Anfrage. Setze den Ablauf zurück, um ein anderes Beispiel zu starten."
+        },
+        "protected-intent": {
+          "title": "App bereitet den geschützten Zugriff vor",
+          "summary": "Das FdV bereitet nach Erreichen der Autorisierungsgrenze den Zugriff auf das geschützte ePA-System vor.",
+          "explanation": "Die Autorisierungsentscheidung ist die Voraussetzung für die Übergabe an das geschützte System."
+        },
+        "protected-boundary": {
+          "title": "Der Ablauf erreicht die VAU-Grenze",
+          "summary": "Der Ablauf endet an der VAU-Grenze vor der Übergabe an das geschützte ePA-System.",
+          "explanation": "Diese Grenze trennt die Autorisierung der Anwendung von der geschützten Kommunikation und Verarbeitung hinter der Grenze."
+        }
+      }
+    },
+    "lessons": {
+      "groupTitle": "OAuth 2.0 / OpenID Connect",
+      "groupIntro": "Wähle einen Ablauf und verfolge, wie Anwendungen Berechtigungen erhalten oder Identitäten prüfen.",
+      "moreFlows": "Weitere Simulationen",
+      "choose": "Abläufe entdecken",
+      "code": "Authorization Code Flow",
+      "codeDescription": "Verfolge den Authorization Code Flow mit PKCE, von der Browserweiterleitung bis zum Zugriff auf eine geschützte Ressource.",
+      "resultTitle": "Ergebnis",
+      "resultIntro": "Hier siehst du das aktuelle Ergebnis. Unter „Ablauf & Details“ kannst du jeden Austausch nachlesen.",
+      "idle": "Bereit für den Start",
+      "running": "Ablauf läuft",
+      "complete": "Ablauf abgeschlossen",
+      "failed": "Ablauf abgelehnt",
+      "success": "Erfolgreicher Beispielablauf",
+      "rejection": "Abgelehnte Anfrage",
+      "device": {
+        "title": "Device Flow",
+        "description": "Autorisierung auf einem zweiten Gerät verstehen: Geräteanfrage, Freigabe im Browser und kontrolliertes Polling.",
+        "steps": {
+          "request": {
+            "title": "Gerät startet die Autorisierung",
+            "summary": "Das Gerät sendet eine Geräteautorisierungsanfrage an den Authorization Server.",
+            "explanation": "Das Gerät stößt die Autorisierung an. Ein separater Browser dient zur Freigabe durch den Nutzer."
+          },
+          "instructions": {
+            "title": "Server gibt Geräte- und Benutzercode zurück",
+            "summary": "Der Authorization Server gibt device_code, user_code und verification_uri an das Gerät zurück.",
+            "explanation": "Das Gerät behält device_code für das Polling und zeigt dem Nutzer user_code und die Adresse zur Freigabe an."
+          },
+          "browser-approval": {
+            "title": "Nutzer öffnet die Freigabeseite",
+            "summary": "Der Nutzer öffnet verification_uri auf einem zweiten Gerät und gibt user_code ein, um die offene Anfrage zu finden.",
+            "explanation": "Der Browser verknüpft den eingegebenen Code mit der vom Gerät gestarteten Anfrage."
+          },
+          "pending": {
+            "title": "Gerät fragt die Freigabe ab",
+            "summary": "Das Gerät fragt den Token-Endpunkt mit device_code ab. Die Freigabe steht noch aus.",
+            "explanation": "Der Server meldet authorization_pending. Das Gerät wartet bis zur nächsten zulässigen Abfrage."
+          },
+          "slow-down": {
+            "title": "Server fordert längere Abstände beim Polling",
+            "summary": "Der Authorization Server meldet slow_down. Das Gerät erhöht den Abstand zwischen den Token-Anfragen.",
+            "explanation": "Das Gerät behält das längere Abfrageintervall bei, während es auf die Freigabe wartet."
+          },
+          "approve": {
+            "title": "Nutzer gibt das Gerät frei",
+            "summary": "Der Nutzer meldet sich auf dem zweiten Gerät an und gibt die offene Anfrage frei. Der Authorization Server speichert die Entscheidung.",
+            "explanation": "Die Freigabe gilt für diese Geräteanfrage. Das Gerät erfährt das Ergebnis bei der nächsten Abfrage."
+          },
+          "issue": {
+            "title": "Server gibt das Access Token an das Gerät zurück",
+            "summary": "Nach der Freigabe beantwortet der Authorization Server die nächste zulässige Abfrage des Geräts mit einem Access Token.",
+            "explanation": "Das Token enthält den für das Gerät freigegebenen Scope."
+          },
+          "access": {
+            "title": "Gerät fordert die geschützte Ressource an",
+            "summary": "Das Gerät sendet sein Access Token an die Ressourcen-API.",
+            "explanation": "Der Resource Server prüft, ob das Token diese Operation erlaubt."
+          },
+          "expired": {
+            "title": "Geräteautorisierung läuft ab",
+            "summary": "Die Frist für die Freigabe endet. Der Authorization Server meldet expired_token an das Gerät.",
+            "explanation": "Das Gerät beendet das Polling für diese Anfrage. Der Nutzer kann eine neue Anfrage starten."
+          }
+        }
+      },
+      "client-credentials": {
+        "title": "Client Credentials Flow",
+        "description": "Maschine-zu-Maschine-Autorisierung: Ein vertraulicher Client handelt mit eigener Berechtigung, ohne Benutzeranmeldung.",
+        "steps": {
+          "request": {
+            "title": "Dienst fordert ein Access Token an",
+            "summary": "Der Dienst authentifiziert sich am Token-Endpunkt und sendet grant_type=client_credentials mit dem gewünschten Scope.",
+            "explanation": "Der vertrauliche Client beantragt die Berechtigung für seine eigene Dienstidentität."
+          },
+          "validate": {
+            "title": "Authorization Server prüft den Dienst",
+            "summary": "Der Authorization Server prüft die Zugangsdaten des Clients und ermittelt die für den Dienst zulässigen Scopes.",
+            "explanation": "Die Entscheidung berücksichtigt die Berechtigungen des Clients und den angeforderten Scope."
+          },
+          "issue": {
+            "title": "Server stellt ein Access Token für den Dienst aus",
+            "summary": "Der Authorization Server gibt ein zeitlich begrenztes Access Token mit dem bewilligten Scope an den Dienst zurück.",
+            "explanation": "Wenn das Token abläuft, fordert der Dienst mit seinen Client Credentials ein neues Access Token an."
+          },
+          "access": {
+            "title": "Dienst ruft die geschützte API auf",
+            "summary": "Der Dienst sendet das Access Token in seiner API-Anfrage mit.",
+            "explanation": "Das Token weist den bewilligten Scope des Dienstes gegenüber dem Resource Server aus."
+          },
+          "decision": {
+            "title": "Resource Server prüft das Token und erlaubt den Zugriff",
+            "summary": "Der Resource Server prüft Gültigkeit, Empfänger und erforderliche Berechtigungen des Tokens. Er erlaubt den angeforderten Zugriff.",
+            "explanation": "Der Resource Server entscheidet anhand der im Token enthaltenen Rechte über diese konkrete Anfrage."
+          },
+          "invalid-client": {
+            "title": "Authorization Server lehnt die Zugangsdaten ab",
+            "summary": "Der Authorization Server kann den Client nicht authentifizieren und meldet invalid_client.",
+            "explanation": "Die Autorisierungsanfrage endet bei der Client-Authentifizierung."
+          }
+        }
+      },
+      "refresh-token": {
+        "title": "Refresh Token Flow",
+        "description": "Einen bestehenden Grant erneuern: serverseitige Aufbewahrung, Client-Bindung, optionale Rotation und Widerruf.",
+        "steps": {
+          "prior-grant": {
+            "title": "Client verfügt über eine bestehende Autorisierung",
+            "summary": "Der Client besitzt ein Refresh Token aus einer früheren Autorisierung und bewahrt es auf dem Server auf.",
+            "explanation": "Die Erneuerung baut auf der bestehenden Autorisierung des Clients auf."
+          },
+          "request": {
+            "title": "Client fordert ein neues Access Token an",
+            "summary": "Der Client sendet sein Refresh Token zusammen mit grant_type=refresh_token an den Token-Endpunkt.",
+            "explanation": "Ein vertraulicher Client authentifiziert sich zusätzlich am Token-Endpunkt."
+          },
+          "validate": {
+            "title": "Server prüft die Autorisierung zur Erneuerung",
+            "summary": "Der Authorization Server prüft, ob das Refresh Token gültig ist, zu diesem Client gehört und auf einer aktiven Autorisierung beruht.",
+            "explanation": "Der Server beschränkt den angeforderten Scope auf die bereits bewilligten Rechte."
+          },
+          "issue": {
+            "title": "Server gibt erneuerte Tokens zurück",
+            "summary": "Der Authorization Server stellt ein neues Access Token aus und gibt in diesem Ablauf ein Ersatz-Refresh-Token zurück.",
+            "explanation": "Das Access Token ermöglicht erneute API-Aufrufe im bestehenden Scope. Das Ersatz-Token dient zur nächsten Erneuerung."
+          },
+          "rotation": {
+            "title": "Client ersetzt das alte Refresh Token",
+            "summary": "Der Client speichert das Ersatz-Refresh-Token und verwirft das vorherige.",
+            "explanation": "Wenn der Server das Refresh Token rotiert, verwendet der Client bei der nächsten Erneuerung das Ersatz-Token."
+          },
+          "access": {
+            "title": "Client ruft die API mit dem erneuerten Token auf",
+            "summary": "Der Client sendet das frische Access Token an den Resource Server.",
+            "explanation": "Der Resource Server prüft das neue Token und die angeforderte Operation."
+          },
+          "invalid-grant": {
+            "title": "Server lehnt die Erneuerung ab",
+            "summary": "Der Authorization Server lehnt das ungültige Refresh Token ab und meldet invalid_grant.",
+            "explanation": "Der Client versucht keine weitere Erneuerung mit diesem Token. Bei Bedarf startet er eine neue Autorisierung."
+          }
+        }
+      },
+      "oidc": {
+        "title": "OpenID Connect",
+        "description": "Die Identitätsschicht auf OAuth 2.0: openid-Scope, ID Token und Validierung durch die Relying Party. Kein eigener OAuth-Grant.",
+        "steps": {
+          "request": {
+            "title": "Client bereitet die OpenID-Connect-Anfrage vor",
+            "summary": "Die Relying Party bereitet eine Authorization-Code-Anfrage mit dem Scope openid, state und einer nonce vor.",
+            "explanation": "Die nonce verknüpft das ID-Token mit dieser Anfrage. state ordnet die Browserantwort der Transaktion des Clients zu."
+          },
+          "authorize": {
+            "title": "Nutzer meldet sich beim OpenID Provider an",
+            "summary": "Der Browser sendet die Anfrage an den OpenID Provider. Dort meldet sich der Nutzer an.",
+            "explanation": "Der OpenID Provider prüft die Identität des Nutzers und setzt die Autorisierungsanfrage fort."
+          },
+          "callback": {
+            "title": "Browser übermittelt den Autorisierungscode",
+            "summary": "Der Browser liefert den Code an die registrierte Redirect-URI der Relying Party. Der Client prüft state.",
+            "explanation": "Mit state ordnet der Client die Antwort der von ihm gestarteten Anfrage zu."
+          },
+          "exchange": {
+            "title": "Client tauscht den Code mit PKCE aus",
+            "summary": "Die Relying Party sendet den Autorisierungscode und den PKCE-Verifier an den Token-Endpunkt und erhält die Tokens zurück.",
+            "explanation": "Der Client erhält das ID-Token, mit dem er das Ergebnis der Anmeldung prüfen kann."
+          },
+          "validate": {
+            "title": "Client prüft das ID-Token",
+            "summary": "Die Relying Party prüft Signatur, Aussteller, Empfänger, Ablaufzeit und nonce des ID-Tokens.",
+            "explanation": "Die Prüfung bestätigt, dass das Token vom erwarteten Provider stammt und zu diesem Client und seiner Anfrage gehört."
+          },
+          "identity": {
+            "title": "Client erkennt die angemeldete Identität",
+            "summary": "Die Relying Party identifiziert den angemeldeten Nutzer anhand des geprüften ID-Tokens.",
+            "explanation": "Das ID-Token beschreibt die Anmeldung. Das separate Access Token enthält die Berechtigung für eine API."
+          },
+          "nonce-mismatch": {
+            "title": "Client lehnt das ID-Token ab",
+            "summary": "Die nonce im ID-Token weicht von der mitgesendeten nonce ab. Die Relying Party lehnt das Ergebnis der Anmeldung ab.",
+            "explanation": "Der Nutzer bleibt abgemeldet, weil sich das ID-Token dieser Anfrage nicht zuordnen lässt."
+          }
+        }
+      },
+      "saml": {
+        "title": "SAML 2.0 · Grundlagen",
+        "description": "SP-initiiertes Browser-SSO: Service Provider, Identity Provider, AuthnRequest und die Grenzen einer SAML Assertion.",
+        "steps": {
+          "visit": {
+            "title": "Nutzer öffnet den Service Provider",
+            "summary": "Der Nutzer öffnet die geschützte Anwendung im Browser. Der Service Provider findet keine Anwendungssitzung.",
+            "explanation": "Die Anwendung startet die SAML-Anmeldung für den Nutzer."
+          },
+          "request": {
+            "title": "Service Provider sendet eine AuthnRequest",
+            "summary": "Der Service Provider erstellt eine AuthnRequest, ordnet sie dem Anmeldeversuch zu und leitet den Browser zum Identity Provider weiter.",
+            "explanation": "Mit der Anfrage kann der Service Provider die spätere Antwort dem Anmeldeversuch zuordnen."
+          },
+          "identity": {
+            "title": "Nutzer meldet sich beim Identity Provider an",
+            "summary": "Der Browser übermittelt die AuthnRequest an den Identity Provider. Der Identity Provider prüft die Identität des Nutzers.",
+            "explanation": "Der Identity Provider bereitet seine Antwort auf Grundlage der erfolgreichen Anmeldung vor."
+          },
+          "response": {
+            "title": "Identity Provider gibt eine SAML Response zurück",
+            "summary": "Der Identity Provider übergibt dem Browser eine SAML Response mit einer Assertion für den Service Provider.",
+            "explanation": "Die Assertion beschreibt die Anmeldung des Nutzers und ist für den Service Provider bestimmt."
+          },
+          "acs": {
+            "title": "Browser übermittelt die Antwort an den ACS",
+            "summary": "Der Browser sendet die SAML Response an den Assertion Consumer Service (ACS) des Service Providers.",
+            "explanation": "Der ACS nimmt die Antwort entgegen und übergibt sie dem Service Provider zur Prüfung."
+          },
+          "validate": {
+            "title": "Service Provider prüft die Assertion",
+            "summary": "Der Service Provider prüft Signatur und vertrauenswürdigen Aussteller. Anschließend prüft er Empfänger, Zielgruppe, Gültigkeitsgrenzen und Anfragereferenz.",
+            "explanation": "Die Prüfung ordnet die Antwort einem vertrauenswürdigen Provider, diesem Dienst und der ursprünglichen Anfrage zu."
+          },
+          "session": {
+            "title": "Service Provider eröffnet die Anwendungssitzung",
+            "summary": "Der Service Provider akzeptiert die geprüfte Assertion und eröffnet eine Sitzung für den Nutzer in der Anwendung.",
+            "explanation": "Die Anwendung verwendet die Sitzung für ihre eigenen Seiten und wendet ihre Zugriffsregeln an."
+          },
+          "audience-mismatch": {
+            "title": "Service Provider lehnt die Assertion ab",
+            "summary": "Die Assertion ist für eine andere Zielgruppe bestimmt. Der Service Provider lehnt sie ab und der Nutzer bleibt abgemeldet.",
+            "explanation": "Die Prüfung der Zielgruppe stellt sicher, dass die Assertion für diesen Service Provider bestimmt ist."
+          }
+        }
+      },
+      "actors": {
+        "browser": {
+          "label": "Browser",
+          "role": "Browser",
+          "description": "User-Agent auf dem Gerät des Benutzers."
+        },
+        "device": {
+          "label": "Gerät / Device Client",
+          "role": "Gerät / Device Client",
+          "description": "Eingabebeschränkter OAuth-Client, getrennt vom Anmeldebrowser."
+        },
+        "bff": {
+          "label": "Client / Relying Party",
+          "role": "Client / Relying Party",
+          "description": "Vertraulicher serverseitiger Client; hält Protokollmaterial außerhalb des Browsers."
+        },
+        "service-client": {
+          "label": "Dienst / Client",
+          "role": "Dienst / Client",
+          "description": "Vertraulicher Maschine-zu-Maschine-Client ohne Benutzeranmeldung."
+        },
+        "authorization-server": {
+          "label": "Authorization Server",
+          "role": "Authorization Server",
+          "description": "Entscheidet über die Berechtigung; bei OIDC zugleich OpenID Provider."
+        },
+        "identity-provider": {
+          "label": "Identity Provider",
+          "role": "Identity Provider",
+          "description": "Authentifiziert den Benutzer und liefert dem SP eine Identitätsaussage."
+        },
+        "resource-server": {
+          "label": "Resource Server",
+          "role": "Resource Server",
+          "description": "Prüft Berechtigung beim Zugriff auf die geschützte API."
+        },
+        "service-provider": {
+          "label": "Service Provider",
+          "role": "Service Provider",
+          "description": "Vertraut dem IdP nach Prüfung der SAML-Antwort und verwaltet seine Anwendungssitzung."
+        }
+      },
+      "stages": {
+        "understand": {
+          "title": "Einordnen",
+          "description": "Rollen und Ausgangslage des Beispiels verstehen."
+        },
+        "follow": {
+          "title": "Ablauf verfolgen",
+          "description": "Nachrichtenkanäle und lokale Prüfungen unterscheiden."
+        },
+        "outcome": {
+          "title": "Ergebnis bewerten",
+          "description": "Prüfe, welche Anfrage erfolgreich ist oder wo der Ablauf endet."
+        }
+      }
+    }
   }
 }

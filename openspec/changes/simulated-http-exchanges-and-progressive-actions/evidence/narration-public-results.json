@@ -1,0 +1,176 @@
+[
+  {
+    "locale": "de",
+    "theme": "dark",
+    "width": 1366,
+    "asset": "/assets/index-BeN46F7s.js",
+    "checks": [
+      {
+        "mission": "oauth-oidc",
+        "scenario": "success",
+        "events": 11
+      },
+      {
+        "mission": "oauth-oidc",
+        "scenario": "pkce-rejected",
+        "events": 7
+      },
+      {
+        "mission": "oauth-oidc",
+        "scenario": "missing-permission",
+        "events": 11
+      },
+      {
+        "mission": "oauth-device",
+        "scenario": "success",
+        "events": 8
+      },
+      {
+        "mission": "oauth-device",
+        "scenario": "rejected",
+        "events": 5
+      },
+      {
+        "mission": "oauth-client-credentials",
+        "scenario": "success",
+        "events": 5
+      },
+      {
+        "mission": "oauth-client-credentials",
+        "scenario": "rejected",
+        "events": 2
+      },
+      {
+        "mission": "oauth-refresh-token",
+        "scenario": "success",
+        "events": 6
+      },
+      {
+        "mission": "oauth-refresh-token",
+        "scenario": "rejected",
+        "events": 3
+      },
+      {
+        "mission": "openid-connect",
+        "scenario": "success",
+        "events": 6
+      },
+      {
+        "mission": "openid-connect",
+        "scenario": "rejected",
+        "events": 5
+      },
+      {
+        "mission": "epa-concept",
+        "scenario": "success",
+        "events": 10
+      },
+      {
+        "mission": "epa-concept",
+        "scenario": "par-rejected",
+        "events": 4
+      },
+      {
+        "mission": "saml-basics",
+        "scenario": "success",
+        "events": 7
+      },
+      {
+        "mission": "saml-basics",
+        "scenario": "rejected",
+        "events": 6
+      }
+    ],
+    "uniqueEvents": 61,
+    "serviceRequestsInSimulation": 0,
+    "liveSessionRestoration": "passed",
+    "status": "passed"
+  },
+  {
+    "locale": "en",
+    "theme": "light",
+    "width": 390,
+    "asset": "/assets/index-BeN46F7s.js",
+    "checks": [
+      {
+        "mission": "oauth-oidc",
+        "scenario": "success",
+        "events": 11
+      },
+      {
+        "mission": "oauth-oidc",
+        "scenario": "pkce-rejected",
+        "events": 7
+      },
+      {
+        "mission": "oauth-oidc",
+        "scenario": "missing-permission",
+        "events": 11
+      },
+      {
+        "mission": "oauth-device",
+        "scenario": "success",
+        "events": 8
+      },
+      {
+        "mission": "oauth-device",
+        "scenario": "rejected",
+        "events": 5
+      },
+      {
+        "mission": "oauth-client-credentials",
+        "scenario": "success",
+        "events": 5
+      },
+      {
+        "mission": "oauth-client-credentials",
+        "scenario": "rejected",
+        "events": 2
+      },
+      {
+        "mission": "oauth-refresh-token",
+        "scenario": "success",
+        "events": 6
+      },
+      {
+        "mission": "oauth-refresh-token",
+        "scenario": "rejected",
+        "events": 3
+      },
+      {
+        "mission": "openid-connect",
+        "scenario": "success",
+        "events": 6
+      },
+      {
+        "mission": "openid-connect",
+        "scenario": "rejected",
+        "events": 5
+      },
+      {
+        "mission": "epa-concept",
+        "scenario": "success",
+        "events": 10
+      },
+      {
+        "mission": "epa-concept",
+        "scenario": "par-rejected",
+        "events": 4
+      },
+      {
+        "mission": "saml-basics",
+        "scenario": "success",
+        "events": 7
+      },
+      {
+        "mission": "saml-basics",
+        "scenario": "rejected",
+        "events": 6
+      }
+    ],
+    "uniqueEvents": 61,
+    "serviceRequestsInSimulation": 0,
+    "liveSessionRestoration": "passed",
+    "status": "passed"
+  }
+]

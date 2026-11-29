@@ -17,7 +17,9 @@ EXPOSE 5173
 CMD ["npm", "run", "dev:private", "--", "--host", "0.0.0.0", "--port", "5173"]
 
 FROM builder AS public-builder
-RUN npm run build -- --mode public-oauth
+COPY scripts/build-discovery.mjs ./scripts/
+ARG PLAYGROUND_GA_MEASUREMENT_ID=""
+RUN npm run build:public
 
 FROM nginx:alpine AS public-runtime
 ENV NGINX_ENVSUBST_FILTER=^PLAYGROUND_

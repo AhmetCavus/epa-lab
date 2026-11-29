@@ -1,5 +1,11 @@
 # Architecture — Context & Trust Boundaries
 
+**Current release, 2026-11-17:** the existing public OAuth deployment now uses the
+separately owner-approved Mission Control V2 SPA/BFF images and compatible selected-resource
+contract. See [current live evidence](../../openspec/changes/mission-control-ux-v2/public-release-verification.md).
+The earlier fixture/preparation-only rollout statements below describe historical approvals;
+Keycloak/HAPI/PostgreSQL boundaries and data remain unchanged by this two-service update.
+
 **Status:** APPROVED FOR LOCAL/PRIVATE IMPLEMENTATION · **Version:** 0.2
 
 **Readiness reconciliation:** 2026-11-11, change `001-oidc-pkce`, tasks 1.1–1.3 only
@@ -87,6 +93,16 @@ documents the minimal DTO; `observationsAvailable` reflects safe history complet
 | `POST /api/oauth/logout`            | Exact configured Origin and context-bound anti-CSRF checks; invalidate local authentication, cancel bound attempts, remove credentials and rotate to unauthenticated viewing ownership |
 | `GET /api/oauth/resource`           | Require standard application authentication; call only the configured synthetic HAPI read using its server-held Access Token; return a bounded safe result                             |
 | `GET /api/oauth/runs/:runId/events` | Require browser viewing ownership and unexpired run; return versioned allowlisted event projections                                                                                    |
+
+Mission Control v2 adds a compatible **verified and deployed** selected variant on the
+same resource route: exactly `resourceType=Basic&resourceId=playground-demo` requests a
+separately validated/version-2 safe FHIR projection. No-query consumers keep the existing
+summary; session and version-1 events are unchanged. Current owning standard authentication
+enables the form immediately, independently of teaching history, with zero preliminary
+FHIR/catalog requests or eligibility store. BFF session/selector/allowlist checks and HAPI
+JWT/authorization remain independent on every explicit fetch. See the
+[selected API contract](../../services/auth-client/README.md#selected-resource-extension-mission-control-v2)
+for source-specific 200/401/403/404/429 outcomes and bounded recovery.
 
 The fixed return is `/missions/oauth-oidc/workspace`. Correlated success, provider denial and exchange/validation failure return there with safe server-side outcome state, without callback parameters. An uncorrelated callback grants no run access. Do not accept caller-selected clients, issuers, callback settings, upstream URLs or `returnTo` destinations.
 
@@ -177,7 +193,7 @@ Only explicit, bounded reports from the configured HAPI endpoint may provide a n
 
 Missing, malformed, unknown or conflicting report fields leave the reason unavailable. Do not invent a Resource Server timestamp or internal check list. Keycloak password validation, PKCE comparison and token creation remain **Explained / Not observable**. Actor-local observations use no network arrow. Fixtures retain their explicit labels and have no fabricated observer/time.
 
-Teaching responses and routine application/proxy/resource logs exclude passwords, authorization codes, state/nonce, PKCE verifiers, tokens, client secrets, cookie values, raw callbacks/identity claim sets and entire HTTP bodies. Configure callback access logging to omit query strings; use no-store and safe referrer handling. The only existing browser persistence remains explicit locale preference.
+Teaching responses and routine application/proxy/resource logs exclude passwords, authorization codes, state/nonce, PKCE verifiers, tokens, client secrets, cookie values, raw callbacks/identity claim sets and entire HTTP bodies. Configure callback access logging to omit query strings; use no-store and safe referrer handling. Browser persistence is limited to explicit locale and, under the 2026-11-28 appearance extension, explicit theme preferences. Simulated attempts remain in memory.
 
 ## Frontend and hosting boundaries
 

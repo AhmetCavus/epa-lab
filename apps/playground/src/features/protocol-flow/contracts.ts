@@ -1,4 +1,5 @@
 export type {
+  FlowParticipant,
   Actor,
   ActorGroup,
   EvidenceField,
@@ -8,5 +9,7 @@ export type {
   FixtureEvent,
   ObservedEvent,
   FlowEvent,
+  SimulatedEvent,
+  SimulationRecord,
   ReportedEvidence,
 } from './domain/protocol-flow';

@@ -1,0 +1,46 @@
+[
+  {
+    "locale": "de",
+    "theme": "dark",
+    "width": 1366,
+    "asset": "/assets/index-BCSoaBOl.js",
+    "allowed": 200,
+    "denied": 403,
+    "simulationServiceRequests": 0,
+    "liveSampleContent": false,
+    "status": "passed"
+  },
+  {
+    "locale": "de",
+    "theme": "light",
+    "width": 390,
+    "asset": "/assets/index-BCSoaBOl.js",
+    "allowed": 200,
+    "denied": 403,
+    "simulationServiceRequests": 0,
+    "liveSampleContent": false,
+    "status": "passed"
+  },
+  {
+    "locale": "en",
+    "theme": "dark",
+    "width": 1366,
+    "asset": "/assets/index-BCSoaBOl.js",
+    "allowed": 200,
+    "denied": 403,
+    "simulationServiceRequests": 0,
+    "liveSampleContent": false,
+    "status": "passed"
+  },
+  {
+    "locale": "en",
+    "theme": "light",
+    "width": 390,
+    "asset": "/assets/index-BCSoaBOl.js",
+    "allowed": 200,
+    "denied": 403,
+    "simulationServiceRequests": 0,
+    "liveSampleContent": false,
+    "status": "passed"
+  }
+]

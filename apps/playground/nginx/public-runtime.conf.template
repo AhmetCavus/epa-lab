@@ -135,6 +135,18 @@ server {
   }
   location /realms { return 404; }
   location = /index.html { try_files $uri =404; }
+  location = /catalog.html { internal; }
+  location = /oauth.html { internal; }
+  location = /favicon.ico { try_files $uri =404; }
+  location ~ ^/(robots\.txt|sitemap\.xml|llms\.txt)$ { try_files $uri =404; }
   location /assets/ { try_files $uri =404; }
-  location / { try_files $uri $uri/ /index.html; }
+  location ~ ^/(missions/?)?$ { try_files /catalog.html =404; }
+  location ~ ^/missions/oauth/?$ { try_files /oauth.html =404; }
+  location ~ ^/(privacy|missions/[a-z0-9-]+/workspace)/?$ {
+    try_files /index.html =404;
+  }
+  location / {
+    error_page 404 /index.html;
+    try_files $uri =404;
+  }
 }

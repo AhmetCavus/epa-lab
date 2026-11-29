@@ -7,6 +7,7 @@
     "dev": "vite --host 127.0.0.1",
     "dev:private": "vite --mode private --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
+    "build:public": "npm run build -- --mode public-oauth && node scripts/build-discovery.mjs",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview --host 127.0.0.1",
     "test": "npm run build && playwright test",

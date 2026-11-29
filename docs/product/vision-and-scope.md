@@ -12,6 +12,30 @@ Primary: software developers and architects who need to understand protocols and
 
 ## Product model
 
+**Public discovery launch, 2026-11-29.** The catalog and OAuth selection expose readable
+project information and social metadata. The two discovery pages support optional,
+consent-based traffic measurement when a dedicated GA4 stream is configured. Protocol
+workspaces remain outside analytics. See the
+[approved launch change](../../openspec/changes/public-launch-discovery-and-analytics/proposal.md).
+
+**Owner-authorized extension, 2026-11-28:** the catalog groups OAuth 2.0/OIDC under
+`/missions/oauth`, preserves the existing Code and ePA workspaces, and adds local
+Device, Client Credentials, Refresh Token, OIDC identity and basic SAML walkthroughs.
+These lessons demonstrate authored success/rejection examples, not protocol execution.
+Only the existing Code mission offers live authentication. The shared header/footer
+now include source, explicit dark/light appearance and factual storage information.
+See [the approved change](../../openspec/changes/oauth-variants-saml-and-site-shell/proposal.md).
+Its targeted SPA release follows the owner's standing deploy-after-iteration workflow;
+historical preparation-only restrictions below do not supersede that authorization.
+
+The owner-approved `unified-shell-and-simulations` implementation adds two explicitly
+separate learning modes in the existing Mission Control v2: browser-local interactive
+simulation for OAuth and conceptual ePA, and the already implemented real OAuth demo.
+Simulation creates no real authentication, provider request or resource authority.
+Catalog labels/actions reflect that distinction; live ePA remains unavailable.
+This isolated frontend work does not authorize a new public release or provider/data change.
+Historical fixture-only/no-simulated-result scope below predates this extension.
+
 - **Mission Catalog:** choose a learning journey; see genuinely available vs planned missions.
 - **Mission Control Workspace:** common interaction design for the selected mission.
 - **Mission Definition:** protocol-specific objectives, actors, educational steps, user actions and explanatory text.
@@ -36,7 +60,7 @@ A polished catalog and reusable workspace hosting one genuine end-to-end OAuth/O
 
 - Native mobile/desktop clients; own login/password form; new authorization server or IdP.
 - Real gematik/TI/ePA/VAU connectivity, patient data, certification or regulatory compliance claims.
-- Production public multi-tenant deployment, self-service user management, analytics, badges/leaderboards, AI tutor.
+- Production public multi-tenant deployment, self-service user management, mission analytics, badges/leaderboards, AI tutor.
 - Arbitrary protocol scripting, installable mission marketplace or runtime plugin engine.
 - PAR and full security-experiment suite until later approved changes.
 

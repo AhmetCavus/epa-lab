@@ -4,6 +4,38 @@
 
 ## Purpose
 
+**Public launch, 2026-11-29.** The official yappai icon appears in the header, browser tab
+and mobile bookmark. The public catalog and OAuth selection also serve readable discovery
+content before JavaScript starts. The footer links to the localized yappai service page.
+If GA4 is configured, the two discovery pages ask for optional consent, and Storage
+settings offer withdrawal. The workspace and provider screens remain outside measurement.
+See the [launch design](../../openspec/changes/public-launch-discovery-and-analytics/design.md).
+
+**Current extension, 2026-11-28:** show three families in order: OAuth 2.0/OIDC,
+unchanged ePA/gematik, SAML. OAuth opens `/missions/oauth` with Code Flow, Device Flow,
+Client Credentials Flow, Refresh Token Flow and OpenID Connect identity basics.
+Code opens the existing workspace; explicit simulation/live links remain available
+according to the current runtime binding. Other new entries are simulation-only,
+including basic SP-initiated SAML. Selecting a card does not start any operation.
+Existing direct Code/ePA routes and query parameters remain supported.
+
+The navy layout and approved artwork remain the default. A light palette, GitHub
+source link and guarded explicit theme selection share the existing application header;
+the shared footer remains in normal document flow after the workspace. Its storage
+dialog supports Escape/focus return, with local factual privacy information and the
+operator's existing imprint. That release introduced no optional tracking.
+This extension supersedes the historical two-card and source/theme-free shell below.
+
+**Unified shell and simulations, 2026-11-17:** the approved isolated implementation
+reuses the live v2 header and existing artwork/card composition. OAuth offers primary
+Simulation starten and secondary Live-Demo starten; ePA offers only a conceptual
+Simulation starten. Actions open the selected workspace without starting execution.
+Simulation is available without login; live availability follows the existing runtime
+binding. The action stack uses equal sizing and a 10px gap, with aligned primary actions.
+See the [current contract](../../openspec/changes/unified-shell-and-simulations/specs/unified-application-shell/spec.md).
+Earlier fixture-only availability below is dated history superseded for this new UI;
+the deployed v2 release remains unchanged until separate release authorization.
+
 **Public-release preparation:** the narrowed approved tasks 1.1–5.2 reuse this visual,
 localization and accessibility baseline for an explicit production OAuth build. Public
 activation remains excluded; fixtures and conceptual ePA stay intact. See the

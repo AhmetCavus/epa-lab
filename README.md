@@ -1,9 +1,33 @@
 # Auth Protocol Playground
 
+**Protocol families and site controls, 2026-11-28:** choose OAuth 2.0/OIDC, ePA/gematik
+or SAML. The [OAuth subpage](https://auth-playground.yappai.de/missions/oauth) groups
+the existing Code Flow workspace with new Device, Client Credentials, Refresh Token
+and OpenID Connect identity lessons. The five new lessons, including SAML, are local
+simulations with success/rejection examples, recap, Inspect and Flow playback.
+Only the existing Code mission supports live authentication; ePA stays conceptual.
+Shared GitHub, dark/light mode and footer/storage information follow Assma's approach.
+See [the approved change](openspec/changes/oauth-variants-saml-and-site-shell/proposal.md)
+and its [design/deferred questions](openspec/changes/oauth-variants-saml-and-site-shell/design.md).
+The [current public verification](openspec/changes/oauth-variants-saml-and-site-shell/verification.md)
+records the final image, test results, screenshots and targeted rollback.
+
+**The unified shell and simulations are live (2026-11-18).** The overview and workspaces
+share the Mission Control header and official Yappai icon. OAuth and conceptual ePA
+offer explicit browser-only simulations; OAuth also offers the existing live demo.
+Explore recaps the latest simulated event after Start/Next Step, before its resource
+section; Reset clears it. See the [recap follow-up verification](openspec/changes/unified-shell-and-simulations/explore-recap-verification.md).
+See the [unified shell release evidence](openspec/changes/unified-shell-and-simulations/public-release-verification.md).
+The previous [Mission Control V2 release](openspec/changes/mission-control-ux-v2/public-release-verification.md)
+remains the live backend baseline for Explore, Inspect, recorded Flow and the protected
+synthetic Resource Explorer.
+
 The public deployment at <https://auth-playground.yappai.de/missions> uses the existing
 OAuth/OIDC mission, server-side OAuth client, Keycloak and protected synthetic FHIR
-resource. Choose **OAuth-Mission starten** (English: **Start OAuth mission**) and then
-start the login flow. The ePA mission remains conceptual. This is an experimental beta
+resource. Open OAuth's flow selection, then choose **Simulation starten** (English:
+**Start simulation**) for local learning, or **Live-Demo starten** (English: **Start live demo**)
+on Code Flow and then start the login
+flow. The ePA mission remains a conceptual simulation. This is an experimental beta
 with individual owner-provisioned demo accounts and synthetic data.
 
 The owner authorized replacing the fixture deployment in place on 2026-11-16. See the
@@ -52,6 +76,9 @@ npm run host:logs
 Yoster **Start** uses the same configuration. Live service builds are disabled in Compose;
 source changes require explicitly building and verifying new images, then updating the
 private immutable image pins. A restart retains configuration; `host:up` reconciles it.
+The owner clarified that completed, verified, approved implementation iterations include
+targeted deployment and actual public checks, so the latest work is available for review.
+Preserve unrelated services, provider/security configuration, credentials and data.
 The external `dev-proxy` network and existing PostgreSQL data volume must remain present.
 Compose must support `include`, `!reset`, `!override` and `gw_priority` (verified with 5.6.1).
 Nginx uses a reserved backend address and Docker DNS to follow Keycloak recreations.

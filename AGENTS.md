@@ -1,5 +1,102 @@
 # Agent Guidelines — Auth Protocol Playground
 
+**Public discovery launch (2026-11-29):** the Playground serves official yappai browser
+icons, a LinkedIn preview, and crawler-readable catalog and OAuth pages. The public SPA is
+`sha256:19ec28877d61bc1da8de27f7c0c9c7f3db85c756ca66e3198d965083fb06d1f2`.
+GA4 activation awaits the Playground's dedicated measurement ID. See the
+[verified release and recovery record](openspec/changes/public-launch-discovery-and-analytics/verification.md).
+
+**All-mission narration public release (2026-11-28):** German and English event copy
+describes actions and results as they happen in each scenario. Mode badges and Inspector
+provenance identify the simulation. The release used SPA image
+`sha256:2475c10b766c6685ca3982383c9592581064ff69ab88d993081442a5cb2304f5`.
+See the [verified release and rollback record](openspec/changes/simulated-http-exchanges-and-progressive-actions/verification.md#all-mission-scenario-narration).
+
+**Simulated HTTP examples public release (2026-11-28):** Code Flow shows JSON at token
+issuance and a simulated BFF request plus response after a resource read. Example tokens
+are inert in-memory labels. The resource action appears once the example session exists.
+The release used SPA image `sha256:ed3b8630684506e481e2e131c15aedcdefd7be5de4b261107f49089ebc93e662`.
+See the [verified release and rollback record](openspec/changes/simulated-http-exchanges-and-progressive-actions/verification.md).
+
+**Code Flow narration follow-up (2026-11-28):** the German and English simulation steps
+describe the scenario actions in the present tense. The Keycloak identity step remains
+actor-local. Both public locales passed on SPA image `sha256:c669b55f1597f6b2365d12f2c199283fc9f29b2cf74b079836f7c5472a276615`.
+See the [follow-up verification](openspec/changes/playground-visual-polish-and-flow-motion/verification.md#code-flow-scenario-narration).
+
+**PKCE wording follow-up (2026-11-28):** the German and English learner-facing copy
+uses PKCE. Safe technical evidence retains the literal method `S256`. Both public
+locales were verified on SPA image `sha256:3155a36eaa1ff0aa7337a935ad18eb064b8d0b69968912fcc405fd0b80b945cb`.
+See the [follow-up verification](openspec/changes/playground-visual-polish-and-flow-motion/verification.md#pkce-wording-follow-up).
+
+**Playground facelift public release (2026-11-28):** the OAuth selection now has a featured
+Code Flow with simulation and live-demo buttons. Explore highlights active actors and shows
+a compact animated exchange. Details uses aligned arrows with finite motion, and both
+appearances honor reduced motion. The public SPA is `sha256:1ed7f924fc3735a2e07bef4c4684973accc18c898094ea5ba1ff9252e15e79da`.
+Only its pin and container changed. See the [verification and rollback record](openspec/changes/playground-visual-polish-and-flow-motion/verification.md).
+
+**Protocol families and appearance public release (2026-11-28):** the owner explicitly
+requested proposal artifacts and immediate implementation without questions. The existing
+public SPA now runs `sha256:34056c4e476cfdc802ac0d499f7bb61c0ac89bfbeeeabfdea5610d72bfc86b65`.
+The three-family catalog groups five OAuth/OIDC choices at `/missions/oauth`; new Device,
+Client Credentials, Refresh, OIDC identity and basic SAML lessons are simulation-only.
+Existing Code/ePA URLs and live Code behavior are preserved. Shared GitHub, explicit
+dark/light preference and footer/storage information follow the inspected Assma approach.
+Only the SPA image pin/container changed; backend/provider/data and routing remain intact.
+The full 239-test suite, 29 final navigation-follow-up checks and 40 actual public
+flow/locale/theme/viewport combinations pass. See the [release evidence](openspec/changes/oauth-variants-saml-and-site-shell/verification.md).
+Deferred questions remain in its design for the next session. No new live grant, SAML
+federation service, account/data reset, provider change or archive is authorized.
+
+**Deployment workflow clarified (2026-11-18):** the owner expects completed iterations
+to be deployed for review: “After each iteration, I deploy and see the latest stuff.”
+For completed, verified, owner-approved Playground implementation iterations, include
+targeted deployment to the existing public application and actual public verification
+in completion; do not ask for the same release permission again. Stay within the
+approved application scope; this is not authorization for unrelated services, new
+public endpoints, provider/security policy changes, account/data resets or volume deletion.
+This instruction supersedes the earlier separate-release gate for that workflow.
+
+**Explore recap public follow-up (2026-11-18):** the owner requested visible feedback
+after simulation Start/Next Step, between the overview and resource section. The
+verified public SPA is now
+`sha256:1a5ffcc2b923eecd8f03f0e9c3bef5d97ba58b0dec5b5ae113055694fbe6f15c`.
+Only its image pin and Playground container changed. Forty-five isolated checks and
+eight actual public mission/locale/viewport combinations pass; see
+[recap verification](openspec/changes/unified-shell-and-simulations/explore-recap-verification.md).
+
+**Initial unified shell and simulations public release (2026-11-18):** the verified existing
+SPA image `sha256:22092c0ba2cc60180d687ca7f932fc503908b5abb8456c3d1b0e8f32989b9442`
+now serves the shared overview/workspace header, official branding and explicit
+simulations/live entry points. Only `PUBLIC_PLAYGROUND_IMAGE` in private `.env.live`
+and `epa-lab-playground` were updated. BFF, provider, HAPI, PostgreSQL and existing
+accounts/configuration remain outside this rollout. Actual public DE/EN desktop/mobile,
+simulation isolation, live-session restoration and accessibility checks pass. See the
+[current release evidence](openspec/changes/unified-shell-and-simulations/public-release-verification.md).
+The older release records below retain their historical scope. Do not archive.
+
+**Mission Control V2 public release (2026-11-17):** the owner explicitly approved
+“Yes, deploy SPA and BFF now.” The verified immutable `mission-control-ux-v2` SPA/BFF
+images now run in the existing `epa-lab-playground` and `epa-lab-auth-client` services.
+Only their two image pins in private `.env.live` and those two containers changed.
+Actual public UI, provider navigation, owned cancellation/CSRF and DE/EN accessibility pass;
+see [live release evidence](openspec/changes/mission-control-ux-v2/public-release-verification.md).
+Existing accounts/credentials and Keycloak/HAPI/PostgreSQL configuration/data are unchanged;
+original H2 remains offline. No database reset, volume deletion or archive is authorized.
+Earlier implementation-only restrictions below describe the prior approval and are superseded
+only for this explicitly authorized two-service release. Future releases need their own instruction.
+
+**Mission Control implementation authorization (2026-11-16):** the owner approved
+`mission-control-ux-v2` tasks 1.1–6.6 (all 26) on `feat/mission-control-v2`, in task order.
+Match the four approved navy visual references and baseline, with actual browser captures,
+comparison/correction and functional/security/accessibility verification before completion.
+Use isolated verification only. Do not deploy, change production infrastructure, modify
+Keycloak/HAPI policies/data or archive. Existing OAuth/session/CSRF/ownership and ePA/PAR
+boundaries remain authoritative. Explorer is enabled by current standard authentication;
+no preliminary read, eligibility store or resource-catalog endpoint is authorized.
+The isolated implementation and all 26 verification tasks are complete (2026-11-17);
+see the [acceptance matrix](openspec/changes/mission-control-ux-v2/acceptance-matrix.md).
+The subsequent owner-approved public release is recorded above; the change remains unarchived.
+
 **Current live public deployment (2026-11-16):** the owner approved
 `public-playground-oauth-deployment` tasks 6.1/6.2 and explicitly instructed replacing the
 old public fixture site in place. The live OAuth mission is deployed and actual private,

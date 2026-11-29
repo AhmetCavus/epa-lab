@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-18",
+  "image": "sha256:1a5ffcc2b923eecd8f03f0e9c3bef5d97ba58b0dec5b5ae113055694fbe6f15c",
+  "previous": "sha256:22092c0ba2cc60180d687ca7f932fc503908b5abb8456c3d1b0e8f32989b9442",
+  "changed": "PUBLIC_PLAYGROUND_IMAGE and playground container only",
+  "environmentMode": "0600",
+  "protectedFilesUnchanged": 7,
+  "preservedContainers": [
+    "epa-lab-auth-client",
+    "epa-lab-keycloak",
+    "epa-lab-res-server",
+    "epa-lab-res-server-db",
+    "epa-lab-playground-private",
+    "shared-traefik"
+  ],
+  "preservedContainerIdentities": true
+}

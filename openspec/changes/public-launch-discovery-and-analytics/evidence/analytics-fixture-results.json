@@ -1,0 +1,22 @@
+[
+  {
+    "locale": "de",
+    "theme": "dark",
+    "width": 1366,
+    "priorOrRejectedRequests": 0,
+    "approvedTagLoads": 3,
+    "sanitizedContext": true,
+    "isolatedFrame": true,
+    "withdrawal": true
+  },
+  {
+    "locale": "en",
+    "theme": "light",
+    "width": 390,
+    "priorOrRejectedRequests": 0,
+    "approvedTagLoads": 3,
+    "sanitizedContext": true,
+    "isolatedFrame": true,
+    "withdrawal": true
+  }
+]

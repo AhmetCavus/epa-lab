@@ -1,5 +1,31 @@
 # Visual References — Mission Control
 
+**Protocol families and appearance, 2026-11-28:** the authorized
+`oauth-variants-saml-and-site-shell` iteration adds a third, functional SAML simulation
+card using the already approved `saml.jpg`, plus an OAuth variant subpage. The other
+approved card/hero images remain unchanged. Navy remains the default; light mode uses
+explicit panel/text colors while preserving the dark hero artwork and its dark overlay.
+The shared header gains GitHub/theme controls and the footer follows each page.
+These owner-requested additions supersede the historical two-card limitation below;
+the OpenID credential artwork is still unused because it depicts a different subject.
+
+**Unified shell implementation, 2026-11-17:** `unified-shell-and-simulations` reuses the
+actual live v2 header as the authoritative header for catalog and all workspaces. One
+`features/mission/ui/ApplicationHeader` is composed by `App`; workspace frames own only
+sidebar/content. The official Yappai website icon is served from the Playground's local
+assets. Its source/hash and the simulation/live distinction are recorded in the
+[approved design](../../openspec/changes/unified-shell-and-simulations/design.md).
+The existing artwork and navy v2 geometry remain the baseline. This isolated implementation
+does not change the current deployed release.
+
+**OAuth runtime precedence, 2026-11-16:** the four
+[Mission Control v2 target compositions and navy baseline](mission-control-v2/README.md)
+govern the approved runtime redesign. Explore replaces the giant default sequence surface;
+Inspect owns technical details. The older references below remain the Catalog/fixture/
+conceptual ePA preservation baseline and historical design context. Preserve their navy
+identity without retaining the superseded OAuth panel hierarchy. Required v2 acceptance
+uses actual rendered reference-size captures and explicit comparison/correction.
+
 **Status:** Design reference for the first UI slice.
 
 These two images belong to the project's UX baseline. Review them before implementing the Mission Catalog or the Mission Workspace; do not substitute an unrelated generic dashboard template.
