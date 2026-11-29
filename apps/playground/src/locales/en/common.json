@@ -34,12 +34,12 @@
     "backArrow": "← Back to Missions"
   },
   "titles": {
-    "catalog": "Auth Protocol Playground · yappai Duisburg",
+    "catalog": "Auth Protocol Playground · yappai",
     "workspace": "{{mission}} · Mission Control",
     "notFound": "Page not found · Auth Protocol Playground"
   },
   "description": "Explore protocol roles and safe evidence in a fixture-only learning workspace.",
-  "description_public": "Explore OAuth 2.0, OpenID Connect, SAML, and ePA with interactive walkthroughs. A publicly documented learning project by yappai in Duisburg, Germany.",
+  "description_public": "Explore OAuth 2.0, OpenID Connect, SAML, and ePA with interactive walkthroughs. A publicly documented learning project by yappai.",
   "site": {
     "source": "Source code on GitHub",
     "light": "Enable light mode",

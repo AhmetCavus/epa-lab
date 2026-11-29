@@ -2,7 +2,8 @@
 
 **Public discovery launch (2026-11-29):** the Playground serves official yappai browser
 icons, a LinkedIn preview, and crawler-readable catalog and OAuth pages. The public SPA is
-`sha256:19ec28877d61bc1da8de27f7c0c9c7f3db85c756ca66e3198d965083fb06d1f2`.
+`sha256:feacb3a5f63d15f34267aef2e736dd85e3ce7ab5fca7ded936ddd3b44e8b32c0`
+with the verified yappai brand wording update.
 GA4 activation awaits the Playground's dedicated measurement ID. See the
 [verified release and recovery record](openspec/changes/public-launch-discovery-and-analytics/verification.md).
 
@@ -155,6 +156,7 @@ On 2026-10-28, the owner authorized Yoster launch configuration for the existing
 
 ## Project conventions
 
+- Use **yappai** on its own as the brand name. Mention Duisburg separately in service descriptions and structured location data.
 - All Codex prompts and technical documentation are in English. Current frontend copy supports German (default/fallback) and English per ADR-0004.
 - Respect decisions established by the user: browser SPA, NestJS BFF, Keycloak, mission-agnostic catalog and workspace.
 - Keep the generic shell unaware of OAuth/ePA nouns, step counts, or specific validation behaviors.

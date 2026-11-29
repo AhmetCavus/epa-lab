@@ -8,7 +8,8 @@ information and a valid branded social preview on the initial HTTP response.
 #### Scenario: LinkedIn or a search crawler fetches the catalog
 
 - **WHEN** a client requests the public site without running JavaScript
-- **THEN** the response identifies the Auth Protocol Playground, yappai in Duisburg, and the available protocol topics
+- **THEN** the response identifies the Auth Protocol Playground, its publisher yappai, and the available protocol topics
+- **AND** the publisher's structured location data identifies Duisburg
 - **AND** it contains working discovery links and an absolute Open Graph image
 - **AND** the sitemap lists the catalog and OAuth selection canonical URLs
 

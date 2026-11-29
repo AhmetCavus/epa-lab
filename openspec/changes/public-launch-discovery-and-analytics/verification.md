@@ -37,3 +37,13 @@ the backend, provider, database, private Playground and ingress services/configu
 To recover the previous release, restore the previous `PUBLIC_PLAYGROUND_IMAGE` pin from
 the private backup recorded in the preservation evidence and reconcile `playground` with
 `--no-deps --no-build --pull never --wait`. [Release preservation](evidence/release-preservation.json).
+
+## Publisher name update
+
+The README, catalog title, share preview and crawler summary use yappai as the publisher
+name. Service descriptions and structured location data still identify Duisburg.
+
+The public SPA runs `sha256:feacb3a5f63d15f34267aef2e736dd85e3ce7ab5fca7ded936ddd3b44e8b32c0`.
+All 21 focused localization checks passed. Public verification confirmed the updated
+German and English title, share metadata, preview image and crawler summary.
+[Release preservation](evidence/brand-wording-preservation.json).

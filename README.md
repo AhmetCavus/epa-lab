@@ -2,7 +2,7 @@
 
 Follow authentication and authorization flows step by step in the browser. The
 Playground is a learning project for developers, architects, and anyone working with
-identity protocols, built by [yappai in Duisburg](https://yappai.de/en/digitalization).
+identity protocols, built by [yappai](https://yappai.de/en/digitalization).
 
 [Open the Playground](https://auth-playground.yappai.de/missions)
 

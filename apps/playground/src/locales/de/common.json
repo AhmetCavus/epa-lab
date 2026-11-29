@@ -34,12 +34,12 @@
     "backArrow": "← Zurück zu den Missionen"
   },
   "titles": {
-    "catalog": "Auth Protocol Playground · yappai Duisburg",
+    "catalog": "Auth Protocol Playground · yappai",
     "workspace": "{{mission}} · Mission Control",
     "notFound": "Seite nicht gefunden · Auth Protocol Playground"
   },
   "description": "Protokollrollen und sichere Nachweise in einer Lernumgebung mit Beispieldaten erkunden.",
-  "description_public": "OAuth 2.0, OpenID Connect, SAML und ePA interaktiv erkunden. Ein öffentlich dokumentiertes Lernprojekt von yappai aus Duisburg.",
+  "description_public": "OAuth 2.0, OpenID Connect, SAML und ePA interaktiv erkunden. Ein öffentlich dokumentiertes Lernprojekt von yappai.",
   "site": {
     "source": "Quellcode auf GitHub",
     "light": "Hellen Modus aktivieren",

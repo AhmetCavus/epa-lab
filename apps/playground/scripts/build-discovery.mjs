@@ -157,7 +157,7 @@ for (const page of pages) {
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="627">
-    <meta property="og:image:alt" content="Auth Protocol Playground von yappai in Duisburg vor dem blauen Erdhorizont.">
+    <meta property="og:image:alt" content="Auth Protocol Playground von yappai vor dem blauen Erdhorizont.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${escape(page.title)}">
     <meta name="twitter:description" content="${escape(page.description)}">
@@ -196,7 +196,7 @@ Sitemap: ${absolute('/sitemap.xml')}
 `;
 const summary = `# ${product}
 
-> Publicly documented learning project for authentication, authorization and single sign-on by yappai in Duisburg, Germany.
+> Publicly documented learning project for authentication, authorization and single sign-on by yappai.
 
 Follow OAuth 2.0 (Authorization Code with PKCE, Device Flow, Client Credentials and Refresh Token), OpenID Connect, SAML 2.0 and conceptual ePA/gematik walkthroughs. The browser simulations use synthetic examples. A separate live OAuth Code Flow is available for provisioned demo accounts.
 
@@ -205,7 +205,7 @@ Follow OAuth 2.0 (Authorization Code with PKCE, Device Flow, Client Credentials 
 - [Mission catalog](${absolute('/missions')})
 - [OAuth 2.0 and OpenID Connect flows](${absolute('/missions/oauth')})
 - [Source code and engineering documentation](${repository})
-- [yappai in Duisburg](${copy.seo.publisherUrl}) — Software engineering and AI services (Softwareentwicklung und KI-Dienstleistungen).
+- [yappai](${copy.seo.publisherUrl}) · Software engineering and AI services in Duisburg, Germany.
 `;
 await Promise.all([
   writeFile(new URL('sitemap.xml', dist), sitemap),
