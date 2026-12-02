@@ -9,7 +9,12 @@ import { WorkspaceRoute } from './WorkspaceRoute';
 import { NotFound } from './NotFound';
 import { selectLanguage } from './i18n';
 import { executionRuntime, publicOAuthRuntime } from './runtime';
-import { AnalyticsFrame, AnalyticsPrompt, useAnalyticsSettings } from './DiscoveryAnalytics';
+import {
+  analyticsPage,
+  AnalyticsPrompt,
+  useAnalyticsSettings,
+  useAnalyticsTracking,
+} from './DiscoveryAnalytics';
 
 export function App() {
   const { t, i18n } = useTranslation('common');
@@ -20,7 +25,8 @@ export function App() {
   const isOAuthCatalog = path === '/missions/oauth';
   const canonicalPath =
     path === '/' || path === '/missions' ? '/missions' : isOAuthCatalog ? path : null;
-  const analyticsPath = path === '/' ? null : canonicalPath;
+  const measuredPage = analytics ? analyticsPage(path, location.search) : null;
+  useAnalyticsTracking(measuredPage, location.search, analytics?.choice === 'allowed');
 
   useEffect(() => {
     document.getElementById('main-content')?.focus();
@@ -82,11 +88,8 @@ export function App() {
           </>
         }
       />
-      {analyticsPath && analytics && analytics.choice === null && (
+      {measuredPage?.prompt && analytics && analytics.choice === null && (
         <AnalyticsPrompt settings={analytics} />
-      )}
-      {analyticsPath && analytics?.choice === 'allowed' && (
-        <AnalyticsFrame path={analyticsPath} search={location.search} />
       )}
       <Routes>
         <Route

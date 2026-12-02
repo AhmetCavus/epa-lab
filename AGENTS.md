@@ -1,10 +1,16 @@
 # Agent Guidelines — Auth Protocol Playground
 
+**GA4 activation (2026-12-02):** the Playground measures consented page views and
+button/link clicks with the standard Google tag (stream `G-9KXXP418FN`; the sandboxed-frame
+design sent no hits). The public SPA is
+`sha256:a6c720dcb30cf32b40a796e89cd9ee551eaf5c99e4f40311dc7367dabd659dcb`. See the
+[GA4 activation record](openspec/changes/public-launch-discovery-and-analytics/verification.md#ga4-activation-2026-12-02).
+
 **Public discovery launch (2026-11-29):** the Playground serves official yappai browser
 icons, a LinkedIn preview, and crawler-readable catalog and OAuth pages. The public SPA is
 `sha256:feacb3a5f63d15f34267aef2e736dd85e3ce7ab5fca7ded936ddd3b44e8b32c0`
 with the verified yappai brand wording update.
-GA4 activation awaits the Playground's dedicated measurement ID. See the
+GA4 was activated later (above). See the
 [verified release and recovery record](openspec/changes/public-launch-discovery-and-analytics/verification.md).
 
 **All-mission narration public release (2026-11-28):** German and English event copy

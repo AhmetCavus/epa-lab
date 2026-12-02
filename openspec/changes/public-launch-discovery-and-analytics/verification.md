@@ -47,3 +47,26 @@ The public SPA runs `sha256:feacb3a5f63d15f34267aef2e736dd85e3ce7ab5fca7ded936dd
 All 21 focused localization checks passed. Public verification confirmed the updated
 German and English title, share metadata, preview image and crawler summary.
 [Release preservation](evidence/brand-wording-preservation.json).
+
+## GA4 activation (2026-12-02)
+
+The owner supplied the dedicated measurement ID `G-9KXXP418FN`. It is recorded in private
+`.env.live` as `PLAYGROUND_GA_MEASUREMENT_ID` and passed as the image build argument.
+
+Real-tag testing showed that gtag.js sends no hits from the sandboxed opaque-origin frame;
+the earlier fixture check had intercepted the tag. At the owner's request ("just page visits
+and some clicks") the consent-gated standard tag now loads in the page. It sends one page
+view per navigation for the catalog, OAuth selection, privacy page and known workspaces
+(mission and mode only), plus `ui_click` events for buttons and links.
+
+- TypeScript, formatting, strict OpenSpec and the full Playground suite (232 passed,
+  7 skipped) passed.
+- Actual public browser check: no Google request before consent. After consent there was one
+  page view per page with the allowlisted location, and click events carried labels and link
+  targets. A synthetic `code`/`state` query was not sent. The BFF callback returns to the
+  clean `/missions/oauth-oidc/workspace` URL.
+
+The public SPA is `sha256:a6c720dcb30cf32b40a796e89cd9ee551eaf5c99e4f40311dc7367dabd659dcb`.
+Only `PUBLIC_PLAYGROUND_IMAGE` (plus the new ID entry) and `epa-lab-playground` changed.
+To recover the pre-analytics release, restore `.env.live` from the private backup
+`.local-backups/playground-ga4/release-20261202172200` and reconcile `playground` with `--no-deps --no-build --pull never --wait`.

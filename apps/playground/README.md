@@ -19,9 +19,10 @@ docker build --target public-runtime \
   --tag epa-lab/playground:public-launch apps/playground
 ```
 
-With no ID, the public build embeds no Google tag. With an ID, the tag runs only
-in a sandboxed frame on the two discovery pages after consent. The Storage settings
-dialog allows withdrawal. Verify the dedicated stream in GA4 Realtime before relying
+With no ID, the public build embeds no Google tag. With an ID, the standard tag loads
+only after consent and sends page views (allowlisted paths; workspaces keep only mission
+and mode) plus `ui_click` events for buttons and links. The Storage settings dialog
+allows withdrawal. Verify the dedicated stream in GA4 Realtime before relying
 on the measurement. LinkedIn attribution accepts the fixed combination of
 `utm_source=linkedin`, `utm_medium=social`, and `utm_campaign=auth_playground_launch`.
 See the [launch design](../../openspec/changes/public-launch-discovery-and-analytics/design.md).

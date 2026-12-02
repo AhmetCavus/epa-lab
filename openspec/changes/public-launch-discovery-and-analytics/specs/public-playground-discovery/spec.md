@@ -13,10 +13,10 @@ information and a valid branded social preview on the initial HTTP response.
 - **AND** it contains working discovery links and an absolute Open Graph image
 - **AND** the sitemap lists the catalog and OAuth selection canonical URLs
 
-### Requirement: Optional discovery analytics
+### Requirement: Optional site analytics
 
 The Playground SHALL use a dedicated GA4 measurement ID and explicit, revocable consent before
-initializing analytics. The analytics tag SHALL run in an isolated frame on discovery pages.
+loading the standard Google tag. It measures page views and button/link clicks.
 
 #### Scenario: Analytics is declined or unavailable
 
@@ -25,6 +25,7 @@ initializing analytics. The analytics tag SHALL run in an isolated frame on disc
 
 #### Scenario: Analytics is accepted
 
-- **WHEN** a configured public discovery page is viewed with analytics consent
-- **THEN** the app sends only the approved discovery page view context from a sandboxed frame
-- **AND** entering an interactive workspace removes the analytics frame
+- **WHEN** the catalog, OAuth selection, privacy page or a known mission workspace is viewed with consent
+- **THEN** the app sends one page view with an allowlisted path; a workspace keeps only its mission and mode
+- **AND** button and link clicks send their visible label and, for links, the target path or host
+- **AND** no OAuth parameter, token or workspace content is sent

@@ -68,11 +68,10 @@
   },
   "analytics": {
     "title": "Optionale Reichweitenmessung",
-    "intro": "Mit deiner Einwilligung messen wir Aufrufe des Missionskatalogs mit Google Analytics.",
+    "intro": "Mit deiner Einwilligung messen wir Aufrufe der Playground-Seiten mit Google Analytics.",
     "essential": "Nur notwendige Funktionen",
     "accept": "Analyse erlauben",
-    "frame": "Google Analytics für den Katalog",
-    "details": "Wenn du zustimmst, lädt der Katalog Google Analytics 4 von Google Ireland Limited. Dabei werden technische Verbindungsdaten, die besuchte Katalogseite und gegebenenfalls die Kennzeichnung unseres LinkedIn-Links an Google übermittelt. Eine Verarbeitung in den USA ist möglich. Die Messung ist auf den Katalog und die OAuth-Auswahl beschränkt.",
+    "details": "Wenn du zustimmst, lädt der Playground Google Analytics 4 von Google Ireland Limited und setzt dessen _ga-Cookies. Dabei werden technische Verbindungsdaten, die besuchte Seite (bei einem Arbeitsbereich nur Mission und Modus), die Beschriftungen angeklickter Schaltflächen und Links und gegebenenfalls die Kennzeichnung unseres LinkedIn-Links an Google übermittelt. Eine Verarbeitung in den USA ist möglich. OAuth-Parameter, Tokens und Inhalte des Arbeitsbereichs werden nie übermittelt.",
     "choice": "Deine Auswahl wird lokal als auth-protocol-playground.analytics-consent gespeichert. Du kannst die Einwilligung jederzeit in den Speichereinstellungen widerrufen. Der Playground funktioniert auch ohne Analyse.",
     "googlePrivacy": "Datenschutzhinweise von Google"
   }

@@ -11,15 +11,18 @@ The official yappai icons and existing horizon artwork provide the brand and soc
 The publisher link points to the localized yappai service page. The actual application, its
 protocol topics, and its simulation/live scope remain the focus of the catalog and metadata.
 
-The Rosegarden reference loads a Google tag dynamically and sends explicit GA4 page views.
-The Playground loads its optional tag only after explicit opt-in on the catalog or OAuth
-selection. A sandboxed frame has an opaque origin, with no same-origin or top-navigation
-permission. Its page measurements contain allowlisted discovery URLs and a fixed LinkedIn
-launch campaign when present. Workspace context and raw URL parameters are excluded.
-The frame is removed on rejection, withdrawal or departure from the discovery routes.
-Without a dedicated measurement ID the Playground serves no tag and shows no consent banner.
+After explicit opt-in, the Playground loads the standard GA4 tag in the page. It sends one
+page view per navigation for the catalog, OAuth selection, privacy page and known mission
+workspaces, plus a `ui_click` event with the label of each clicked button or link. The page
+location is set by the app from an allowlist: a workspace keeps only `execution` or `view`,
+and the fixed LinkedIn launch campaign is kept when present. Withdrawal disables the tag and
+removes its `_ga` cookies. Without a dedicated measurement ID the Playground serves no tag and
+shows no consent banner.
 
-## Open decision
+The first design ran the tag in a sandboxed opaque-origin frame. In production testing,
+gtag.js sent no hits from such a frame, so the owner chose the standard tag (2026-12-02).
 
-Production analytics activation requires the Playground's own GA4 web-stream measurement ID.
-A separate property or stream avoids attributing these visits to Rosegarden.
+## Measurement ID
+
+The Playground uses its own GA4 web stream, `G-9KXXP418FN`, recorded in private `.env.live`
+as `PLAYGROUND_GA_MEASUREMENT_ID` and passed as an image build argument.
