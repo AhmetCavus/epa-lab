@@ -3411,17 +3411,23 @@ dd {
   background: #020a16b8;
 }
 .shell-analytics {
+  position: fixed;
+  inset: auto 0 16px;
+  z-index: 50;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px 24px;
   width: min(1208px, calc(100% - 32px));
-  margin: 16px auto;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  margin: 0 auto;
   padding: 14px 18px;
   border: 1px solid var(--mc-border);
   border-radius: 10px;
   background: var(--mc-panel);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 35%);
 }
 .shell-analytics h2 {
   margin: 0 0 4px;

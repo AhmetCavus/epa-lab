@@ -11,6 +11,7 @@ The official yappai icons and existing horizon artwork provide the brand and soc
 The publisher link points to the localized yappai service page. The actual application, its
 protocol topics, and its simulation/live scope remain the focus of the catalog and metadata.
 
+A fixed bottom consent bar appears on every measured page until the visitor chooses.
 After explicit opt-in, the Playground loads the standard GA4 tag in the page. It sends one
 page view per navigation for the catalog, OAuth selection, privacy page and known mission
 workspaces, plus a `ui_click` event with the label of each clicked button or link. The page

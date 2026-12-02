@@ -66,7 +66,12 @@ view per navigation for the catalog, OAuth selection, privacy page and known wor
   targets. A synthetic `code`/`state` query was not sent. The BFF callback returns to the
   clean `/missions/oauth-oidc/workspace` URL.
 
-The public SPA is `sha256:a6c720dcb30cf32b40a796e89cd9ee551eaf5c99e4f40311dc7367dabd659dcb`.
+The public SPA is `sha256:c05a1e126e36be63218652045fbb848557257a748d26762acf4b2beec2df9940`.
 Only `PUBLIC_PLAYGROUND_IMAGE` (plus the new ID entry) and `epa-lab-playground` changed.
 To recover the pre-analytics release, restore `.env.live` from the private backup
 `.local-backups/playground-ga4/release-20261202172200` and reconcile `playground` with `--no-deps --no-build --pull never --wait`.
+
+Follow-up: the consent banner sat above the viewport because the initial focus on the main
+content scrolled past it. It is now a fixed bottom bar on every measured page, including
+workspaces, and its intro mentions page views and clicks. The full suite passed again, and the
+public desktop and mobile checks show the banner in view on the catalog and the workspace.

@@ -3,7 +3,7 @@
 **GA4 activation (2026-12-02):** the Playground measures consented page views and
 button/link clicks with the standard Google tag (stream `G-9KXXP418FN`; the sandboxed-frame
 design sent no hits). The public SPA is
-`sha256:a6c720dcb30cf32b40a796e89cd9ee551eaf5c99e4f40311dc7367dabd659dcb`. See the
+`sha256:c05a1e126e36be63218652045fbb848557257a748d26762acf4b2beec2df9940`. See the
 [GA4 activation record](openspec/changes/public-launch-discovery-and-analytics/verification.md#ga4-activation-2026-12-02).
 
 **Public discovery launch (2026-11-29):** the Playground serves official yappai browser

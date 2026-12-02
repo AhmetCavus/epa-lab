@@ -68,7 +68,7 @@
   },
   "analytics": {
     "title": "Optional site analytics",
-    "intro": "With your consent, we use Google Analytics to measure visits to the Playground's pages.",
+    "intro": "With your consent, we use Google Analytics to measure page views and clicks in the Playground.",
     "essential": "Essential only",
     "accept": "Allow analytics",
     "details": "If you consent, the Playground loads Google Analytics 4 from Google Ireland Limited and sets its _ga cookies. Google receives technical connection data, the page visited (for a workspace, only the mission and mode), the labels of buttons and links you click and, where applicable, the label for our LinkedIn link. Processing may take place in the United States. OAuth parameters, tokens and workspace content are never sent.",

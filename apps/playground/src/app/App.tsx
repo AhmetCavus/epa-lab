@@ -88,7 +88,7 @@ export function App() {
           </>
         }
       />
-      {measuredPage?.prompt && analytics && analytics.choice === null && (
+      {measuredPage && analytics && analytics.choice === null && (
         <AnalyticsPrompt settings={analytics} />
       )}
       <Routes>

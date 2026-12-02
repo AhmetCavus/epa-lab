@@ -98,8 +98,6 @@ export type AnalyticsPage = {
   /** Allowlisted path and normalized query; never raw route parameters. */
   location: string;
   title: string;
-  /** Discovery pages may ask for consent; workspaces only measure prior consent. */
-  prompt: boolean;
 };
 
 const discoveryPages: Record<string, string> = {
@@ -111,7 +109,7 @@ const workspacePattern = /^\/missions\/([^/]+)\/workspace$/;
 
 export function analyticsPage(path: string, search: string): AnalyticsPage | null {
   const discoveryTitle = discoveryPages[path];
-  if (discoveryTitle) return { location: path, title: discoveryTitle, prompt: true };
+  if (discoveryTitle) return { location: path, title: discoveryTitle };
 
   const mission = findMission(workspacePattern.exec(path)?.[1]);
   if (!mission) return null;
@@ -129,7 +127,6 @@ export function analyticsPage(path: string, search: string): AnalyticsPage | nul
   return {
     location: `/missions/${mission.id}/workspace?${query}`,
     title: `Workspace: ${mission.id} (${mode})`,
-    prompt: false,
   };
 }
 
